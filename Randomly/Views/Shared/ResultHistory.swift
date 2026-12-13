@@ -72,8 +72,9 @@ private struct ResultHistoryPopoverView: View {
                     .font(.subheadline)
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 20)
+            .padding(.top, 18)
+            .padding(.bottom, 12)
 
             Divider()
 
@@ -90,10 +91,11 @@ private struct ResultHistoryPopoverView: View {
                             historyRow(item)
                             if item.id != items.last?.id {
                                 Divider()
-                                    .padding(.leading, 16)
+                                    .padding(.leading, 20)
                             }
                         }
                     }
+                    .padding(.bottom, 6)
                 }
             }
         }
@@ -133,7 +135,7 @@ private struct ResultHistoryPopoverView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(Text(copiedItemId == item.id ? .sharedCopied : .sharedCopy))
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 20)
         .padding(.vertical, 10)
     }
 
