@@ -26,15 +26,6 @@ struct CountView: View {
     }
 
     var body: some View {
-        if #available(iOS 26.0, *) {
-            ios26Body
-        } else {
-            legacyBody
-        }
-    }
-
-    @available(iOS 26.0, *)
-    var ios26Body: some View {
         VStack(alignment: .center, spacing: 8.0) {
             Spacer()
             LargeDisplayTextView(
@@ -125,118 +116,6 @@ struct CountView: View {
                 }
             }
         }
-    }
-
-    var legacyBody: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            LargeDisplayTextView(
-                String(
-                    currentValue
-                ),
-                fontSize: 200,
-
-            )
-            Spacer()
-
-            if !hasStarted {
-                Divider()
-                VStack(alignment: .leading, spacing: 16.0) {
-                    VStack(alignment: .leading, spacing: 8.0) {
-                        Text("Count.StartingValue")
-                            .font(.body)
-                            .bold()
-                        TextField("", value: $startingValue, format: .number)
-                            .textFieldStyle(.roundedBorder)
-                            .keyboardType(.numberPad)
-                            .focused($isTextFieldActive)
-                    }
-
-                    Toggle(isOn: $useRange) {
-                        Text("Count.UseRandomRange")
-                            .font(.body)
-                            .bold()
-                    }
-
-                    if useRange {
-                        RangeInputView(
-                            label: mode == .up ? "Count.IncrementRange" : "Count.DecrementRange",
-                            rangeStart: $rangeStart,
-                            rangeEnd: $rangeEnd,
-                            isTextFieldActive: $isTextFieldActive
-                        )
-                    } else {
-                        VStack(alignment: .leading, spacing: 8.0) {
-                            Text(mode == .up ? "Count.IncrementValue" : "Count.DecrementValue")
-                                .font(.body)
-                                .bold()
-                            TextField("", value: $changeValue, format: .number)
-                                .keyboardType(.numberPad)
-                                .textFieldStyle(.roundedBorder)
-                                .focused($isTextFieldActive)
-                        }
-                    }
-
-                    HStack {
-                        Spacer()
-                        if isTextFieldActive {
-                            Button {
-                                isTextFieldActive = false
-                            } label: {
-                                Label("Shared.Done", systemImage: "keyboard.chevron.compact.down")
-                                    .labelStyle(.iconOnly)
-                            }
-                            .buttonStyle(.bordered)
-                        }
-                    }
-                }
-                .padding()
-                Divider()
-            } else {
-                Divider()
-            }
-
-            if !hasStarted {
-                ActionBar(primaryActionText: "Count.Start",
-                          primaryActionIconName: "play.fill",
-                          copyDisabled: .constant(true),
-                          copyHidden: true,
-                          primaryActionDisabled: .constant(useRange && rangeEnd <= rangeStart)) {
-                    start()
-                } copyAction: {
-                    // Copy not available before starting
-                }
-                .frame(maxWidth: .infinity)
-                .horizontalPadding()
-                .padding(.top, 8.0)
-                .padding(.bottom, 16.0)
-            } else {
-                ActionBar(primaryActionText: mode == .up ? "Count.Increment" : "Count.Decrement",
-                          primaryActionIconName: mode == .up ? "plus" : "minus",
-                          copyDisabled: .constant(true),
-                          copyHidden: true,
-                          primaryActionDisabled: .constant(false)) {
-                    change()
-                } copyAction: {
-                    // Copy not available
-                }
-                .secondaryAction {
-                    Button {
-                        reset()
-                    } label: {
-                        Label("Shared.Reset", systemImage: "arrow.counterclockwise")
-                            .padding(.horizontal, 4.0)
-                            .frame(minHeight: 42.0)
-                    }
-                    .pillButton()
-                }
-                .frame(maxWidth: .infinity)
-                .horizontalPadding()
-                .padding(.top, 8.0)
-                .padding(.bottom, 16.0)
-            }
-        }
-        .randomlyNavigation(title: mode == .up ? "Count.Up" : "Count.Down")
     }
 
     func start() {

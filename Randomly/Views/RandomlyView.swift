@@ -386,19 +386,13 @@ struct RandomlyView: View { // swiftlint:disable:this type_body_length
                 }
                 .padding(.vertical)
             }
-            .background(
-                LinearGradient(
-                    colors: [Color("BackgroundGradientTop"), Color("BackgroundGradientBottom")],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .ignoresSafeArea()
-            )
+            .background(Color(.systemGroupedBackground))
             .navigationDestination(
                 for: ViewPath.self,
                 destination: { Self.destination(for: $0) }
             )
             .navigationTitle("View.Randomly")
+            .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {

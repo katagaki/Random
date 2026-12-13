@@ -20,17 +20,6 @@ struct GroupListView: View {
     }
 
     var body: some View {
-        if #available(iOS 26.0, *) {
-            ios26Body
-                .persistItems(key: "groupListItems", items: $items)
-        } else {
-            legacyBody
-                .persistItems(key: "groupListItems", items: $items)
-        }
-    }
-
-    @available(iOS 26.0, *)
-    var ios26Body: some View {
         ScrollViewReader { scrollView in
             List {
                 if !groupedItems.isEmpty {
@@ -142,68 +131,7 @@ struct GroupListView: View {
         .onAppear {
             focusedField = .newItemField
         }
-    }
-
-    var legacyBody: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            ListView(selectedItem: .constant(nil),
-                     items: $items) {
-                VStack(spacing: 8.0) {
-                    if !groupedItems.isEmpty {
-                        ScrollView(.horizontal) {
-                            HStack(spacing: 8.0) {
-                                ForEach(Array(groupedItems.enumerated()), id: \.offset) { index, group in
-                                    VStack(alignment: .leading, spacing: 4.0) {
-                                        Text("Group.GroupLabel.\(String(index + 1))")
-                                            .font(.caption)
-                                            .bold()
-                                        ForEach(group, id: \.self) { item in
-                                            Text(item.value)
-                                                .font(.body)
-                                        }
-                                    }
-                                    .padding(8.0)
-                                    .background(.ultraThinMaterial)
-                                    .clipShape(RoundedRectangle(cornerRadius: 8.0))
-                                }
-                            }
-                            .padding(.horizontal)
-                        }
-                    }
-                    HStack {
-                        Text("Group.GroupCount.\(String(Int(groupCount)))")
-                            .font(.body)
-                        Spacer()
-                        Stepper("", value: $groupCount, in: 2...maxGroupCount, step: 1)
-                            .labelsHidden()
-                    }
-                    .padding(.horizontal)
-                    ActionBar(primaryActionText: "Group.Action",
-                              primaryActionIconName: "rectangle.3.group",
-                              copyDisabled: .constant(groupedItems.isEmpty),
-                              primaryActionDisabled: .constant(items.count < 2)) {
-                        group()
-                    } copyAction: {
-                        copyGroups()
-                    }
-                }
-            }
-        }
-        .navigationTitle("Group.List.ViewTitle")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    items.removeAll()
-                    groupedItems.removeAll()
-                } label: {
-                    Text("Shared.Clear")
-                }
-            }
-        }
-        .onChange(of: items) {
-            groupCount = min(groupCount, maxGroupCount)
-        }
+        .persistItems(key: "groupListItems", items: $items)
     }
 
     @ViewBuilder

@@ -20,17 +20,6 @@ struct SelectGroupFromListView: View {
     }
 
     var body: some View {
-        if #available(iOS 26.0, *) {
-            ios26Body
-                .persistItems(key: "selectGroupItems", items: $items)
-        } else {
-            legacyBody
-                .persistItems(key: "selectGroupItems", items: $items)
-        }
-    }
-
-    @available(iOS 26.0, *)
-    var ios26Body: some View {
         ScrollViewReader { scrollView in
             List {
                 ForEach(items, id: \.id) { item in
@@ -151,47 +140,7 @@ struct SelectGroupFromListView: View {
         .onAppear {
             focusedField = .newItemField
         }
-    }
-
-    var legacyBody: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            ListView(selectedItem: .constant(nil),
-                     items: $items) {
-                VStack(spacing: 8.0) {
-                    HStack {
-                        Text("Select.Group.Size.\(String(Int(groupSize)))")
-                            .font(.body)
-                        Spacer()
-                        Stepper("", value: $groupSize, in: 1...maxGroupSize, step: 1)
-                            .labelsHidden()
-                    }
-                    .padding(.horizontal)
-                    ActionBar(primaryActionText: "Shared.Select",
-                              primaryActionIconName: "lasso.sparkles",
-                              copyDisabled: .constant(selectedItems.isEmpty),
-                              primaryActionDisabled: .constant(items.isEmpty)) {
-                        selectGroup()
-                    } copyAction: {
-                        UIPasteboard.general.string = selectedItems.map(\.value).joined(separator: "\n")
-                    }
-                }
-            }
-        }
-        .navigationTitle("Select.Group.ViewTitle")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    items.removeAll()
-                    selectedItems.removeAll()
-                } label: {
-                    Text("Shared.Clear")
-                }
-            }
-        }
-        .onChange(of: items) {
-            groupSize = min(groupSize, maxGroupSize)
-        }
+        .persistItems(key: "selectGroupItems", items: $items)
     }
 
     func selectGroup() {

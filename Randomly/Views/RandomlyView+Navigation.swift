@@ -166,14 +166,8 @@ License information can be found at https://creativecommons.org/licenses/by/2.5/
             .navigationTitle("View.More")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    if #available(iOS 26.0, *) {
-                        Button(role: .close) {
-                            showingMoreSheet = false
-                        }
-                    } else {
-                        Button("Shared.Done") {
-                            showingMoreSheet = false
-                        }
+                    Button(role: .close) {
+                        showingMoreSheet = false
                     }
                 }
             }
