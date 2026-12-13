@@ -70,9 +70,9 @@ extension RandomlyView {
         case .pickMonth:
             PickMonthView()
         case .generateUUIDv4:
-            GenerateUUIDv4View()
+            GenerateUUIDView(version: .version4)
         case .generateUUIDv7:
-            GenerateUUIDv7View()
+            GenerateUUIDView(version: .version7)
         case .generateNumberSequence:
             GenerateNumberSequenceView()
         case .generatePassphrase:
@@ -88,13 +88,13 @@ extension RandomlyView {
         case .formatJSON:
             FormatJSONView()
         case .base64Encode:
-            Base64EncodeView()
+            Base64View(mode: .encode)
         case .base64Decode:
-            Base64DecodeView()
+            Base64View(mode: .decode)
         case .urlEncode:
-            URLEncodeView()
+            URLView(mode: .encode)
         case .urlDecode:
-            URLDecodeView()
+            URLView(mode: .decode)
         default:
             Color.clear
         }

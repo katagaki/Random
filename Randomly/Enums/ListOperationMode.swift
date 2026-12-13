@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum ListOperationMode {
-    case sort
-    case shuffle
+enum ListOperationMode: String, CaseIterable {
+    case shuffle = "Shared.Shuffle"
+    case sort = "Shared.Sort"
 }

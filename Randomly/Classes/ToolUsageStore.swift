@@ -36,22 +36,24 @@ final class ToolUsageStore: ObservableObject {
     }
 
     func isFavorite(_ path: ViewPath) -> Bool {
-        favoritePaths.contains(path)
+        favoritePaths.contains(ToolCatalog.canonicalPath(for: path))
     }
 
     func toggleFavorite(_ path: ViewPath) {
-        if let index = favoritePaths.firstIndex(of: path) {
+        let canonical = ToolCatalog.canonicalPath(for: path)
+        if let index = favoritePaths.firstIndex(of: canonical) {
             favoritePaths.remove(at: index)
-        } else if ToolCatalog.tool(for: path) != nil {
-            favoritePaths.append(path)
+        } else if ToolCatalog.tool(for: canonical) != nil {
+            favoritePaths.append(canonical)
         }
         savePaths(favoritePaths, key: Self.favoritesKey)
     }
 
     func recordRecent(_ path: ViewPath) {
-        guard ToolCatalog.tool(for: path) != nil else { return }
-        recentPaths.removeAll { $0 == path }
-        recentPaths.insert(path, at: 0)
+        let canonical = ToolCatalog.canonicalPath(for: path)
+        guard ToolCatalog.tool(for: canonical) != nil else { return }
+        recentPaths.removeAll { $0 == canonical }
+        recentPaths.insert(canonical, at: 0)
         if recentPaths.count > Self.maxRecents {
             recentPaths = Array(recentPaths.prefix(Self.maxRecents))
         }

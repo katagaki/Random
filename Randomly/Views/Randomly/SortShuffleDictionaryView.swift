@@ -13,12 +13,21 @@ struct SortShuffleDictionaryView: View {
     @State var items: [SelectItem] = []
     @State private var sortByKeyFeedbackTrigger: Int = 0
 
-    var persistenceKey: String {
-        mode == .shuffle ? "shuffleDictItems" : "sortDictItems"
+    init(mode: DictionaryOperationMode = .shuffle) {
+        self._mode = State(initialValue: mode)
     }
 
     var body: some View {
         DictionaryView(items: $items) {
+            Divider().padding(.horizontal, 16)
+            Picker("Dictionary.Order.Mode", selection: $mode) {
+                ForEach(DictionaryOperationMode.allCases, id: \.self) { operationMode in
+                    Text(LocalizedStringKey(operationMode.rawValue)).tag(operationMode)
+                }
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
             Divider().padding(.horizontal, 16)
             HStack(spacing: 10) {
                 Button {
@@ -91,7 +100,7 @@ struct SortShuffleDictionaryView: View {
             }
             .padding(12)
         }
-        .navigationTitle(mode == .sort ? "Shared.Sort.Dictionary.ViewTitle" : "Shared.Shuffle.Dictionary.ViewTitle")
+        .navigationTitle("Dictionary.Order.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -102,6 +111,10 @@ struct SortShuffleDictionaryView: View {
                 }
             }
         }
-        .persistItems(key: persistenceKey, items: $items)
+        .persistItems(
+            key: "dictOrderItems",
+            fallbackKeys: ["shuffleDictItems", "sortDictItems"],
+            items: $items
+        )
     }
 }

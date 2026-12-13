@@ -9,8 +9,7 @@ import SwiftUI
 
 struct CountView: View {
 
-    let mode: CountMode
-
+    @State var mode: CountMode
     @State var useRange: Bool = false
     @State var rangeStart: Int = 1
     @State var rangeEnd: Int = 10
@@ -20,15 +19,22 @@ struct CountView: View {
     @State var hasStarted: Bool = false
     @FocusState var isTextFieldActive: Bool
 
-    init(mode: CountMode) {
-        self.mode = mode
-        self.startingValue = mode == .up ? 0 : 100
+    init(mode: CountMode = .up) {
+        self._mode = State(initialValue: mode)
+        self._startingValue = State(initialValue: mode == .up ? 0 : 100)
     }
 
     var body: some View {
         LargeDisplayTextView(String(currentValue), fontSize: 200)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .randomlyNavigation(title: mode == .up ? "Count.Up" : "Count.Down")
+            .onChange(of: mode) { oldMode, newMode in
+                if oldMode == .up && newMode == .down && startingValue == 0 {
+                    startingValue = 100
+                } else if oldMode == .down && newMode == .up && startingValue == 100 {
+                    startingValue = 0
+                }
+            }
+            .randomlyNavigation(title: "Count.ViewTitle")
             .safeAreaInset(edge: .bottom) {
                 if !hasStarted {
                     ToolBottomSheet(
@@ -48,6 +54,13 @@ struct CountView: View {
                         hapticOnAction: true,
                         hasConfig: true
                     ) {
+                        Picker("Count.Mode", selection: $mode) {
+                            ForEach(CountMode.allCases, id: \.self) { countMode in
+                                Text(LocalizedStringKey(countMode.rawValue)).tag(countMode)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+
                         HStack(spacing: 10) {
                             Text("Count.StartingValue")
                                 .font(.subheadline.weight(.medium))

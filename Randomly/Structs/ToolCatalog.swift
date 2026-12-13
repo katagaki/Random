@@ -26,8 +26,20 @@ enum ToolCatalog {
         uniqueKeysWithValues: allTools.map { ($0.destination, $0) }
     )
 
+    static func canonicalPath(for path: ViewPath) -> ViewPath {
+        switch path {
+        case .sortList: .shuffleList
+        case .sortDict: .shuffleDict
+        case .countDown: .countUp
+        case .generateUUIDv7: .generateUUIDv4
+        case .base64Decode: .base64Encode
+        case .urlDecode: .urlEncode
+        default: path
+        }
+    }
+
     static func tool(for path: ViewPath) -> ToolItem? {
-        toolsByPath[path]
+        toolsByPath[canonicalPath(for: path)]
     }
 
     static func search(_ query: String) -> [ToolItem] {
@@ -150,12 +162,11 @@ private extension ToolCatalog {
                 keywords: ["select", "multiple", "subset", "pick", "複数選択", "抽選"]
             ),
             ToolItem(
-                .shuffleList, titleKey: "Shuffle.List", icon: "shuffle", color: .mint,
-                keywords: ["shuffle", "randomize", "order", "mix", "シャッフル", "順番", "並べ替え"]
-            ),
-            ToolItem(
-                .sortList, titleKey: "Sort.List", icon: "arrow.up.arrow.down", color: .mint,
-                keywords: ["sort", "alphabetical", "order", "ascending", "ソート", "並び替え", "整列"]
+                .shuffleList, titleKey: "List.Order", icon: "arrow.up.arrow.down", color: .mint,
+                keywords: [
+                    "shuffle", "sort", "randomize", "alphabetical", "order", "ascending", "mix",
+                    "シャッフル", "ソート", "順番", "順序", "並べ替え", "並び替え", "整列"
+                ]
             ),
             ToolItem(
                 .groupList, titleKey: "Group.List", icon: "rectangle.3.group", color: .cyan,
@@ -169,12 +180,11 @@ private extension ToolCatalog {
         keywords: ["dictionary", "map", "key", "value", "pair", "辞書", "ペア"],
         tools: [
             ToolItem(
-                .shuffleDict, titleKey: "Shuffle.Dictionary", icon: "shuffle", color: .brown,
-                keywords: ["shuffle", "dictionary", "pairs", "key", "value", "辞書", "シャッフル"]
-            ),
-            ToolItem(
-                .sortDict, titleKey: "Sort.Dictionary", icon: "arrow.up.arrow.down", color: .brown,
-                keywords: ["sort", "dictionary", "pairs", "key", "value", "辞書", "ソート", "並び替え"]
+                .shuffleDict, titleKey: "Dictionary.Order", icon: "arrow.up.arrow.down", color: .brown,
+                keywords: [
+                    "shuffle", "sort", "dictionary", "pairs", "key", "value", "order",
+                    "辞書", "順序", "シャッフル", "ソート", "並べ替え", "並び替え"
+                ]
             )
         ]
     )
@@ -241,14 +251,12 @@ private extension ToolCatalog {
         keywords: ["counter", "tally", "score", "カウンター", "数える"],
         tools: [
             ToolItem(
-                .countUp, titleKey: "Count.Up", icon: "plus.circle.fill",
+                .countUp, titleKey: "Count.Counter", icon: "plus.forwardslash.minus",
                 color: Locale.current.language.languageCode == .japanese ? .red : .green,
-                keywords: ["count", "up", "increment", "tally", "plus", "カウントアップ", "加算"]
-            ),
-            ToolItem(
-                .countDown, titleKey: "Count.Down", icon: "minus.circle.fill",
-                color: Locale.current.language.languageCode == .japanese ? .blue : .red,
-                keywords: ["count", "down", "decrement", "minus", "カウントダウン", "減算"]
+                keywords: [
+                    "count", "counter", "up", "down", "increment", "decrement", "tally", "plus", "minus",
+                    "カウンター", "カウントアップ", "カウントダウン", "加算", "減算"
+                ]
             )
         ]
     )
@@ -258,28 +266,22 @@ private extension ToolCatalog {
         keywords: ["developer", "dev", "coding", "programming", "開発者", "エンジニア", "プログラミング"],
         tools: [
             ToolItem(
-                .generateUUIDv4, titleKey: "Generate.UUIDv4", icon: "number.square", color: .indigo,
-                keywords: ["uuid", "uuidv4", "guid", "id", "identifier", "v4"]
+                .generateUUIDv4, titleKey: "Generate.UUID", icon: "number.square", color: .indigo,
+                keywords: ["uuid", "uuidv4", "uuidv7", "guid", "id", "identifier", "timestamp", "v4", "v7"]
             ),
             ToolItem(
-                .generateUUIDv7, titleKey: "Generate.UUIDv7", icon: "number.square", color: .indigo,
-                keywords: ["uuid", "uuidv7", "guid", "id", "timestamp", "v7"]
+                .base64Encode, titleKey: "Developer.Base64", icon: "lock", color: .blue,
+                keywords: [
+                    "base64", "encode", "decode", "encoding", "decoding",
+                    "エンコード", "デコード", "変換", "復号"
+                ]
             ),
             ToolItem(
-                .base64Encode, titleKey: "Developer.Base64Encode", icon: "lock", color: .blue,
-                keywords: ["base64", "encode", "encoding", "エンコード", "変換"]
-            ),
-            ToolItem(
-                .base64Decode, titleKey: "Developer.Base64Decode", icon: "lock.open", color: .blue,
-                keywords: ["base64", "decode", "decoding", "デコード", "復号"]
-            ),
-            ToolItem(
-                .urlEncode, titleKey: "Developer.URLEncode", icon: "link", color: .green,
-                keywords: ["url", "uri", "percent", "encode", "escape", "エンコード"]
-            ),
-            ToolItem(
-                .urlDecode, titleKey: "Developer.URLDecode", icon: "link.badge.plus", color: .green,
-                keywords: ["url", "uri", "percent", "decode", "unescape", "デコード"]
+                .urlEncode, titleKey: "Developer.URL", icon: "link", color: .green,
+                keywords: [
+                    "url", "uri", "percent", "encode", "decode", "escape", "unescape",
+                    "エンコード", "デコード"
+                ]
             ),
             ToolItem(
                 .formatJSON, titleKey: "Developer.FormatJSON", icon: "curlybraces", color: .yellow,

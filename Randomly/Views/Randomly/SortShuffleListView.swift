@@ -9,14 +9,13 @@ import SwiftUI
 
 struct SortShuffleListView: View {
 
-    let mode: ListOperationMode
-
+    @State var mode: ListOperationMode
     @State var items: [SelectItem] = []
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
 
-    var persistenceKey: String {
-        mode == .shuffle ? "shuffleListItems" : "sortListItems"
+    init(mode: ListOperationMode = .shuffle) {
+        self._mode = State(initialValue: mode)
     }
 
     var body: some View {
@@ -55,7 +54,7 @@ struct SortShuffleListView: View {
                 }
             }
         }
-        .navigationTitle(navigationTitle)
+        .navigationTitle("List.Order.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -77,20 +76,22 @@ struct SortShuffleListView: View {
                     result += "\(item.value)\n"
                 })
             }
-        )
+        ) {
+            Picker("List.Order.Mode", selection: $mode) {
+                ForEach(ListOperationMode.allCases, id: \.self) { operationMode in
+                    Text(LocalizedStringKey(operationMode.rawValue)).tag(operationMode)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
         .onAppear {
             focusedField = .newItemField
         }
-        .persistItems(key: persistenceKey, items: $items)
-    }
-
-    private var navigationTitle: LocalizedStringKey {
-        switch mode {
-        case .sort:
-            return "Shared.Sort.List.ViewTitle"
-        case .shuffle:
-            return "Shared.Shuffle.List.ViewTitle"
-        }
+        .persistItems(
+            key: "listOrderItems",
+            fallbackKeys: ["shuffleListItems", "sortListItems"],
+            items: $items
+        )
     }
 
     private var operationButtonLabel: LocalizedStringKey {
