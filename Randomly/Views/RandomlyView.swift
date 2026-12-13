@@ -13,13 +13,14 @@ struct RandomlyView: View {
     @StateObject private var toolUsageStore = ToolUsageStore()
     @State var showingMoreSheet = false
     @State private var searchText = ""
+    @State private var isSearchPresented = false
 
     let columns = [
         GridItem(.flexible(), spacing: 12),
         GridItem(.flexible(), spacing: 12)
     ]
 
-    private var isSearching: Bool {
+    private var hasSearchQuery: Bool {
         !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
@@ -31,7 +32,14 @@ struct RandomlyView: View {
         NavigationStack(path: $navigationManager.randomlyTabPath) {
             contentView
                 .background(Color(.systemGroupedBackground))
-                .searchable(text: $searchText, prompt: Text("Home.Search.Prompt"))
+                .searchable(
+                    text: $searchText,
+                    isPresented: $isSearchPresented,
+                    prompt: Text("Home.Search.Prompt")
+                )
+                .onSubmit(of: .search) {
+                    toolUsageStore.recordSearch(searchText)
+                }
                 .navigationDestination(
                     for: ViewPath.self,
                     destination: { Self.destination(for: $0) }
@@ -53,6 +61,9 @@ struct RandomlyView: View {
                 .onChange(of: navigationManager.randomlyTabPath) { oldPath, newPath in
                     if let latest = newPath.last, latest != oldPath.last {
                         toolUsageStore.recordRecent(latest)
+                        if hasSearchQuery {
+                            toolUsageStore.recordSearch(searchText)
+                        }
                     }
                 }
         }
@@ -60,8 +71,10 @@ struct RandomlyView: View {
 
     @ViewBuilder
     private var contentView: some View {
-        if isSearching {
+        if hasSearchQuery {
             searchResultsView
+        } else if isSearchPresented {
+            searchLandingView
         } else {
             catalogView
         }
@@ -77,10 +90,6 @@ struct RandomlyView: View {
                     )
                 }
 
-                if !toolUsageStore.recentTools.isEmpty {
-                    recentsSection
-                }
-
                 ForEach(ToolCatalog.categories) { category in
                     toolGridSection(
                         header: category.title,
@@ -89,6 +98,26 @@ struct RandomlyView: View {
                 }
             }
             .padding(.vertical)
+        }
+    }
+
+    @ViewBuilder
+    private var searchLandingView: some View {
+        if toolUsageStore.recentSearches.isEmpty && toolUsageStore.recentTools.isEmpty {
+            catalogView
+        } else {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 28.0) {
+                    if !toolUsageStore.recentSearches.isEmpty {
+                        previousSearchesSection
+                    }
+
+                    if !toolUsageStore.recentTools.isEmpty {
+                        recentsSection
+                    }
+                }
+                .padding(.vertical)
+            }
         }
     }
 
@@ -114,6 +143,68 @@ struct RandomlyView: View {
         }
     }
 
+    private var previousSearchesSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                ListSectionHeader(text: "Home.Search.Previous")
+                    .font(.body)
+                Spacer()
+                Button("Home.Recents.Clear") {
+                    withAnimation {
+                        toolUsageStore.clearSearches()
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal)
+
+            VStack(spacing: 0) {
+                ForEach(Array(toolUsageStore.recentSearches.enumerated()), id: \.element) { index, query in
+                    HStack(spacing: 12) {
+                        Button {
+                            searchText = query
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "clock.arrow.circlepath")
+                                    .foregroundStyle(.secondary)
+                                Text(query)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.primary)
+                                    .lineLimit(1)
+                                Spacer()
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            withAnimation {
+                                toolUsageStore.removeSearch(query)
+                            }
+                        } label: {
+                            Image(systemName: "xmark")
+                                .font(.caption)
+                                .foregroundStyle(.tertiary)
+                                .padding(4)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+
+                    if index < toolUsageStore.recentSearches.count - 1 {
+                        Divider()
+                            .padding(.leading, 42)
+                    }
+                }
+            }
+            .background(Color(.secondarySystemGroupedBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .padding(.horizontal)
+        }
+    }
+
     private var recentsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -130,14 +221,12 @@ struct RandomlyView: View {
             }
             .padding(.horizontal)
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    ForEach(toolUsageStore.recentTools) { tool in
-                        recentChip(for: tool)
-                    }
+            LazyVGrid(columns: columns, spacing: 12) {
+                ForEach(toolUsageStore.recentTools) { tool in
+                    toolCard(for: tool)
                 }
-                .padding(.horizontal)
             }
+            .padding(.horizontal)
         }
     }
 
@@ -166,44 +255,5 @@ struct RandomlyView: View {
                 }
             }
         )
-    }
-
-    private func recentChip(for tool: ToolItem) -> some View {
-        let isFavorite = toolUsageStore.isFavorite(tool.destination)
-        return NavigationLink(value: tool.destination) {
-            HStack(spacing: 8) {
-                Image(systemName: tool.icon)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 16, height: 16)
-                    .foregroundStyle(
-                        tool.iconGradient.map(AnyShapeStyle.init)
-                            ?? AnyShapeStyle(tool.iconColor ?? .primary)
-                    )
-                Text(tool.title)
-                    .font(.subheadline)
-                    .fontWeight(.medium)
-                    .lineLimit(1)
-                    .foregroundStyle(.primary)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .background(Color(.secondarySystemGroupedBackground))
-            .clipShape(Capsule())
-        }
-        .buttonStyle(.plain)
-        .contentShape(.contextMenuPreview, Capsule())
-        .contextMenu {
-            Button {
-                withAnimation {
-                    toolUsageStore.toggleFavorite(tool.destination)
-                }
-            } label: {
-                Label(
-                    isFavorite ? "Home.Favorites.Unpin" : "Home.Favorites.Pin",
-                    systemImage: isFavorite ? "pin.slash" : "pin"
-                )
-            }
-        }
     }
 }

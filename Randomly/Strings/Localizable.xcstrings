@@ -5613,6 +5613,23 @@
         }
       }
     },
+    "Home.Search.Previous" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous Searches"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の検索"
+          }
+        }
+      }
+    },
     "Home.Search.Prompt" : {
       "extractionState" : "manual",
       "localizations" : {
