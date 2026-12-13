@@ -43,7 +43,7 @@
       }
     },
     {
-      "name": "Emerald Tile",
+      "name": "Tiles",
       "layers": [
         {
           "name": "Top Left Emerald",
@@ -64,22 +64,7 @@
               }
             }
           }
-        }
-      ],
-      "translucency": {
-        "enabled": true,
-        "value": 0.36
-      },
-      "blur-material": 0.35,
-      "specular": true,
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.65
-      }
-    },
-    {
-      "name": "Sky Blue Tile",
-      "layers": [
+        },
         {
           "name": "Top Right Blue",
           "image-name": "tile-tr.svg",
@@ -99,22 +84,7 @@
               }
             }
           }
-        }
-      ],
-      "translucency": {
-        "enabled": true,
-        "value": 0.36
-      },
-      "blur-material": 0.35,
-      "specular": true,
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.65
-      }
-    },
-    {
-      "name": "Amber Tile",
-      "layers": [
+        },
         {
           "name": "Bottom Left Amber",
           "image-name": "tile-bl.svg",
@@ -134,22 +104,7 @@
               }
             }
           }
-        }
-      ],
-      "translucency": {
-        "enabled": true,
-        "value": 0.36
-      },
-      "blur-material": 0.35,
-      "specular": true,
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.65
-      }
-    },
-    {
-      "name": "Coral Tile",
-      "layers": [
+        },
         {
           "name": "Bottom Right Coral",
           "image-name": "tile-br.svg",
