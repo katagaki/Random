@@ -1,4 +1,3 @@
-// swiftlint:disable file_length
 //
 //  RandomlyView.swift
 //  Random
@@ -144,13 +143,7 @@ struct RandomlyView: View { // swiftlint:disable:this type_body_length
                             )
                             GridCardView(
                                 destination: ViewPath.shuffleList,
-                                title: "Shuffle.List",
-                                icon: "shuffle",
-                                iconColor: .mint
-                            )
-                            GridCardView(
-                                destination: ViewPath.sortList,
-                                title: "Sort.List",
+                                title: "List.Order",
                                 icon: "arrow.up.arrow.down",
                                 iconColor: .mint
                             )
@@ -172,13 +165,7 @@ struct RandomlyView: View { // swiftlint:disable:this type_body_length
                         LazyVGrid(columns: columns, spacing: 12) {
                             GridCardView(
                                 destination: ViewPath.shuffleDict,
-                                title: "Shuffle.Dictionary",
-                                icon: "shuffle",
-                                iconColor: .brown
-                            )
-                            GridCardView(
-                                destination: ViewPath.sortDict,
-                                title: "Sort.Dictionary",
+                                title: "Dictionary.Order",
                                 icon: "arrow.up.arrow.down",
                                 iconColor: .brown
                             )
@@ -278,15 +265,9 @@ struct RandomlyView: View { // swiftlint:disable:this type_body_length
                         LazyVGrid(columns: columns, spacing: 12) {
                             GridCardView(
                                 destination: ViewPath.countUp,
-                                title: "Count.Up",
-                                icon: "plus.circle.fill",
+                                title: "Count.Counter",
+                                icon: "plus.forwardslash.minus",
                                 iconColor: Locale.current.language.languageCode == .japanese ? .red : .green
-                            )
-                            GridCardView(
-                                destination: ViewPath.countDown,
-                                title: "Count.Down",
-                                icon: "minus.circle.fill",
-                                iconColor: Locale.current.language.languageCode == .japanese ? .blue : .red
                             )
                         }
                         .padding(.horizontal)
@@ -300,38 +281,20 @@ struct RandomlyView: View { // swiftlint:disable:this type_body_length
                         LazyVGrid(columns: columns, spacing: 12) {
                             GridCardView(
                                 destination: ViewPath.generateUUIDv4,
-                                title: "Generate.UUIDv4",
-                                icon: "number.square",
-                                iconColor: .indigo
-                            )
-                            GridCardView(
-                                destination: ViewPath.generateUUIDv7,
-                                title: "Generate.UUIDv7",
+                                title: "Generate.UUID",
                                 icon: "number.square",
                                 iconColor: .indigo
                             )
                             GridCardView(
                                 destination: ViewPath.base64Encode,
-                                title: "Developer.Base64Encode",
+                                title: "Developer.Base64",
                                 icon: "lock",
                                 iconColor: .blue
                             )
                             GridCardView(
-                                destination: ViewPath.base64Decode,
-                                title: "Developer.Base64Decode",
-                                icon: "lock.open",
-                                iconColor: .blue
-                            )
-                            GridCardView(
                                 destination: ViewPath.urlEncode,
-                                title: "Developer.URLEncode",
+                                title: "Developer.URL",
                                 icon: "link",
-                                iconColor: .green
-                            )
-                            GridCardView(
-                                destination: ViewPath.urlDecode,
-                                title: "Developer.URLDecode",
-                                icon: "link.badge.plus",
                                 iconColor: .green
                             )
                             GridCardView(

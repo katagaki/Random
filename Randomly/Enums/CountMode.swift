@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum CountMode {
-    case up // swiftlint:disable:this identifier_name
-    case down
+enum CountMode: String, CaseIterable {
+    case up = "Count.Mode.Up" // swiftlint:disable:this identifier_name
+    case down = "Count.Mode.Down"
 }

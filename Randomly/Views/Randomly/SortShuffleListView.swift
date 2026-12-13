@@ -9,53 +9,62 @@ import SwiftUI
 
 struct SortShuffleListView: View {
 
-    let mode: ListOperationMode
-
+    @State var mode: ListOperationMode
     @State var items: [SelectItem] = []
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
 
-    var persistenceKey: String {
-        mode == .shuffle ? "shuffleListItems" : "sortListItems"
+    init(mode: ListOperationMode = .shuffle) {
+        self._mode = State(initialValue: mode)
     }
 
     var body: some View {
-        ScrollViewReader { scrollView in
-            List {
-                ForEach(items, id: \.id) { item in
-                    EditableListRow(
-                        item: item,
-                        editor: editor,
-                        focusedField: $focusedField,
-                        onDelete: {
-                            if let index = items.firstIndex(where: { $0.id == item.id }) {
-                                items.remove(at: index)
+        VStack(spacing: 0.0) {
+            ScrollViewReader { scrollView in
+                List {
+                    ForEach(items, id: \.id) { item in
+                        EditableListRow(
+                            item: item,
+                            editor: editor,
+                            focusedField: $focusedField,
+                            onDelete: {
+                                if let index = items.firstIndex(where: { $0.id == item.id }) {
+                                    items.remove(at: index)
+                                }
                             }
+                        )
+                        .onSubmit {
+                            editor.commitEdit(items: &items)
                         }
-                    )
-                    .onSubmit {
-                        editor.commitEdit(items: &items)
+                    }
+                    NewItemRow(editor: editor, focusedField: $focusedField) {
+                        editor.addNewItem(items: &items)
                     }
                 }
-                NewItemRow(editor: editor, focusedField: $focusedField) {
-                    editor.addNewItem(items: &items)
+                .listStyle(.plain)
+                .onChange(of: items) {
+                    if items.count > 0 {
+                        scrollView.scrollTo(items.last!.id, anchor: .bottom)
+                    }
                 }
-            }
-            .listStyle(.plain)
-            .onChange(of: items) {
-                if items.count > 0 {
-                    scrollView.scrollTo(items.last!.id, anchor: .bottom)
-                }
-            }
-            .overlay {
-                if items.count == 0 {
-                    EmptyListOverlay {
-                        ListItemEditor.pasteFromClipboard(items: &items)
+                .overlay {
+                    if items.count == 0 {
+                        EmptyListOverlay {
+                            ListItemEditor.pasteFromClipboard(items: &items)
+                        }
                     }
                 }
             }
+            Divider()
+            Picker("List.Order.Mode", selection: $mode) {
+                ForEach(ListOperationMode.allCases, id: \.self) { operationMode in
+                    Text(LocalizedStringKey(operationMode.rawValue)).tag(operationMode)
+                }
+            }
+            .pickerStyle(.segmented)
+            .padding()
         }
-        .navigationTitle(navigationTitle)
+        .navigationTitle("List.Order.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -84,16 +93,11 @@ struct SortShuffleListView: View {
         .onAppear {
             focusedField = .newItemField
         }
-        .persistItems(key: persistenceKey, items: $items)
-    }
-
-    private var navigationTitle: LocalizedStringKey {
-        switch mode {
-        case .sort:
-            return "Shared.Sort.List.ViewTitle"
-        case .shuffle:
-            return "Shared.Shuffle.List.ViewTitle"
-        }
+        .persistItems(
+            key: "listOrderItems",
+            fallbackKeys: ["shuffleListItems", "sortListItems"],
+            items: $items
+        )
     }
 
     private var operationButtonLabel: LocalizedStringKey {
@@ -104,7 +108,6 @@ struct SortShuffleListView: View {
             return "Shared.Shuffle"
         }
     }
-
 
     private var operationButtonIcon: String {
         switch mode {

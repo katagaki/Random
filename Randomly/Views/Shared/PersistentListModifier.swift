@@ -9,6 +9,7 @@ import SwiftUI
 
 struct PersistentListModifier: ViewModifier {
     let key: String
+    let fallbackKeys: [String]
     @Binding var items: [SelectItem]
 
     func body(content: Content) -> some View {
@@ -17,6 +18,14 @@ struct PersistentListModifier: ViewModifier {
                 let loaded = ListStore.load(key: key)
                 if !loaded.isEmpty {
                     items = loaded
+                } else {
+                    for fallbackKey in fallbackKeys {
+                        let fallback = ListStore.load(key: fallbackKey)
+                        if !fallback.isEmpty {
+                            items = fallback
+                            break
+                        }
+                    }
                 }
             }
             .onChange(of: items) {
@@ -26,7 +35,11 @@ struct PersistentListModifier: ViewModifier {
 }
 
 extension View {
-    func persistItems(key: String, items: Binding<[SelectItem]>) -> some View {
-        modifier(PersistentListModifier(key: key, items: items))
+    func persistItems(
+        key: String,
+        fallbackKeys: [String] = [],
+        items: Binding<[SelectItem]>
+    ) -> some View {
+        modifier(PersistentListModifier(key: key, fallbackKeys: fallbackKeys, items: items))
     }
 }
