@@ -10,6 +10,7 @@ import SwiftUI
 struct PickCountryView: View {
 
     @State var selectedCountry: Country?
+    @State private var history: [ResultHistoryItem] = []
 
     var copyText: String {
         guard let country = selectedCountry else { return "" }
@@ -45,6 +46,7 @@ struct PickCountryView: View {
                 }
                 .padding()
                 .frame(maxWidth: .infinity)
+                .tapToCopy(copyText)
             } else {
                 Text("Generate.Country.Placeholder")
                     .font(.system(size: 40.0, weight: .medium, design: .rounded))
@@ -56,6 +58,13 @@ struct PickCountryView: View {
             Spacer()
         }
         .randomlyNavigation(title: "Generate.Country.ViewTitle")
+        .resultHistory($history) { item in
+            if let country = Country.allCountries.first(where: { $0.name == item.displayText }) {
+                animateChange {
+                    selectedCountry = country
+                }
+            }
+        }
         .task {
             regenerate()
         }
@@ -72,6 +81,9 @@ struct PickCountryView: View {
     func regenerate() {
         animateChange {
             selectedCountry = Country.allCountries.randomElement()
+        }
+        if let country = selectedCountry {
+            history.record(copyText, displayText: country.name)
         }
     }
 }

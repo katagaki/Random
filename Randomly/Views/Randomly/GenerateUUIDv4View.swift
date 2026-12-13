@@ -10,6 +10,7 @@ import SwiftUI
 struct GenerateUUIDv4View: View {
 
     @State var generatedUUID: String = ""
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -23,12 +24,18 @@ struct GenerateUUIDv4View: View {
                     .contentTransition(.numericText())
             }
             .scrollIndicators(.hidden)
+            .tapToCopy(generatedUUID)
             Spacer()
         }
         .task {
             regenerate()
         }
         .randomlyNavigation(title: "Generate.UUIDv4.ViewTitle")
+        .resultHistory($history) { item in
+            animateChange {
+                generatedUUID = item.value
+            }
+        }
         .actionBar(
             text: "Shared.Generate",
             icon: "sparkles",
@@ -42,5 +49,6 @@ struct GenerateUUIDv4View: View {
         animateChange {
             generatedUUID = UUID().uuidString
         }
+        history.record(generatedUUID)
     }
 }

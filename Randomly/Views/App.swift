@@ -15,6 +15,7 @@ struct RandomlyApp: App {
     var body: some Scene {
         WindowGroup {
             RandomlyView()
+                .copyToastOverlay()
                 .environmentObject(navigationManager)
                 .onOpenURL { url in
                     navigationManager.open(url)
