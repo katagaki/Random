@@ -29,7 +29,6 @@ struct URLView: View {
         .randomlyNavigation(title: "Developer.URL.ViewTitle")
         .toolBottomSheet(
             text: mode == .encode ? "Developer.Encode" : "Developer.Decode",
-            icon: "link",
             action: perform,
             disabled: inputText.isEmpty,
             copyValue: result,

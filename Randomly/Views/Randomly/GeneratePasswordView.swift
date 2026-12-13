@@ -141,7 +141,6 @@ struct GeneratePasswordView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: { password.regenerate(animated: true) },
             disabled: password.isAnimating || maxLength < minLength ||
                 (!useUppercase && !useLowercase && !useNumbers && !useSymbols),

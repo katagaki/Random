@@ -25,7 +25,6 @@ struct ShuffleLettersView: View {
             }
             .toolBottomSheet(
                 text: "Shared.Shuffle",
-                icon: "arrow.up.and.down.and.sparkles",
                 action: shuffle,
                 disabled: inputText.isEmpty,
                 copyValue: result,

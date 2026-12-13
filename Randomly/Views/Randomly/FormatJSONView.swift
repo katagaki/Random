@@ -29,7 +29,6 @@ struct FormatJSONView: View {
         .randomlyNavigation(title: "Developer.FormatJSON.ViewTitle")
         .toolBottomSheet(
             text: "Developer.FormatJSON.Action",
-            icon: "curlybraces",
             action: formatJSON,
             disabled: inputText.isEmpty,
             copyValue: result,

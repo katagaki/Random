@@ -42,7 +42,6 @@ struct GenerateUUIDView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: generatedUUID
         ) {

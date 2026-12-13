@@ -93,7 +93,6 @@ struct IPListerView: View {
         }
         .toolBottomSheet(
             text: "Networking.IPLister.List",
-            icon: "list.bullet.rectangle",
             action: parseRange,
             disabled: rangeInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
             copyValue: exportText,

@@ -39,7 +39,6 @@ struct GeneratePassphraseView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             disabled: words.isEmpty,
             copyValue: passphrase

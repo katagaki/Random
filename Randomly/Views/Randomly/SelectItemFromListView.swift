@@ -77,7 +77,6 @@ struct SelectItemFromListView: View {
                 }
                 .toolBottomSheet(
                     text: "Shared.Select",
-                    icon: "lasso.sparkles",
                     action: {
                         let picked = items.randomElement()!
                         selectedItem = picked

@@ -12,7 +12,6 @@ struct PickDateView: View {
     @State var generatedDate: Date = Date()
     @State var startDate: Date = Date(timeIntervalSince1970: 885686400)
     @State var endDate: Date = Date()
-    @FocusState var isTextFieldActive: Bool
     @State private var history: [ResultHistoryItem] = []
     @State private var historyDates: [String: Date] = [:]
 
@@ -32,7 +31,6 @@ struct PickDateView: View {
             }
             .toolBottomSheet(
                 text: "Shared.Pick",
-                icon: "sparkles",
                 action: regenerate,
                 disabled: endDate <= startDate,
                 copyValue: formattedDate()

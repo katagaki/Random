@@ -59,7 +59,6 @@ struct SelectWordFromTextView: View {
         }
         .toolBottomSheet(
             text: "Shared.Select",
-            icon: "lasso.sparkles",
             action: {
                 isTextFieldActive = false
                 let picked = words().randomElement()!.lowercased()

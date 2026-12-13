@@ -52,7 +52,6 @@ struct PickEmojiView: View {
         }
         .toolBottomSheet(
             text: "Shared.Pick",
-            icon: "sparkles",
             action: regenerate,
             copyValue: result
         )

@@ -53,7 +53,6 @@ struct GenerateNumberSequenceView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             disabled: parsedMin > parsedMax,
             copyValue: sequenceText

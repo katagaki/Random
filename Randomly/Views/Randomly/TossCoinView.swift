@@ -36,7 +36,6 @@ struct TossCoinView: View {
         }
         .toolBottomSheet(
             text: "Shared.Do.FlipCoin",
-            icon: "hands.sparkles.fill",
             action: { controller.flip() },
             copyHidden: true,
             hapticOnAction: false

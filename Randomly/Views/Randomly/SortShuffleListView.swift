@@ -80,7 +80,6 @@ struct SortShuffleListView: View {
         }
         .toolBottomSheet(
             text: operationButtonLabel,
-            icon: operationButtonIcon,
             action: performOperation,
             disabled: items.isEmpty,
             copyDisabled: items.isEmpty,
@@ -115,15 +114,6 @@ struct SortShuffleListView: View {
             return "Shared.Sort"
         case .shuffle:
             return "Shared.Shuffle"
-        }
-    }
-
-    private var operationButtonIcon: String {
-        switch mode {
-        case .sort:
-            return "arrow.up.and.down"
-        case .shuffle:
-            return "arrow.up.and.down.and.sparkles"
         }
     }
 

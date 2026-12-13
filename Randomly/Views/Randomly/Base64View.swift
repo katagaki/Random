@@ -32,7 +32,6 @@ struct Base64View: View {
         .randomlyNavigation(title: "Developer.Base64.ViewTitle")
         .toolBottomSheet(
             text: mode == .encode ? "Developer.Encode" : "Developer.Decode",
-            icon: mode == .encode ? "lock" : "lock.open",
             action: perform,
             disabled: inputText.isEmpty,
             copyValue: result,

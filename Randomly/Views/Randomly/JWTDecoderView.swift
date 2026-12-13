@@ -47,7 +47,6 @@ struct JWTDecoderView: View {
         .randomlyNavigation(title: "Developer.JWTDecoder.ViewTitle")
         .toolBottomSheet(
             text: "Developer.Decode",
-            icon: "key.viewfinder",
             action: decodeToken,
             disabled: inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
             copyValue: decoded?.combinedJSON ?? "",

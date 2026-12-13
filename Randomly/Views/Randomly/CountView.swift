@@ -39,7 +39,6 @@ struct CountView: View {
                 if !hasStarted {
                     ToolBottomSheet(
                         actionText: "Count.Start",
-                        actionIcon: "play.fill",
                         action: start,
                         actionDisabled: useRange && rangeEnd <= rangeStart,
                         copyValue: nil,
@@ -125,7 +124,6 @@ struct CountView: View {
                 } else {
                     ToolBottomSheet(
                         actionText: mode == .up ? "Count.Increment" : "Count.Decrement",
-                        actionIcon: mode == .up ? "plus" : "minus",
                         action: change,
                         actionDisabled: false,
                         copyValue: nil,

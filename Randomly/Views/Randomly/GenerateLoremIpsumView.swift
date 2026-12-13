@@ -85,7 +85,6 @@ struct GenerateLoremIpsumView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: result
         ) {

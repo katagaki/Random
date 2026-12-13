@@ -82,7 +82,6 @@ struct SelectGroupFromListView: View {
             }
             .toolBottomSheet(
                 text: "Shared.Select",
-                icon: "lasso.sparkles",
                 action: selectGroup,
                 disabled: items.isEmpty,
                 copyDisabled: selectedItems.isEmpty,

@@ -30,7 +30,6 @@ struct RandomBarChartView: View {
         .randomlyNavigation(title: "Chart.Bar.ViewTitle")
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: dataPoints.map { "\($0.label): \($0.value)" }.joined(separator: ", ")
         ) {

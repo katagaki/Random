@@ -97,7 +97,6 @@ struct UnixTimestampView: View {
         .randomlyNavigation(title: "Developer.UnixTimestamp.ViewTitle")
         .toolBottomSheet(
             text: "Developer.UnixTimestamp.Now",
-            icon: "clock",
             action: setToNow,
             copyValue: primaryCopyValue,
             copyDisabled: primaryCopyValue.isEmpty,

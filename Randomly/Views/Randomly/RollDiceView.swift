@@ -38,7 +38,6 @@ struct RollDiceView: View {
         .randomlyNavigation(title: "Do.DiceRoll.ViewTitle")
         .toolBottomSheet(
             text: "Do.DiceRoll.ViewTitle",
-            icon: "die.face.5.fill",
             action: { rollDice(count: lastDiceCount) },
             copyHidden: true,
             config: {

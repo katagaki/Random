@@ -32,7 +32,6 @@ struct PickDayOfWeekView: View {
         }
         .toolBottomSheet(
             text: "Shared.Pick",
-            icon: "sparkles",
             action: regenerate,
             copyValue: formattedDay()
         )

@@ -38,7 +38,6 @@ struct DrawCardView: View {
             .resultHistory($history)
             .toolBottomSheet(
                 text: "Shared.Draw",
-                icon: "sparkles",
                 action: drawCards,
                 copyDisabled: cardsDrawn.isEmpty,
                 copyAction: copyCardNames

@@ -67,7 +67,6 @@ struct WordView: View {
         }
         .toolBottomSheet(
             text: mode == .pick ? "Shared.Pick" : "Shared.Generate",
-            icon: "sparkles",
             action: perform,
             disabled: isAnimating,
             copyValue: word,

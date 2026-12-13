@@ -72,7 +72,6 @@ struct GroupListView: View {
             }
             .toolBottomSheet(
                 text: "Group.Action",
-                icon: "rectangle.3.group",
                 action: group,
                 disabled: items.count < 2,
                 copyDisabled: groupedItems.isEmpty,

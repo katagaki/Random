@@ -37,7 +37,6 @@ struct RandomPieChartView: View {
         .randomlyNavigation(title: "Chart.Pie.ViewTitle")
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: dataPoints.map { "\($0.label): \(Int($0.value))%" }.joined(separator: ", ")
         ) {

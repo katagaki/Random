@@ -37,7 +37,6 @@ struct RandomScatterChartView: View {
         .randomlyNavigation(title: "Chart.Scatter.ViewTitle")
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: dataPoints.map {
                 "(\(String(format: "%.1f", $0.xValue)), \(String(format: "%.1f", $0.yValue)))"

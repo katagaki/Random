@@ -70,7 +70,6 @@ struct PickCountryView: View {
         }
         .toolBottomSheet(
             text: "Shared.Pick",
-            icon: "sparkles",
             action: regenerate,
             copyValue: copyText,
             copyDisabled: selectedCountry == nil

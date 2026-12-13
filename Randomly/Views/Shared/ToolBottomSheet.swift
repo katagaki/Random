@@ -3,7 +3,6 @@ import SwiftUI
 struct ToolBottomSheet<Config: View>: View {
 
     let actionText: LocalizedStringKey
-    let actionIcon: String
     let action: () -> Void
     let actionDisabled: Bool
 
@@ -141,7 +140,6 @@ extension View {
 
     func toolBottomSheet<Config: View>(
         text: LocalizedStringKey,
-        icon: String,
         action: @escaping () -> Void,
         disabled: Bool = false,
         copyValue: String? = nil,
@@ -159,7 +157,6 @@ extension View {
         safeAreaInset(edge: .bottom) {
             ToolBottomSheet(
                 actionText: text,
-                actionIcon: icon,
                 action: action,
                 actionDisabled: disabled,
                 copyValue: copyValue,
@@ -180,7 +177,6 @@ extension View {
 
     func toolBottomSheet(
         text: LocalizedStringKey,
-        icon: String,
         action: @escaping () -> Void,
         disabled: Bool = false,
         copyValue: String? = nil,
@@ -197,7 +193,6 @@ extension View {
         safeAreaInset(edge: .bottom) {
             ToolBottomSheet(
                 actionText: text,
-                actionIcon: icon,
                 action: action,
                 actionDisabled: disabled,
                 copyValue: copyValue,
