@@ -392,6 +392,7 @@ struct RandomlyView: View { // swiftlint:disable:this type_body_length
                 destination: { Self.destination(for: $0) }
             )
             .navigationTitle("View.Randomly")
+            .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
