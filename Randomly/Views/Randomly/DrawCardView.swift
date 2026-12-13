@@ -1,10 +1,3 @@
-//
-//  DrawCardView.swift
-//  Randomly
-//
-//  Created by シン・ジャスティン on 2024/02/12.
-//
-
 import SceneKit
 import SwiftUI
 

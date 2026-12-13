@@ -1,10 +1,3 @@
-//
-//  RollDiceView.swift
-//  Random
-//
-//  Created by シン・ジャスティン on 3/9/23.
-//
-
 import SceneKit
 import SwiftUI
 

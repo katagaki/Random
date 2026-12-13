@@ -1,10 +1,3 @@
-//
-//  ListStore.swift
-//  Random
-//
-//  Created by Claude on 2026/03/31.
-//
-
 import Foundation
 
 enum ListStore {

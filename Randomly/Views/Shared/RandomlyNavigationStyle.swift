@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Applies navigation styling used in Randomly views
 struct RandomlyNavigationStyle: ViewModifier {
     let title: LocalizedStringKey
 
@@ -12,7 +11,6 @@ struct RandomlyNavigationStyle: ViewModifier {
 }
 
 extension View {
-    /// Applies Randomly navigation styling
     func randomlyNavigation(title: LocalizedStringKey) -> some View {
         modifier(RandomlyNavigationStyle(title: title))
     }

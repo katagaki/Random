@@ -1,10 +1,3 @@
-//
-//  PickMonthView.swift
-//  Random
-//
-//  Created by Claude on 2026/04/01.
-//
-
 import SwiftUI
 
 struct PickMonthView: View {

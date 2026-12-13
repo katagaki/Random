@@ -1,10 +1,3 @@
-//
-//  GenerateCoordinateView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2026/02/06.
-//
-
 import SwiftUI
 import MapKit
 import CoreLocation

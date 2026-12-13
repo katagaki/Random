@@ -1,10 +1,3 @@
-//
-//  PasteToolView.swift
-//  Random
-//
-//  Created by Claude on 2026/04/02.
-//
-
 import SwiftUI
 
 struct PasteToolView<Controls: View>: View {

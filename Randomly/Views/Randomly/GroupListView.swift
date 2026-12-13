@@ -1,10 +1,3 @@
-//
-//  GroupListView.swift
-//  Random
-//
-//  Created by Claude on 2026/03/31.
-//
-
 import SwiftUI
 
 struct GroupListView: View {

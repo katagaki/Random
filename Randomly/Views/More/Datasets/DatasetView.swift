@@ -1,10 +1,3 @@
-//
-//  DatasetView.swift
-//  Randomly
-//
-//  Created by シン・ジャスティン on 2024/02/10.
-//
-
 import SwiftUI
 
 struct DatasetView: View {

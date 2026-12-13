@@ -1,10 +1,3 @@
-//
-//  GenerateColorView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2023/08/29.
-//
-
 import SwiftUI
 
 struct GenerateColorView: View {

@@ -1,10 +1,3 @@
-//
-//  SortShuffleListView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2023/08/27.
-//
-
 import SwiftUI
 
 struct SortShuffleListView: View {
