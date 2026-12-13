@@ -1,14 +1,5 @@
-//
-//  ListItemEditor.swift
-//  Random
-//
-//  Created by Claude on 2026/04/02.
-//
-
 import SwiftUI
 
-/// Shared editing state and helper views for list-based tools.
-/// Manages inline editing, swipe actions, new-item row, and empty state overlay.
 @Observable
 class ListItemEditor {
     var editingItemId: String?
@@ -58,7 +49,6 @@ enum ListFocusedField: Hashable {
     case editItemField
 }
 
-/// A standard list row that supports inline editing and trailing swipe actions (Edit + Delete).
 struct EditableListRow: View {
     let item: SelectItem
     @Bindable var editor: ListItemEditor
@@ -95,7 +85,6 @@ struct EditableListRow: View {
     }
 }
 
-/// The inline new-item TextField shown as the last row in a list.
 struct NewItemRow: View {
     @Bindable var editor: ListItemEditor
     var focusedField: FocusState<ListFocusedField?>.Binding
@@ -115,7 +104,6 @@ struct NewItemRow: View {
     }
 }
 
-/// Empty list placeholder with paste button.
 struct EmptyListOverlay: View {
     var onPaste: () -> Void
 

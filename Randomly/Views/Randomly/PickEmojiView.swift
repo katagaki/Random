@@ -1,10 +1,3 @@
-//
-//  PickEmojiView.swift
-//  Random
-//
-//  Created by Claude on 2026/03/31.
-//
-
 import SwiftUI
 
 struct PickEmojiView: View {
@@ -52,7 +45,6 @@ struct PickEmojiView: View {
         }
         .toolBottomSheet(
             text: "Shared.Pick",
-            icon: "sparkles",
             action: regenerate,
             copyValue: result
         )

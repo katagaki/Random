@@ -1,10 +1,3 @@
-//
-//  GeneratePassphraseView.swift
-//  Random
-//
-//  Created by Claude on 2026/04/01.
-//
-
 import SwiftUI
 
 struct GeneratePassphraseView: View {
@@ -39,7 +32,6 @@ struct GeneratePassphraseView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             disabled: words.isEmpty,
             copyValue: passphrase

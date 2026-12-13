@@ -1,10 +1,3 @@
-//
-//  RollDiceView.swift
-//  Random
-//
-//  Created by シン・ジャスティン on 3/9/23.
-//
-
 import SceneKit
 import SwiftUI
 
@@ -38,7 +31,6 @@ struct RollDiceView: View {
         .randomlyNavigation(title: "Do.DiceRoll.ViewTitle")
         .toolBottomSheet(
             text: "Do.DiceRoll.ViewTitle",
-            icon: "die.face.5.fill",
             action: { rollDice(count: lastDiceCount) },
             copyHidden: true,
             config: {

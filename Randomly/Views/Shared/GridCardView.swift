@@ -1,10 +1,3 @@
-//
-//  GridCardView.swift
-//  Random
-//
-//  Created by Claude on 2026/02/06.
-//
-
 import SwiftUI
 
 struct GridCardView<Destination: Hashable>: View {

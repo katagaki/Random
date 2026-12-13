@@ -1,10 +1,3 @@
-//
-//  GeneratePasswordView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2023/08/28.
-//
-
 import SwiftUI
 
 struct GeneratePasswordView: View {
@@ -141,7 +134,6 @@ struct GeneratePasswordView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: { password.regenerate(animated: true) },
             disabled: password.isAnimating || maxLength < minLength ||
                 (!useUppercase && !useLowercase && !useNumbers && !useSymbols),

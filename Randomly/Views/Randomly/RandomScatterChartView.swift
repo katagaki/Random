@@ -1,10 +1,3 @@
-//
-//  RandomScatterChartView.swift
-//  Random
-//
-//  Created by Claude on 2026/04/01.
-//
-
 import SwiftUI
 import Charts
 
@@ -37,7 +30,6 @@ struct RandomScatterChartView: View {
         .randomlyNavigation(title: "Chart.Scatter.ViewTitle")
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: dataPoints.map {
                 "(\(String(format: "%.1f", $0.xValue)), \(String(format: "%.1f", $0.yValue)))"

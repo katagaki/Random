@@ -1,10 +1,3 @@
-//
-//  GroupDictionaryView.swift
-//  Random
-//
-//  Created by Claude on 2026/03/31.
-//
-
 import SwiftUI
 
 struct GroupDictionaryView: View {
@@ -35,7 +28,6 @@ struct GroupDictionaryView: View {
                 .listStyle(.plain)
                 .toolBottomSheet(
                     text: "Group.Action",
-                    icon: "rectangle.3.group",
                     action: group,
                     disabled: items.count < 2,
                     copyDisabled: groupedItems.isEmpty,

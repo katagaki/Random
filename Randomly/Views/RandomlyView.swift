@@ -1,10 +1,3 @@
-//
-//  RandomlyView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2023/08/26.
-//
-
 import SwiftUI
 
 struct RandomlyView: View {

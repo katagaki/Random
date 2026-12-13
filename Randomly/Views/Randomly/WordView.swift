@@ -1,10 +1,3 @@
-//
-//  WordView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2023/08/26.
-//
-
 import SwiftUI
 
 struct WordView: View {
@@ -67,7 +60,6 @@ struct WordView: View {
         }
         .toolBottomSheet(
             text: mode == .pick ? "Shared.Pick" : "Shared.Generate",
-            icon: "sparkles",
             action: perform,
             disabled: isAnimating,
             copyValue: word,

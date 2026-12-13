@@ -52,7 +52,6 @@ struct GenerateTokenView: View {
         .randomlyNavigation(title: "Developer.Token.ViewTitle")
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: generatedValue
         ) {

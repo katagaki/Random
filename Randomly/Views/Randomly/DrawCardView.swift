@@ -1,10 +1,3 @@
-//
-//  DrawCardView.swift
-//  Randomly
-//
-//  Created by シン・ジャスティン on 2024/02/12.
-//
-
 import SceneKit
 import SwiftUI
 
@@ -38,7 +31,6 @@ struct DrawCardView: View {
             .resultHistory($history)
             .toolBottomSheet(
                 text: "Shared.Draw",
-                icon: "sparkles",
                 action: drawCards,
                 copyDisabled: cardsDrawn.isEmpty,
                 copyAction: copyCardNames

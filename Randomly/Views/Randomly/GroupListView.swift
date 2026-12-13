@@ -1,10 +1,3 @@
-//
-//  GroupListView.swift
-//  Random
-//
-//  Created by Claude on 2026/03/31.
-//
-
 import SwiftUI
 
 struct GroupListView: View {
@@ -72,7 +65,6 @@ struct GroupListView: View {
             }
             .toolBottomSheet(
                 text: "Group.Action",
-                icon: "rectangle.3.group",
                 action: group,
                 disabled: items.count < 2,
                 copyDisabled: groupedItems.isEmpty,

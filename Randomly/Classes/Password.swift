@@ -1,10 +1,3 @@
-//
-//  Password.swift
-//  Random
-//
-//  Created by シンジャスティン on 2023/08/28.
-//
-
 // Adapted from the Guru project
 // https://github.com/katagaki/Guru
 

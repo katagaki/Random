@@ -1,10 +1,3 @@
-//
-//  GenerateLoremIpsumView.swift
-//  Random
-//
-//  Created by Claude on 2026/03/31.
-//
-
 import SwiftUI
 
 struct GenerateLoremIpsumView: View {
@@ -85,7 +78,6 @@ struct GenerateLoremIpsumView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: result
         ) {

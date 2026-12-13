@@ -1,10 +1,3 @@
-//
-//  SelectWordFromTextView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2023/08/28.
-//
-
 import SwiftUI
 
 struct SelectWordFromTextView: View {
@@ -59,7 +52,6 @@ struct SelectWordFromTextView: View {
         }
         .toolBottomSheet(
             text: "Shared.Select",
-            icon: "lasso.sparkles",
             action: {
                 isTextFieldActive = false
                 let picked = words().randomElement()!.lowercased()

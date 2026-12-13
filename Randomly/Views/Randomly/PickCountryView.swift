@@ -1,10 +1,3 @@
-//
-//  PickCountryView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2026/02/05.
-//
-
 import SwiftUI
 
 struct PickCountryView: View {
@@ -70,7 +63,6 @@ struct PickCountryView: View {
         }
         .toolBottomSheet(
             text: "Shared.Pick",
-            icon: "sparkles",
             action: regenerate,
             copyValue: copyText,
             copyDisabled: selectedCountry == nil

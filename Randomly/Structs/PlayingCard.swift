@@ -1,10 +1,3 @@
-//
-//  PlayingCard.swift
-//  Randomly
-//
-//  Created by シン・ジャスティン on 2024/02/13.
-//
-
 import Foundation
 import SwiftUI
 

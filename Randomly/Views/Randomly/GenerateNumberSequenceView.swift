@@ -1,10 +1,3 @@
-//
-//  GenerateNumberSequenceView.swift
-//  Random
-//
-//  Created by Claude on 2026/04/01.
-//
-
 import SwiftUI
 
 struct GenerateNumberSequenceView: View {
@@ -53,7 +46,6 @@ struct GenerateNumberSequenceView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             disabled: parsedMin > parsedMax,
             copyValue: sequenceText

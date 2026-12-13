@@ -1,10 +1,3 @@
-//
-//  ShuffleLettersView.swift
-//  Random
-//
-//  Created by Claude on 2026/03/31.
-//
-
 import SwiftUI
 
 struct ShuffleLettersView: View {
@@ -25,7 +18,6 @@ struct ShuffleLettersView: View {
             }
             .toolBottomSheet(
                 text: "Shared.Shuffle",
-                icon: "arrow.up.and.down.and.sparkles",
                 action: shuffle,
                 disabled: inputText.isEmpty,
                 copyValue: result,

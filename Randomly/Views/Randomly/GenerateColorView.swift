@@ -1,10 +1,3 @@
-//
-//  GenerateColorView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2023/08/29.
-//
-
 import SwiftUI
 
 struct GenerateColorView: View {
@@ -42,7 +35,6 @@ struct GenerateColorView: View {
     @State var red: Int = 0
     @State var green: Int = 0
     @State var blue: Int = 0
-    @FocusState var isTextFieldActive: Bool
     @State private var history: [ResultHistoryItem] = []
     @State private var historyColors: [String: RGBColor] = [:]
     @State private var copiedFormat: CopyFormat?
@@ -103,7 +95,6 @@ struct GenerateColorView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: hexString
         ) {

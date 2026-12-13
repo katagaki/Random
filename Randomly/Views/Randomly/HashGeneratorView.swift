@@ -38,7 +38,6 @@ struct HashGeneratorView: View {
         .randomlyNavigation(title: "Developer.HashGenerator.ViewTitle")
         .toolBottomSheet(
             text: "Developer.HashGenerator.Action",
-            icon: "number",
             action: computeHash,
             disabled: inputText.isEmpty,
             copyValue: result,

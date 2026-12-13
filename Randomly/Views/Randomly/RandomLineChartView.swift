@@ -1,10 +1,3 @@
-//
-//  RandomLineChartView.swift
-//  Random
-//
-//  Created by Claude on 2026/04/01.
-//
-
 import SwiftUI
 import Charts
 
@@ -35,7 +28,6 @@ struct RandomLineChartView: View {
         .randomlyNavigation(title: "Chart.Line.ViewTitle")
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: dataPoints.map { "\($0.label): \($0.value)" }.joined(separator: ", ")
         ) {

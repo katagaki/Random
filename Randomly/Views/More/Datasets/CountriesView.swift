@@ -1,10 +1,3 @@
-//
-//  CountriesView.swift
-//  Randomly
-//
-//  Created by シン・ジャスティン on 2026/02/06.
-//
-
 import SwiftUI
 
 struct CountriesView: View {

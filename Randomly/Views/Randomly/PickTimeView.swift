@@ -1,16 +1,8 @@
-//
-//  PickTimeView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2023/08/29.
-//
-
 import SwiftUI
 
 struct PickTimeView: View {
 
     @State var generatedTime: Date = Date()
-    @FocusState var isTextFieldActive: Bool
     @State private var history: [ResultHistoryItem] = []
     @State private var historyTimes: [String: Date] = [:]
 
@@ -33,7 +25,6 @@ struct PickTimeView: View {
         }
         .toolBottomSheet(
             text: "Shared.Pick",
-            icon: "sparkles",
             action: regenerate,
             copyValue: formattedTime()
         )

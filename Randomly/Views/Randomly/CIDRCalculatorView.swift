@@ -92,7 +92,6 @@ struct CIDRCalculatorView: View {
         .randomlyNavigation(title: "Networking.CIDRCalculator.ViewTitle")
         .toolBottomSheet(
             text: "Networking.CIDR.Calculate",
-            icon: "network",
             action: calculate,
             disabled: cidrInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
             copyValue: calculated?.summaryText() ?? "",

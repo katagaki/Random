@@ -1,10 +1,3 @@
-//
-//  GenerateCoordinateView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2026/02/06.
-//
-
 import SwiftUI
 import MapKit
 import CoreLocation
@@ -14,7 +7,6 @@ struct GenerateCoordinateView: View {
     @State var latitude: Double = 0.0
     @State var longitude: Double = 0.0
     @State var position: MapCameraPosition = .automatic
-    @FocusState var isTextFieldActive: Bool
     @State private var history: [ResultHistoryItem] = []
     @State private var historyCoordinates: [String: (Double, Double)] = [:]
     @State private var placeName: String?
@@ -54,7 +46,6 @@ struct GenerateCoordinateView: View {
         }
         .toolBottomSheet(
             text: "Shared.Generate",
-            icon: "sparkles",
             action: regenerate,
             copyValue: copyText
         ) {

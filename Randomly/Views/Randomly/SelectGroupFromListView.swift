@@ -1,10 +1,3 @@
-//
-//  SelectGroupFromListView.swift
-//  Random
-//
-//  Created by Claude on 2026/03/31.
-//
-
 import SwiftUI
 
 struct SelectGroupFromListView: View {
@@ -82,7 +75,6 @@ struct SelectGroupFromListView: View {
             }
             .toolBottomSheet(
                 text: "Shared.Select",
-                icon: "lasso.sparkles",
                 action: selectGroup,
                 disabled: items.isEmpty,
                 copyDisabled: selectedItems.isEmpty,

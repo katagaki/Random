@@ -1,10 +1,3 @@
-//
-//  TossCoinView.swift
-//  Random
-//
-//  Created by シン・ジャスティン on 3/9/23.
-//
-
 import SceneKit
 import SwiftUI
 
@@ -36,7 +29,6 @@ struct TossCoinView: View {
         }
         .toolBottomSheet(
             text: "Shared.Do.FlipCoin",
-            icon: "hands.sparkles.fill",
             action: { controller.flip() },
             copyHidden: true,
             hapticOnAction: false

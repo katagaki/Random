@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// A reusable range input view with from/to text fields
 struct RangeInputView: View {
     let label: LocalizedStringKey
     @Binding var rangeStart: Int

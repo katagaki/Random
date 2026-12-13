@@ -1,10 +1,3 @@
-//
-//  ListIntents.swift
-//  Intents
-//
-//  Created by シン・ジャスティン on 2026/12/13.
-//
-
 import AppIntents
 import Foundation
 

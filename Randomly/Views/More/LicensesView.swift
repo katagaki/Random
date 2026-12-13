@@ -1,10 +1,3 @@
-//
-//  LicensesView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2026/02/05.
-//
-
 import SwiftUI
 
 struct LicensesView: View {

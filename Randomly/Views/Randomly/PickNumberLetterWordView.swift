@@ -1,10 +1,3 @@
-//
-//  PickNumberLetterWordView.swift
-//  Random
-//
-//  Created by シンジャスティン on 2023/08/26.
-//
-
 import Combine
 import SwiftUI
 
@@ -93,7 +86,6 @@ private struct PickNumberBottomSheetModifier: ViewModifier {
         case .number:
             content.toolBottomSheet(
                 text: "Shared.Pick",
-                icon: "sparkles",
                 action: action,
                 disabled: isPickDisabled,
                 copyValue: result
@@ -139,7 +131,6 @@ private struct PickNumberBottomSheetModifier: ViewModifier {
         case .letter:
             content.toolBottomSheet(
                 text: "Shared.Pick",
-                icon: "sparkles",
                 action: action,
                 copyValue: result
             )
