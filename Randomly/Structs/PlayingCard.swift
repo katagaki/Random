@@ -26,13 +26,4 @@ struct PlayingCard: Identifiable {
     func imageName() -> String {
         return "\(type.rawValue)\(number)"
     }
-
-    func color() -> Color {
-        switch type {
-        case .club, .spade:
-            return Color.black
-        case .diamond, .heart:
-            return Color.red
-        }
-    }
 }
