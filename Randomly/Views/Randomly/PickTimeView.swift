@@ -11,6 +11,8 @@ struct PickTimeView: View {
 
     @State var generatedTime: Date = Date()
     @FocusState var isTextFieldActive: Bool
+    @State private var history: [ResultHistoryItem] = []
+    @State private var historyTimes: [String: Date] = [:]
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -22,6 +24,13 @@ struct PickTimeView: View {
             regenerate()
         }
         .randomlyNavigation(title: "Generate.Time.ViewTitle")
+        .resultHistory($history) { item in
+            if let time = historyTimes[item.value] {
+                animateChange {
+                    generatedTime = time
+                }
+            }
+        }
         .actionBar(
             text: "Shared.Pick",
             icon: "sparkles",
@@ -46,6 +55,9 @@ struct PickTimeView: View {
 
             generatedTime = calendar.date(from: components) ?? Date()
         }
+        let formatted = formattedTime()
+        historyTimes[formatted] = generatedTime
+        history.record(formatted)
     }
 
     func formattedTime() -> String {

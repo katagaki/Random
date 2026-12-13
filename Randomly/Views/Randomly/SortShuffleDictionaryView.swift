@@ -11,6 +11,7 @@ struct SortShuffleDictionaryView: View {
 
     @State var mode: DictionaryOperationMode
     @State var items: [SelectItem] = []
+    @State private var sortByKeyFeedbackTrigger: Int = 0
 
     init(mode: DictionaryOperationMode = .shuffle) {
         self._mode = State(initialValue: mode)
@@ -45,6 +46,7 @@ struct SortShuffleDictionaryView: View {
                             items.sort { lhs, rhs in
                                 lhs.id < rhs.id
                             }
+                            sortByKeyFeedbackTrigger += 1
                         } label: {
                             Label("Shared.Sort.ByKey", systemImage: "arrow.up.and.down")
                                 .bold()
@@ -55,6 +57,7 @@ struct SortShuffleDictionaryView: View {
                         .buttonStyle(.borderedProminent)
                         .clipShape(RoundedRectangle(cornerRadius: 99))
                         .disabled(items.count == 0)
+                        .sensoryFeedback(.impact(weight: .light), trigger: sortByKeyFeedbackTrigger)
                     }
                     .frame(maxWidth: .infinity)
                 case .shuffle:

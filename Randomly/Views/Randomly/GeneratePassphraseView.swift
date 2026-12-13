@@ -13,6 +13,7 @@ struct GeneratePassphraseView: View {
     @State var wordCount: Float = 4
     @State var separator: String = "-"
     @State var words: [String] = []
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -26,6 +27,7 @@ struct GeneratePassphraseView: View {
                     .contentTransition(.numericText())
             }
             .scrollIndicators(.hidden)
+            .tapToCopy(passphrase)
             Spacer()
             VStack(alignment: .center, spacing: 0.0) {
                 Divider()
@@ -49,6 +51,11 @@ struct GeneratePassphraseView: View {
             regenerate()
         }
         .randomlyNavigation(title: "Generate.Passphrase.ViewTitle")
+        .resultHistory($history) { item in
+            animateChange {
+                passphrase = item.value
+            }
+        }
         .actionBar(
             text: "Shared.Generate",
             icon: "sparkles",
@@ -73,5 +80,6 @@ struct GeneratePassphraseView: View {
             let selected = (0..<Int(wordCount)).compactMap { _ in words.randomElement() }
             passphrase = selected.joined(separator: separator)
         }
+        history.record(passphrase)
     }
 }

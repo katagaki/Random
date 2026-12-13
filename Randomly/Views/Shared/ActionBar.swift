@@ -17,6 +17,11 @@ struct ActionBar: View {
     var primaryAction: () -> Void
     var copyAction: (() -> Void)?
 
+    @State private var showCopyConfirmation: Bool = false
+    @State private var copyFeedbackTrigger: Int = 0
+    @State private var copyResetTask: Task<Void, Never>?
+    @State private var primaryFeedbackTrigger: Int = 0
+
     var body: some View {
         HStack(alignment: .center, spacing: 8.0) {
             copyButton()
@@ -32,16 +37,19 @@ struct ActionBar: View {
             Button {
                 if let copyAction = copyAction {
                     copyAction()
+                    triggerCopyConfirmation()
                 }
             } label: {
-                Image(systemName: "doc.on.doc")
+                Image(systemName: showCopyConfirmation ? "checkmark" : "doc.on.doc")
+                    .contentTransition(.symbolEffect(.replace))
                     .padding(.horizontal, 4.0)
                     .frame(width: 42.0, height: 42.0, alignment: .center)
             }
-            .accessibilityLabel(Text(.sharedCopy))
+            .accessibilityLabel(Text(showCopyConfirmation ? .sharedCopied : .sharedCopy))
             .buttonStyle(.bordered)
             .clipShape(Circle())
             .disabled(copyDisabled)
+            .sensoryFeedback(.success, trigger: copyFeedbackTrigger)
         }
     }
 
@@ -49,6 +57,7 @@ struct ActionBar: View {
     func primaryActionButton() -> some View {
         Button {
             primaryAction()
+            primaryFeedbackTrigger += 1
         } label: {
             Label(primaryActionText, systemImage: primaryActionIconName)
                 .bold()
@@ -58,6 +67,7 @@ struct ActionBar: View {
         .buttonStyle(.borderedProminent)
         .clipShape(RoundedRectangle(cornerRadius: 99))
         .disabled(primaryActionDisabled)
+        .sensoryFeedback(.impact(weight: .light), trigger: primaryFeedbackTrigger)
     }
 
     @ViewBuilder
@@ -70,6 +80,48 @@ struct ActionBar: View {
                 .layoutPriority(1)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private func triggerCopyConfirmation() {
+        copyFeedbackTrigger += 1
+        showCopyConfirmation = true
+        copyResetTask?.cancel()
+        copyResetTask = Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            guard !Task.isCancelled else { return }
+            showCopyConfirmation = false
+        }
+    }
+}
+
+struct CopyToolbarButton: View {
+    var disabled: Bool = false
+    var action: () -> Void
+
+    @State private var showConfirmation: Bool = false
+    @State private var feedbackTrigger: Int = 0
+    @State private var resetTask: Task<Void, Never>?
+
+    var body: some View {
+        Button {
+            action()
+            feedbackTrigger += 1
+            showConfirmation = true
+            resetTask?.cancel()
+            resetTask = Task {
+                try? await Task.sleep(for: .seconds(1.5))
+                guard !Task.isCancelled else { return }
+                showConfirmation = false
+            }
+        } label: {
+            Label(
+                showConfirmation ? .sharedCopied : .sharedCopy,
+                systemImage: showConfirmation ? "checkmark" : "doc.on.doc"
+            )
+            .contentTransition(.symbolEffect(.replace))
+        }
+        .disabled(disabled)
+        .sensoryFeedback(.success, trigger: feedbackTrigger)
     }
 }
 
@@ -85,16 +137,19 @@ struct ActionBarModifier: ViewModifier {
 
     var pasteAction: (() -> Void)?
     var pasteDisabled: Binding<Bool>?
+    var hapticOnAction: Bool = true
+
+    @State private var primaryFeedbackTrigger: Int = 0
 
     func body(content: Content) -> some View {
         content
             .toolbar {
                 if !copyHidden, copyValue != nil {
                     ToolbarItem(placement: .bottomBar) {
-                        Button(action: copy) {
-                            Label(.sharedCopy, systemImage: "doc.on.doc")
-                        }
-                        .disabled(copyDisabled?.wrappedValue ?? false)
+                        CopyToolbarButton(
+                            disabled: copyDisabled?.wrappedValue ?? false,
+                            action: copy
+                        )
                     }
                 }
                 if let pasteAction {
@@ -109,10 +164,16 @@ struct ActionBarModifier: ViewModifier {
                     Button(
                         LocalizedStringKey(text),
                         systemImage: icon,
-                        action: action
+                        action: {
+                            action()
+                            if hapticOnAction {
+                                primaryFeedbackTrigger += 1
+                            }
+                        }
                     )
                     .buttonStyle(.glassProminent)
                     .disabled(disabled)
+                    .sensoryFeedback(.impact(weight: .light), trigger: primaryFeedbackTrigger)
                 }
             }
     }
@@ -135,7 +196,8 @@ extension View {
         copyHidden: Bool = false,
         copyDisabled: Binding<Bool>? = .constant(false),
         pasteAction: (() -> Void)? = nil,
-        pasteDisabled: Binding<Bool>? = .constant(false)
+        pasteDisabled: Binding<Bool>? = .constant(false),
+        hapticOnAction: Bool = true
     ) -> some View {
         modifier(
             ActionBarModifier(
@@ -147,7 +209,8 @@ extension View {
                 copyHidden: copyHidden,
                 copyDisabled: copyDisabled,
                 pasteAction: pasteAction,
-                pasteDisabled: pasteDisabled
+                pasteDisabled: pasteDisabled,
+                hapticOnAction: hapticOnAction
             )
         )
     }

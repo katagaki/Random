@@ -10,6 +10,7 @@ import SwiftUI
 struct PickDayOfWeekView: View {
 
     @State var generatedDay: Int = 1
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -21,6 +22,14 @@ struct PickDayOfWeekView: View {
             regenerate()
         }
         .randomlyNavigation(title: "Pick.DayOfWeek.ViewTitle")
+        .resultHistory($history) { item in
+            let symbols = DateFormatter().standaloneWeekdaySymbols ?? []
+            if let index = symbols.firstIndex(of: item.value) {
+                animateChange {
+                    generatedDay = index + 1
+                }
+            }
+        }
         .actionBar(
             text: "Shared.Pick",
             icon: "sparkles",
@@ -34,6 +43,7 @@ struct PickDayOfWeekView: View {
         animateChange {
             generatedDay = Int.random(in: 1...7)
         }
+        history.record(formattedDay())
     }
 
     func formattedDay() -> String {

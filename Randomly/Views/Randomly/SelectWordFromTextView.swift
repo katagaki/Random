@@ -46,6 +46,7 @@ struct SelectWordFromTextView: View {
     @State var text: String = ""
     @State var selectedWord: String?
     @FocusState var isTextFieldActive: Bool
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -61,7 +62,9 @@ struct SelectWordFromTextView: View {
             icon: "lasso.sparkles",
             action: {
                 isTextFieldActive = false
-                selectedWord = words().randomElement()!.lowercased()
+                let picked = words().randomElement()!.lowercased()
+                selectedWord = picked
+                history.record(picked)
             },
             disabled: .constant(words().count == 0),
             copyValue: .init(
@@ -71,6 +74,13 @@ struct SelectWordFromTextView: View {
             copyDisabled: .constant(selectedWord == nil)
         )
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ResultHistoryButton(items: $history) { item in
+                    animateChange {
+                        selectedWord = item.value
+                    }
+                }
+            }
             if let languageCode = Locale.current.language.languageCode {
                 if languageCode != .english {
                     ToolbarItem(placement: .navigationBarTrailing) {

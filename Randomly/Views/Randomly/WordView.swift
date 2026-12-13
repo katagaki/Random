@@ -38,6 +38,7 @@ struct WordView: View {
     @State var wordLength: Float = 8
     @State var words: [String] = []
     @State var isAnimating: Bool = false
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -51,6 +52,7 @@ struct WordView: View {
                     .contentTransition(.numericText())
             }
             .scrollIndicators(.hidden)
+            .tapToCopy(word)
             Spacer()
             VStack(alignment: .center, spacing: 0.0) {
                 Divider()
@@ -70,6 +72,11 @@ struct WordView: View {
             }
         }
         .randomlyNavigation(title: "Word.ViewTitle")
+        .resultHistory($history) { item in
+            animateChange {
+                word = item.value
+            }
+        }
         .onAppear {
             perform()
         }
@@ -118,6 +125,7 @@ struct WordView: View {
             animateChange {
                 word = picked
             }
+            history.record(picked)
         }
     }
 
@@ -206,6 +214,9 @@ struct WordView: View {
                 }
             }
             isAnimating = false
+            await MainActor.run {
+                history.record(word)
+            }
         }
     }
 }

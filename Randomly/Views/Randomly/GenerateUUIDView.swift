@@ -10,6 +10,7 @@ struct GenerateUUIDView: View {
 
     @State var version: UUIDVersion
     @State var generatedUUID: String = ""
+    @State private var history: [ResultHistoryItem] = []
 
     init(version: UUIDVersion = .version4) {
         self._version = State(initialValue: version)
@@ -27,6 +28,7 @@ struct GenerateUUIDView: View {
                     .contentTransition(.numericText())
             }
             .scrollIndicators(.hidden)
+            .tapToCopy(generatedUUID)
             Spacer()
             VStack(alignment: .center, spacing: 0.0) {
                 Divider()
@@ -46,6 +48,11 @@ struct GenerateUUIDView: View {
             regenerate()
         }
         .randomlyNavigation(title: "Generate.UUID.ViewTitle")
+        .resultHistory($history) { item in
+            animateChange {
+                generatedUUID = item.value
+            }
+        }
         .actionBar(
             text: "Shared.Generate",
             icon: "sparkles",
@@ -64,6 +71,7 @@ struct GenerateUUIDView: View {
                 generatedUUID = Self.generateUUIDv7()
             }
         }
+        history.record(generatedUUID)
     }
 
     static func generateUUIDv7() -> String {

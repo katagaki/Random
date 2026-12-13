@@ -13,6 +13,8 @@ struct SelectItemFromListView: View {
     @State var items: [SelectItem] = []
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
+    @State private var selectFeedbackTrigger: Int = 0
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -75,18 +77,23 @@ struct SelectItemFromListView: View {
                 }
                 .toolbar {
                     ToolbarItemGroup(placement: .bottomBar) {
-                        Button(.sharedCopy, systemImage: "doc.on.doc") {
-                            UIPasteboard.general.string = selectedItem!.value
+                        CopyToolbarButton(disabled: selectedItem == nil) {
+                            if let selectedItem {
+                                UIPasteboard.general.string = selectedItem.value
+                            }
                         }
-                        .disabled(selectedItem == nil)
                     }
                     ToolbarItemGroup(placement: .bottomBar) {
                         Button(.sharedSelect, systemImage: "lasso.sparkles") {
-                            selectedItem = items.randomElement()!
-                            scrollView.scrollTo(selectedItem!, anchor: .center)
+                            let picked = items.randomElement()!
+                            selectedItem = picked
+                            history.record(picked.value)
+                            selectFeedbackTrigger += 1
+                            scrollView.scrollTo(picked, anchor: .center)
                         }
                         .buttonStyle(.glassProminent)
                         .disabled(items.count == 0)
+                        .sensoryFeedback(.impact(weight: .light), trigger: selectFeedbackTrigger)
                     }
                 }
             }
@@ -94,6 +101,13 @@ struct SelectItemFromListView: View {
         .navigationTitle("Select.ItemFromList.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ResultHistoryButton(items: $history) { item in
+                    if let match = items.first(where: { $0.value == item.value }) {
+                        selectedItem = match
+                    }
+                }
+            }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
                     items.removeAll()

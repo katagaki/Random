@@ -18,6 +18,7 @@ struct CountView: View {
     @State var currentValue: Int = 0
     @State var hasStarted: Bool = false
     @FocusState var isTextFieldActive: Bool
+    @State private var countFeedbackTrigger: Int = 0
 
     init(mode: CountMode = .up) {
         self._mode = State(initialValue: mode)
@@ -107,9 +108,11 @@ struct CountView: View {
                 ToolbarItemGroup(placement: .bottomBar) {
                     Button("Count.Start", systemImage: "play.fill") {
                         start()
+                        countFeedbackTrigger += 1
                     }
                     .buttonStyle(.glassProminent)
                     .disabled(useRange && rangeEnd <= rangeStart)
+                    .sensoryFeedback(.impact(weight: .light), trigger: countFeedbackTrigger)
                 }
             } else {
                 ToolbarItemGroup(placement: .bottomBar) {
@@ -123,8 +126,10 @@ struct CountView: View {
                         systemImage: mode == .up ? "plus" : "minus"
                     ) {
                         change()
+                        countFeedbackTrigger += 1
                     }
                     .buttonStyle(.glassProminent)
+                    .sensoryFeedback(.impact(weight: .light), trigger: countFeedbackTrigger)
                 }
             }
         }
