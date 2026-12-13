@@ -14,6 +14,7 @@ struct SortShuffleListView: View {
     @State var items: [SelectItem] = []
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
+    @State private var operationFeedbackTrigger: Int = 0
 
     var persistenceKey: String {
         mode == .shuffle ? "shuffleListItems" : "sortListItems"
@@ -66,19 +67,20 @@ struct SortShuffleListView: View {
                 }
             }
             ToolbarItemGroup(placement: .bottomBar) {
-                Button(.sharedCopy, systemImage: "doc.on.doc") {
+                CopyToolbarButton(disabled: items.isEmpty) {
                     UIPasteboard.general.string = items.reduce(into: "", { result, item in
                         result += "\(item.value)\n"
                     })
                 }
-                .disabled(items.isEmpty)
             }
             ToolbarItemGroup(placement: .bottomBar) {
                 Button(operationButtonLabel, systemImage: operationButtonIcon) {
                     performOperation()
+                    operationFeedbackTrigger += 1
                 }
                 .buttonStyle(.glassProminent)
                 .disabled(items.isEmpty)
+                .sensoryFeedback(.impact(weight: .light), trigger: operationFeedbackTrigger)
             }
         }
         .onAppear {
@@ -104,7 +106,6 @@ struct SortShuffleListView: View {
             return "Shared.Shuffle"
         }
     }
-
 
     private var operationButtonIcon: String {
         switch mode {

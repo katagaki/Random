@@ -14,6 +14,7 @@ struct GroupListView: View {
     @State var groupCount: Float = 2
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
+    @State private var groupFeedbackTrigger: Int = 0
 
     var maxGroupCount: Float {
         max(Float(items.count), 2)
@@ -115,17 +116,18 @@ struct GroupListView: View {
                 }
             }
             ToolbarItemGroup(placement: .bottomBar) {
-                Button(.sharedCopy, systemImage: "doc.on.doc") {
+                CopyToolbarButton(disabled: groupedItems.isEmpty) {
                     copyGroups()
                 }
-                .disabled(groupedItems.isEmpty)
             }
             ToolbarItemGroup(placement: .bottomBar) {
                 Button("Group.Action", systemImage: "rectangle.3.group") {
                     group()
+                    groupFeedbackTrigger += 1
                 }
                 .buttonStyle(.glassProminent)
                 .disabled(items.count < 2)
+                .sensoryFeedback(.impact(weight: .light), trigger: groupFeedbackTrigger)
             }
         }
         .onAppear {

@@ -14,12 +14,17 @@ struct GenerateNumberSequenceView: View {
     @State var minimum: String = "1"
     @State var maximum: String = "100"
     @FocusState var isTextFieldActive: Bool
+    @State private var history: [ResultHistoryItem] = []
+
+    var sequenceText: String {
+        numbers.map(String.init).joined(separator: ", ")
+    }
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
             Spacer()
             ScrollView(.horizontal) {
-                Text(numbers.map(String.init).joined(separator: ", "))
+                Text(sequenceText)
                     .font(.system(size: 30, weight: .heavy, design: .rounded))
                     .lineLimit(1)
                     .textSelection(.enabled)
@@ -27,6 +32,7 @@ struct GenerateNumberSequenceView: View {
                     .contentTransition(.numericText())
             }
             .scrollIndicators(.hidden)
+            .tapToCopy(sequenceText)
             Spacer()
             VStack(alignment: .center, spacing: 0.0) {
                 Divider()
@@ -59,12 +65,22 @@ struct GenerateNumberSequenceView: View {
             regenerate()
         }
         .randomlyNavigation(title: "Generate.NumberSequence.ViewTitle")
+        .resultHistory($history) { item in
+            let parsed = item.value
+                .components(separatedBy: ", ")
+                .compactMap(Int.init)
+            if !parsed.isEmpty {
+                animateChange {
+                    numbers = parsed
+                }
+            }
+        }
         .actionBar(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
             disabled: .constant(parsedMin > parsedMax),
-            copyValue: .constant(numbers.map(String.init).joined(separator: ", "))
+            copyValue: .constant(sequenceText)
         )
     }
 
@@ -83,5 +99,6 @@ struct GenerateNumberSequenceView: View {
         animateChange {
             numbers = (0..<Int(count)).map { _ in Int.random(in: min...max) }
         }
+        history.record(sequenceText)
     }
 }

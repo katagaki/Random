@@ -13,6 +13,8 @@ struct PickDateView: View {
     @State var startDate: Date = Date(timeIntervalSince1970: 885686400)
     @State var endDate: Date = Date()
     @FocusState var isTextFieldActive: Bool
+    @State private var history: [ResultHistoryItem] = []
+    @State private var historyDates: [String: Date] = [:]
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -43,6 +45,13 @@ struct PickDateView: View {
             regenerate()
         }
         .randomlyNavigation(title: "Generate.Date.ViewTitle")
+        .resultHistory($history) { item in
+            if let date = historyDates[item.value] {
+                animateChange {
+                    generatedDate = date
+                }
+            }
+        }
         .actionBar(
             text: "Shared.Pick",
             icon: "sparkles",
@@ -59,6 +68,9 @@ struct PickDateView: View {
             let randomInterval = TimeInterval.random(in: startInterval...endInterval)
             generatedDate = Date(timeIntervalSince1970: randomInterval)
         }
+        let formatted = formattedDate()
+        historyDates[formatted] = generatedDate
+        history.record(formatted)
     }
 
     func formattedDate() -> String {

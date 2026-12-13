@@ -9,10 +9,21 @@ import SwiftUI
 
 struct GenerateColorView: View {
 
+    private struct RGBColor {
+        let red: Int
+        let green: Int
+        let blue: Int
+    }
+
     @State var red: Int = 0
     @State var green: Int = 0
     @State var blue: Int = 0
     @FocusState var isTextFieldActive: Bool
+    @State private var history: [ResultHistoryItem] = []
+    @State private var historyColors: [String: RGBColor] = [:]
+    @State private var swiftUICodeCopied: Bool = false
+    @State private var swiftUICodeCopyTrigger: Int = 0
+    @State private var swiftUICodeResetTask: Task<Void, Never>?
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -41,6 +52,7 @@ struct GenerateColorView: View {
                         .textSelection(.enabled)
                 }
             }
+            .tapToCopy("#\(hex())")
             Spacer()
             Divider()
             HStack(alignment: .center, spacing: 8.0) {
@@ -75,12 +87,39 @@ struct GenerateColorView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(.sharedCopySwiftUICode) {
+                ResultHistoryButton(items: $history) { item in
+                    if let rgb = historyColors[item.value] {
+                        withAnimation(.default.speed(2)) {
+                            red = rgb.red
+                            green = rgb.green
+                            blue = rgb.blue
+                        }
+                    }
+                }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
                     UIPasteboard.general.string =
                     """
                     Color(red: \(red) / 255, green: \(green) / 255, blue: \(blue) / 255)
                     """
+                    swiftUICodeCopyTrigger += 1
+                    swiftUICodeCopied = true
+                    swiftUICodeResetTask?.cancel()
+                    swiftUICodeResetTask = Task {
+                        try? await Task.sleep(for: .seconds(1.5))
+                        guard !Task.isCancelled else { return }
+                        swiftUICodeCopied = false
+                    }
+                } label: {
+                    if swiftUICodeCopied {
+                        Label(.sharedCopied, systemImage: "checkmark")
+                            .contentTransition(.symbolEffect(.replace))
+                    } else {
+                        Text(.sharedCopySwiftUICode)
+                    }
                 }
+                .sensoryFeedback(.success, trigger: swiftUICodeCopyTrigger)
             }
         }
         .actionBar(
@@ -98,6 +137,10 @@ struct GenerateColorView: View {
             green = (0..<255).randomElement() ?? 0
             blue = (0..<255).randomElement() ?? 0
         }
+        let hexString = "#\(hex())"
+        let rgbString = "\(red), \(green), \(blue)"
+        historyColors[rgbString] = RGBColor(red: red, green: green, blue: blue)
+        history.record(rgbString, displayText: "\(hexString)  (\(rgbString))")
     }
 
     func hex() -> String {
