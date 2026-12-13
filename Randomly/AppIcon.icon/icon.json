@@ -1,129 +1,192 @@
 {
-  "fill" : {
-    "linear-gradient" : [
-      "display-p3:0.68627,0.90196,0.51765,1.00000",
-      "display-p3:0.21569,0.49804,0.21176,1.00000"
+  "fill": {
+    "linear-gradient": [
+      "display-p3:0.95,0.98,0.95,1.0",
+      "display-p3:0.82,0.92,0.85,1.0"
     ],
-    "orientation" : {
-      "start" : {
-        "x" : 0.5,
-        "y" : 0
+    "orientation": {
+      "start": {
+        "x": 0.5,
+        "y": 0
       },
-      "stop" : {
-        "x" : 0.5,
-        "y" : 0.7
+      "stop": {
+        "x": 0.5,
+        "y": 1
       }
     }
   },
-  "groups" : [
+  "groups": [
     {
-      "blend-mode-specializations" : [
+      "name": "Tile Glyphs",
+      "layers": [
         {
-          "value" : "hard-light"
-        },
-        {
-          "appearance" : "dark",
-          "value" : "normal"
-        },
-        {
-          "appearance" : "tinted",
-          "value" : "hard-light"
+          "name": "White Glyphs",
+          "image-name": "glyphs.svg",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "display-p3:0.95,0.99,0.96,1.0"
+              }
+            }
+          ]
         }
       ],
-      "layers" : [
-        {
-          "fill-specializations" : [
-            {
-              "appearance" : "dark",
-              "value" : {
-                "linear-gradient" : [
-                  "display-p3:0.68627,0.90196,0.51765,1.00000",
-                  "srgb:0.21569,0.87843,0.21176,1.00000"
-                ],
-                "orientation" : {
-                  "start" : {
-                    "x" : 0.5,
-                    "y" : 0
-                  },
-                  "stop" : {
-                    "x" : 0.5,
-                    "y" : 0.7
-                  }
-                }
-              }
-            }
-          ],
-          "image-name" : "Randomly.004.png",
-          "name" : "Shuffle"
-        },
-        {
-          "fill-specializations" : [
-            {
-              "appearance" : "dark",
-              "value" : {
-                "solid" : "srgb:0.68627,0.90196,0.51765,1.00000"
-              }
-            }
-          ],
-          "image-name" : "Randomly.005.png",
-          "name" : "Right 1a",
-          "opacity" : 0.77
-        },
-        {
-          "fill-specializations" : [
-            {
-              "appearance" : "dark",
-              "value" : {
-                "solid" : "srgb:0.21569,0.87843,0.21176,1.00000"
-              }
-            }
-          ],
-          "image-name" : "Randomly.006.png",
-          "name" : "Right 1b",
-          "opacity" : 0.56
-        },
-        {
-          "fill-specializations" : [
-            {
-              "appearance" : "dark",
-              "value" : {
-                "solid" : "srgb:0.68627,0.90196,0.51765,1.00000"
-              }
-            }
-          ],
-          "image-name" : "Randomly.007.png",
-          "name" : "Right 2a",
-          "opacity" : 0.33
-        },
-        {
-          "fill-specializations" : [
-            {
-              "appearance" : "dark",
-              "value" : {
-                "solid" : "srgb:0.21569,0.87843,0.21176,1.00000"
-              }
-            }
-          ],
-          "image-name" : "Randomly.008.png",
-          "name" : "Right 2b",
-          "opacity" : 0.11
-        }
-      ],
-      "name" : "Arrows",
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 1
+      "translucency": {
+        "enabled": true,
+        "value": 0.2
       },
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.5
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.45
+      }
+    },
+    {
+      "name": "Emerald Tile",
+      "layers": [
+        {
+          "name": "Top Left Emerald",
+          "image-name": "tile-tl.svg",
+          "fill": {
+            "linear-gradient": [
+              "display-p3:0.44,0.88,0.42,1.0",
+              "display-p3:0.12,0.62,0.28,1.0"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1
+              }
+            }
+          }
+        }
+      ],
+      "translucency": {
+        "enabled": true,
+        "value": 0.36
+      },
+      "blur-material": 0.35,
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.65
+      }
+    },
+    {
+      "name": "Sky Blue Tile",
+      "layers": [
+        {
+          "name": "Top Right Blue",
+          "image-name": "tile-tr.svg",
+          "fill": {
+            "linear-gradient": [
+              "display-p3:0.32,0.72,0.98,1.0",
+              "display-p3:0.10,0.46,0.88,1.0"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1
+              }
+            }
+          }
+        }
+      ],
+      "translucency": {
+        "enabled": true,
+        "value": 0.36
+      },
+      "blur-material": 0.35,
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.65
+      }
+    },
+    {
+      "name": "Amber Tile",
+      "layers": [
+        {
+          "name": "Bottom Left Amber",
+          "image-name": "tile-bl.svg",
+          "fill": {
+            "linear-gradient": [
+              "display-p3:0.99,0.76,0.22,1.0",
+              "display-p3:0.92,0.52,0.10,1.0"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1
+              }
+            }
+          }
+        }
+      ],
+      "translucency": {
+        "enabled": true,
+        "value": 0.36
+      },
+      "blur-material": 0.35,
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.65
+      }
+    },
+    {
+      "name": "Coral Tile",
+      "layers": [
+        {
+          "name": "Bottom Right Coral",
+          "image-name": "tile-br.svg",
+          "fill": {
+            "linear-gradient": [
+              "display-p3:0.98,0.46,0.42,1.0",
+              "display-p3:0.84,0.22,0.28,1.0"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1
+              }
+            }
+          }
+        }
+      ],
+      "translucency": {
+        "enabled": true,
+        "value": 0.36
+      },
+      "blur-material": 0.35,
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.65
       }
     }
   ],
-  "supported-platforms" : {
-    "circles" : [
+  "supported-platforms": {
+    "circles": [
       "watchOS"
     ],
-    "squares" : "shared"
+    "squares": "shared"
   }
 }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+      <!-- TL (Emerald): 3 die pips -->
+      <circle cx="264" cy="264" r="30" fill="#ffffff"/>
+      <circle cx="328" cy="328" r="30" fill="#ffffff"/>
+      <circle cx="392" cy="392" r="30" fill="#ffffff"/>
+      <!-- TR (Blue): Hash # -->
+      <line x1="660" y1="252" x2="646" y2="404" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
+      <line x1="746" y1="252" x2="732" y2="404" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
+      <line x1="616" y1="298" x2="778" y2="298" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
+      <line x1="610" y1="358" x2="772" y2="358" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
+      <!-- BL (Amber): 4-point sparkle -->
+      <path d="M 328 608 C 338 666 358 686 416 696 C 358 706 338 726 328 784 C 318 726 298 706 240 696 C 298 686 318 666 328 608 Z" fill="#ffffff"/>
+      <!-- BR (Coral): Mini shuffle arrows -->
+      
+  <g transform="translate(694 696) scale(0.92)">
+    <path d="M -82 -44 L -48 -44 Q -28 -44 -14 -24 L 14 24 Q 28 44 48 44 L 62 44" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -82 44 L -48 44 Q -28 44 -14 24 L 14 -24 Q 28 -44 48 -44 L 62 -44" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 48 -78 L 94 -44 L 48 -10 Z" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M 48 10 L 94 44 L 48 78 Z" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+
+    
+</svg>
