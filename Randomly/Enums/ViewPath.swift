@@ -49,6 +49,12 @@ enum ViewPath: String, Codable, Hashable {
     case base64Decode
     case urlEncode
     case urlDecode
+    case unixTimestamp
+    case hashGenerator
+    case generateToken
+    case jwtDecoder
+    case cidrCalculator
+    case ipLister
     case moreWordlistEnglish
     case moreWordlistJapanese
     case moreCountries
@@ -102,7 +108,18 @@ enum ViewPath: String, Codable, Hashable {
         "url": .urlEncode,
         "url/encode": .urlEncode,
         "url/decode": .urlDecode,
-        "format/json": .formatJSON, "json/format": .formatJSON
+        "format/json": .formatJSON, "json/format": .formatJSON,
+        "developer/timestamp": .unixTimestamp, "convert/timestamp": .unixTimestamp,
+        "timestamp": .unixTimestamp, "unix-timestamp": .unixTimestamp,
+        "developer/hash": .hashGenerator, "generate/hash": .hashGenerator, "hash": .hashGenerator,
+        "generate/token": .generateToken, "generate/bytes": .generateToken,
+        "generate/hex": .generateToken, "generate/nanoid": .generateToken,
+        "generate/ulid": .generateToken, "developer/token": .generateToken,
+        "developer/jwt": .jwtDecoder, "decode/jwt": .jwtDecoder, "jwt/decode": .jwtDecoder, "jwt": .jwtDecoder,
+        "network/cidr": .cidrCalculator, "networking/cidr": .cidrCalculator,
+        "cidr": .cidrCalculator, "cidr/calculate": .cidrCalculator,
+        "network/ip-list": .ipLister, "networking/ip-list": .ipLister,
+        "network/ips": .ipLister, "ip-lister": .ipLister
     ]
 
     init?(url: URL) {
