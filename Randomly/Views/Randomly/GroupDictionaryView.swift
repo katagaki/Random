@@ -12,6 +12,7 @@ struct GroupDictionaryView: View {
     @State var items: [SelectItem] = []
     @State var groupedItems: [[SelectItem]] = []
     @State var groupCount: Float = 2
+    @State private var isShowingClearConfirmation: Bool = false
 
     var maxGroupCount: Float {
         max(Float(items.count), 2)
@@ -84,12 +85,24 @@ struct GroupDictionaryView: View {
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
-                    items.removeAll()
-                    groupedItems.removeAll()
+                    isShowingClearConfirmation = true
                 } label: {
                     Text("Shared.Clear")
                 }
+                .disabled(items.isEmpty)
             }
+        }
+        .confirmationDialog(
+            "Shared.Clear.Confirmation.Title",
+            isPresented: $isShowingClearConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Shared.Clear.Confirmation.Confirm", role: .destructive) {
+                items.removeAll()
+                groupedItems.removeAll()
+            }
+        } message: {
+            Text("Shared.Clear.Confirmation.Message")
         }
         .onChange(of: items) {
             groupCount = min(groupCount, maxGroupCount)

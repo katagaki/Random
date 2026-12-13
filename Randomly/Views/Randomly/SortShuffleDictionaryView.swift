@@ -12,6 +12,7 @@ struct SortShuffleDictionaryView: View {
     @State var mode: DictionaryOperationMode
     @State var items: [SelectItem] = []
     @State private var sortByKeyFeedbackTrigger: Int = 0
+    @State private var isShowingClearConfirmation: Bool = false
 
     init(mode: DictionaryOperationMode = .shuffle) {
         self._mode = State(initialValue: mode)
@@ -105,11 +106,23 @@ struct SortShuffleDictionaryView: View {
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
-                    items.removeAll()
+                    isShowingClearConfirmation = true
                 } label: {
                     Text("Shared.Clear")
                 }
+                .disabled(items.isEmpty)
             }
+        }
+        .confirmationDialog(
+            "Shared.Clear.Confirmation.Title",
+            isPresented: $isShowingClearConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Shared.Clear.Confirmation.Confirm", role: .destructive) {
+                items.removeAll()
+            }
+        } message: {
+            Text("Shared.Clear.Confirmation.Message")
         }
         .persistItems(
             key: "dictOrderItems",

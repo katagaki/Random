@@ -105,22 +105,77 @@ class Password: ObservableObject {
         }
     }
 
-    func attributed() -> AttributedString {
-        var attributedString = AttributedString(generated)
-        for indice in attributedString.characters.indices {
-            let char: Character = attributedString.characters[indice]
-            switch true {
-            case char.isUppercase:
-                attributedString[indice..<attributedString.characters.index(after: indice)].foregroundColor = .indigo
-            case char.isLowercase:
-                attributedString[indice..<attributedString.characters.index(after: indice)].foregroundColor = .blue
-            case char.isNumber:
-                attributedString[indice..<attributedString.characters.index(after: indice)].foregroundColor = .red
-            default:
-                attributedString[indice..<attributedString.characters.index(after: indice)].foregroundColor = .orange
+    func attributed(maxLineLength: Int? = nil) -> AttributedString {
+        let lines: [String]
+        if let maxLineLength, maxLineLength > 0 {
+            lines = semanticLines(maxLineLength: maxLineLength)
+        } else {
+            lines = [generated]
+        }
+
+        var result = AttributedString()
+        for (lineIndex, line) in lines.enumerated() {
+            if lineIndex > 0 {
+                result.append(AttributedString("\n"))
+            }
+            for (charIndex, char) in line.enumerated() {
+                if charIndex > 0 {
+                    result.append(AttributedString("\u{2060}"))
+                }
+                var piece = AttributedString(String(char))
+                switch true {
+                case char.isUppercase:
+                    piece.foregroundColor = .indigo
+                case char.isLowercase:
+                    piece.foregroundColor = .blue
+                case char.isNumber:
+                    piece.foregroundColor = .red
+                default:
+                    piece.foregroundColor = .orange
+                }
+                result.append(piece)
             }
         }
-        return attributedString
+        return result
+    }
+
+    private func semanticLines(maxLineLength: Int) -> [String] {
+        let chars = Array(generated)
+        guard !chars.isEmpty else { return [] }
+
+        var rawSegments: [String] = []
+        var current: [Character] = []
+
+        for (index, char) in chars.enumerated() {
+            current.append(char)
+            let isSymbol = !char.isLetter && !char.isNumber
+            let remaining = chars.count - 1 - index
+            if isSymbol, current.count > 3, remaining > 3 {
+                rawSegments.append(String(current))
+                current.removeAll()
+            }
+        }
+        if !current.isEmpty {
+            rawSegments.append(String(current))
+        }
+
+        var lines: [String] = []
+        for segment in rawSegments {
+            if segment.count <= maxLineLength {
+                lines.append(segment)
+            } else {
+                let segChars = Array(segment)
+                let lineCount = Int(ceil(Double(segChars.count) / Double(maxLineLength)))
+                let lineLength = Int(ceil(Double(segChars.count) / Double(lineCount)))
+                var start = 0
+                while start < segChars.count {
+                    let end = min(start + lineLength, segChars.count)
+                    lines.append(String(segChars[start..<end]))
+                    start = end
+                }
+            }
+        }
+        return lines
     }
 
     // swiftlint:disable identifier_name

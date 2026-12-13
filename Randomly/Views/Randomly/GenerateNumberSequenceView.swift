@@ -21,17 +21,22 @@ struct GenerateNumberSequenceView: View {
     }
 
     var body: some View {
-        ScrollView(.horizontal) {
+        ScrollView(.vertical) {
             Text(sequenceText)
-                .font(.system(size: 30, weight: .heavy, design: .rounded))
-                .lineLimit(1)
+                .font(.system(size: numbers.count > 10 ? 28 : 36, weight: .heavy, design: .rounded))
+                .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.5)
+                .fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
-                .padding()
+                .padding(.horizontal, 24)
+                .padding(.vertical, 16)
                 .contentTransition(.numericText())
+                .frame(maxWidth: .infinity)
+                .containerRelativeFrame(.vertical)
         }
         .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize)
         .tapToCopy(sequenceText)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             regenerate()
         }
