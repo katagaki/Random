@@ -88,6 +88,9 @@ struct PlainTextEditor: UIViewRepresentable {
             textView.text = text
         }
         if let placeholderLabel = textView.viewWithTag(1) as? UILabel {
+            placeholderLabel.text = NSLocalizedString(
+                placeholder.stringKey ?? "", comment: ""
+            )
             placeholderLabel.isHidden = !text.isEmpty
         }
     }
