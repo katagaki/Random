@@ -79,14 +79,12 @@ struct GenerateCoordinateView: View {
 
                 Button(action: openInMaps) {
                     Label("Generate.Coordinate.OpenInMaps", systemImage: "map")
-                        .font(.caption.weight(.semibold))
                         .lineLimit(1)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(Color.accentColor.opacity(0.14), in: Capsule())
-                        .foregroundStyle(Color.accentColor)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .controlSize(.small)
+                .fixedSize()
             }
 
             HStack(spacing: 10) {
