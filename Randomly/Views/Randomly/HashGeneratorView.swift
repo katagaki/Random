@@ -24,20 +24,7 @@ struct HashGeneratorView: View {
             placeholder: "Developer.HashGenerator.Placeholder",
             inputText: $inputText,
             result: $result
-        ) {
-            Divider()
-            VStack(spacing: 12) {
-                Picker("Developer.HashGenerator.Algorithm", selection: $algorithm) {
-                    ForEach(Algorithm.allCases, id: \.self) { algo in
-                        Text(algo.rawValue).tag(algo)
-                    }
-                }
-                .pickerStyle(.segmented)
-
-                Toggle("Developer.HashGenerator.Uppercase", isOn: $uppercase)
-            }
-            .padding()
-        }
+        )
         .onChange(of: algorithm) {
             if !inputText.isEmpty {
                 computeHash()
@@ -49,20 +36,30 @@ struct HashGeneratorView: View {
             }
         }
         .randomlyNavigation(title: "Developer.HashGenerator.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Developer.HashGenerator.Action",
             icon: "number",
             action: computeHash,
-            disabled: .constant(inputText.isEmpty),
-            copyValue: .constant(result),
-            copyDisabled: .constant(result.isEmpty),
+            disabled: inputText.isEmpty,
+            copyValue: result,
+            copyDisabled: result.isEmpty,
             pasteAction: {
                 if let string = UIPasteboard.general.string {
                     inputText = string
                     computeHash()
                 }
             }
-        )
+        ) {
+            Picker("Developer.HashGenerator.Algorithm", selection: $algorithm) {
+                ForEach(Algorithm.allCases, id: \.self) { algo in
+                    Text(algo.rawValue).tag(algo)
+                }
+            }
+            .pickerStyle(.segmented)
+
+            Toggle("Developer.HashGenerator.Uppercase", isOn: $uppercase)
+                .font(.subheadline.weight(.medium))
+        }
     }
 
     private func computeHash() {

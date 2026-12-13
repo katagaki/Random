@@ -17,30 +17,17 @@ struct GenerateUUIDView: View {
     }
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            ScrollView(.horizontal) {
-                Text(generatedUUID)
-                    .font(.system(size: 30, weight: .heavy, design: .monospaced))
-                    .lineLimit(1)
-                    .textSelection(.enabled)
-                    .padding()
-                    .contentTransition(.numericText())
-            }
-            .scrollIndicators(.hidden)
-            .tapToCopy(generatedUUID)
-            Spacer()
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                Picker("Generate.UUID.Version", selection: $version) {
-                    ForEach(UUIDVersion.allCases, id: \.self) { item in
-                        Text(LocalizedStringKey(item.rawValue)).tag(item)
-                    }
-                }
-                .pickerStyle(.segmented)
+        ScrollView(.horizontal) {
+            Text(generatedUUID)
+                .font(.system(size: 30, weight: .heavy, design: .monospaced))
+                .lineLimit(1)
+                .textSelection(.enabled)
                 .padding()
-            }
+                .contentTransition(.numericText())
         }
+        .scrollIndicators(.hidden)
+        .tapToCopy(generatedUUID)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             regenerate()
         }
@@ -53,13 +40,19 @@ struct GenerateUUIDView: View {
                 generatedUUID = item.value
             }
         }
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant(generatedUUID)
-        )
+            copyValue: generatedUUID
+        ) {
+            Picker("Generate.UUID.Version", selection: $version) {
+                ForEach(UUIDVersion.allCases, id: \.self) { item in
+                    Text(LocalizedStringKey(item.rawValue)).tag(item)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
     }
 
     func regenerate() {

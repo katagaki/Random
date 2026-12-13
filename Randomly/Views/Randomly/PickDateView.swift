@@ -17,48 +17,40 @@ struct PickDateView: View {
     @State private var historyDates: [String: Date] = [:]
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            LargeDisplayTextView(formattedDate())
-            Spacer()
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                VStack(alignment: .leading, spacing: 8.0) {
-                    HStack(alignment: .center, spacing: 4.0) {
-                        Text("Shared.RangeFrom")
-                            .font(.body)
-                            .bold()
-                        DatePicker("", selection: $startDate, displayedComponents: [.date])
-                            .labelsHidden()
-                        Text("Shared.RangeTo")
-                            .font(.body)
-                            .bold()
-                        DatePicker("", selection: $endDate, displayedComponents: [.date])
-                            .labelsHidden()
-                        Spacer(minLength: 0.0)
+        LargeDisplayTextView(formattedDate())
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .task {
+                regenerate()
+            }
+            .randomlyNavigation(title: "Generate.Date.ViewTitle")
+            .resultHistory($history) { item in
+                if let date = historyDates[item.value] {
+                    animateChange {
+                        generatedDate = date
                     }
                 }
-                .padding()
             }
-        }
-        .task {
-            regenerate()
-        }
-        .randomlyNavigation(title: "Generate.Date.ViewTitle")
-        .resultHistory($history) { item in
-            if let date = historyDates[item.value] {
-                animateChange {
-                    generatedDate = date
+            .toolBottomSheet(
+                text: "Shared.Pick",
+                icon: "sparkles",
+                action: regenerate,
+                disabled: endDate <= startDate,
+                copyValue: formattedDate()
+            ) {
+                HStack(spacing: 8) {
+                    Text("Shared.RangeFrom")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    DatePicker("", selection: $startDate, displayedComponents: [.date])
+                        .labelsHidden()
+                    Text("Shared.RangeTo")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    DatePicker("", selection: $endDate, displayedComponents: [.date])
+                        .labelsHidden()
+                    Spacer(minLength: 0)
                 }
             }
-        }
-        .actionBar(
-            text: "Shared.Pick",
-            icon: "sparkles",
-            action: regenerate,
-            disabled: .constant(endDate <= startDate),
-            copyValue: .constant(formattedDate())
-        )
     }
 
     func regenerate() {

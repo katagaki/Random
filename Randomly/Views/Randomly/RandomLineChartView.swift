@@ -14,43 +14,37 @@ struct RandomLineChartView: View {
     @State var pointCount: Float = 8
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            Chart(dataPoints) { point in
-                LineMark(
-                    x: .value("Chart.Index", point.label),
-                    y: .value("Chart.Value", point.value)
-                )
-                .interpolationMethod(.catmullRom)
-                PointMark(
-                    x: .value("Chart.Index", point.label),
-                    y: .value("Chart.Value", point.value)
-                )
-            }
-            .foregroundStyle(.blue)
-            .frame(height: 250)
-            .padding()
-            Spacer()
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                VStack(alignment: .leading, spacing: 8.0) {
-                    Text("Chart.PointCount.\(String(Int(pointCount)))")
-                    Slider(value: $pointCount, in: 3...20, step: 1)
-                }
-                .padding()
-            }
+        Chart(dataPoints) { point in
+            LineMark(
+                x: .value("Chart.Index", point.label),
+                y: .value("Chart.Value", point.value)
+            )
+            .interpolationMethod(.catmullRom)
+            PointMark(
+                x: .value("Chart.Index", point.label),
+                y: .value("Chart.Value", point.value)
+            )
         }
+        .foregroundStyle(.blue)
+        .frame(height: 250)
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             regenerate()
         }
         .randomlyNavigation(title: "Chart.Line.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant(dataPoints.map { "\($0.label): \($0.value)" }.joined(separator: ", "))
-        )
+            copyValue: dataPoints.map { "\($0.label): \($0.value)" }.joined(separator: ", ")
+        ) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Chart.PointCount.\(String(Int(pointCount)))")
+                    .font(.subheadline.weight(.medium))
+                Slider(value: $pointCount, in: 3...20, step: 1)
+            }
+        }
     }
 
     func regenerate() {

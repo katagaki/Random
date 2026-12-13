@@ -23,51 +23,17 @@ struct GeneratePasswordView: View {
     @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            ScrollView(.horizontal) {
-                Text(password.attributed())
-                    .font(.system(size: 50, weight: .heavy, design: .monospaced))
-                    .lineLimit(1)
-                    .textSelection(.enabled)
-                    .padding()
-                    .contentTransition(.numericText())
-            }
-            .scrollIndicators(.hidden)
-            .tapToCopy(password.generated)
-            Spacer()
-            Divider()
-            VStack(alignment: .leading, spacing: 8.0) {
-                Text("Generate.Password.MinLength.\(String(Int(minLength)))")
-                Slider(value: $minLength, in: 8...128, step: 1) { _ in
-                    password.minLength = Int(minLength)
-                }
-                Text("Generate.Password.MaxLength.\(String(Int(maxLength)))")
-                Slider(value: $maxLength, in: 8...128, step: 1) { _ in
-                    password.maxLength = Int(maxLength)
-                }
-            }
-            .padding()
-            Divider()
-            VStack(alignment: .leading, spacing: 8.0) {
-                Toggle(isOn: $useUppercase, label: {
-                    Text("Generate.Password.Policy.Uppercase")
-                })
-                Divider()
-                Toggle(isOn: $useLowercase, label: {
-                    Text("Generate.Password.Policy.Lowercase")
-                })
-                Divider()
-                Toggle(isOn: $useNumbers, label: {
-                    Text("Generate.Password.Policy.Numbers")
-                })
-                Divider()
-                Toggle(isOn: $useSymbols, label: {
-                    Text("Generate.Password.Policy.Symbols")
-                })
-            }
-            .padding([.horizontal, .bottom])
+        ScrollView(.horizontal) {
+            Text(password.attributed())
+                .font(.system(size: 50, weight: .heavy, design: .monospaced))
+                .lineLimit(1)
+                .textSelection(.enabled)
+                .padding()
+                .contentTransition(.numericText())
         }
+        .scrollIndicators(.hidden)
+        .tapToCopy(password.generated)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onChange(of: useUppercase) {
             evaluatePasswordPolicy()
         }
@@ -94,14 +60,55 @@ struct GeneratePasswordView: View {
                 password.generated = item.value
             }
         }
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: { password.regenerate(animated: true) },
-            disabled: .constant(password.isAnimating || maxLength < minLength ||
-                               !useUppercase && !useLowercase && !useNumbers && !useSymbols),
-            copyValue: .constant(password.generated)
-        )
+            disabled: password.isAnimating || maxLength < minLength ||
+                (!useUppercase && !useLowercase && !useNumbers && !useSymbols),
+            copyValue: password.generated
+        ) {
+            VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Generate.Password.MinLength.\(String(Int(minLength)))")
+                        .font(.subheadline.weight(.medium))
+                    Slider(value: $minLength, in: 8...128, step: 1) { _ in
+                        password.minLength = Int(minLength)
+                    }
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Generate.Password.MaxLength.\(String(Int(maxLength)))")
+                        .font(.subheadline.weight(.medium))
+                    Slider(value: $maxLength, in: 8...128, step: 1) { _ in
+                        password.maxLength = Int(maxLength)
+                    }
+                }
+                Divider()
+                HStack(spacing: 8) {
+                    policyChip("A–Z", isOn: $useUppercase)
+                    policyChip("a–z", isOn: $useLowercase)
+                    policyChip("0–9", isOn: $useNumbers)
+                    policyChip("!#$", isOn: $useSymbols)
+                }
+            }
+        }
+    }
+
+    private func policyChip(_ label: String, isOn: Binding<Bool>) -> some View {
+        Button {
+            isOn.wrappedValue.toggle()
+        } label: {
+            Text(label)
+                .font(.caption.weight(.semibold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(
+                    isOn.wrappedValue ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.06),
+                    in: Capsule()
+                )
+                .foregroundStyle(isOn.wrappedValue ? Color.accentColor : Color.secondary)
+        }
+        .buttonStyle(.plain)
     }
 
     func evaluatePasswordPolicy() {

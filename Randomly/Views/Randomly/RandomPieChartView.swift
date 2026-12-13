@@ -14,45 +14,39 @@ struct RandomPieChartView: View {
     @State var sliceCount: Float = 5
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            Chart(dataPoints) { point in
-                SectorMark(
-                    angle: .value("Chart.Value", point.value),
-                    innerRadius: .ratio(0.4),
-                    angularInset: 1.5
-                )
-                .foregroundStyle(point.color)
-                .annotation(position: .overlay) {
-                    Text(point.label)
-                        .font(.caption2)
-                        .bold()
-                        .foregroundStyle(.white)
-                }
-            }
-            .frame(height: 280)
-            .padding()
-            Spacer()
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                VStack(alignment: .leading, spacing: 8.0) {
-                    Text("Chart.SliceCount.\(String(Int(sliceCount)))")
-                    Slider(value: $sliceCount, in: 2...10, step: 1)
-                }
-                .padding()
+        Chart(dataPoints) { point in
+            SectorMark(
+                angle: .value("Chart.Value", point.value),
+                innerRadius: .ratio(0.4),
+                angularInset: 1.5
+            )
+            .foregroundStyle(point.color)
+            .annotation(position: .overlay) {
+                Text(point.label)
+                    .font(.caption2)
+                    .bold()
+                    .foregroundStyle(.white)
             }
         }
+        .frame(height: 280)
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             regenerate()
         }
         .randomlyNavigation(title: "Chart.Pie.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant(dataPoints.map { "\($0.label): \(Int($0.value))%" }.joined(separator: ", "))
-        )
+            copyValue: dataPoints.map { "\($0.label): \(Int($0.value))%" }.joined(separator: ", ")
+        ) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Chart.SliceCount.\(String(Int(sliceCount)))")
+                    .font(.subheadline.weight(.medium))
+                Slider(value: $sliceCount, in: 2...10, step: 1)
+            }
+        }
     }
 
     func regenerate() {

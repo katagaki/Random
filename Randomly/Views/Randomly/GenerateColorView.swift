@@ -21,114 +21,75 @@ struct GenerateColorView: View {
     @FocusState var isTextFieldActive: Bool
     @State private var history: [ResultHistoryItem] = []
     @State private var historyColors: [String: RGBColor] = [:]
-    @State private var swiftUICodeCopied: Bool = false
-    @State private var swiftUICodeCopyTrigger: Int = 0
-    @State private var swiftUICodeResetTask: Task<Void, Never>?
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            VStack(alignment: .center, spacing: 4.0) {
-                Color(red: Double(red) / 255,
-                      green: Double(green) / 255,
-                      blue: Double(blue) / 255)
-                .clipShape(RoundedRectangle(cornerRadius: 8.0))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8.0)
-                        .stroke(.primary, lineWidth: 1/3)
-                        .opacity(0.3)
-                )
-                .frame(width: 200, height: 200)
-                .padding()
-                .transition(.opacity)
-                HStack(alignment: .center, spacing: 2.0) {
-                    Text(verbatim: "#")
-                        .font(.body)
-                        .bold()
-                        .foregroundStyle(.secondary)
-                    Text("\(hex())")
-                        .font(.body)
-                        .bold()
-                        .textSelection(.enabled)
-                }
-            }
-            .tapToCopy("#\(hex())")
-            Spacer()
-            Divider()
-            HStack(alignment: .center, spacing: 8.0) {
-                HStack(alignment: .center, spacing: 4.0) {
-                    Text("Shared.Red")
-                        .font(.body)
-                        .bold()
-                    TextField("", value: $red, format: .number)
-                }
-                HStack(alignment: .center, spacing: 4.0) {
-                    Text("Shared.Green")
-                        .font(.body)
-                        .bold()
-                    TextField("", value: $green, format: .number)
-                }
-                HStack(alignment: .center, spacing: 4.0) {
-                    Text("Shared.Blue")
-                        .font(.body)
-                        .bold()
-                    TextField("", value: $blue, format: .number)
-                }
-            }
-            .textFieldStyle(.roundedBorder)
-            .focused($isTextFieldActive)
-            .disabled(true)
+        VStack(alignment: .center, spacing: 4.0) {
+            Color(red: Double(red) / 255,
+                  green: Double(green) / 255,
+                  blue: Double(blue) / 255)
+            .clipShape(RoundedRectangle(cornerRadius: 16.0, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16.0, style: .continuous)
+                    .stroke(.primary, lineWidth: 1/3)
+                    .opacity(0.3)
+            )
+            .frame(width: 200, height: 200)
             .padding()
+            .transition(.opacity)
+            HStack(alignment: .center, spacing: 2.0) {
+                Text(verbatim: "#")
+                    .font(.body)
+                    .bold()
+                    .foregroundStyle(.secondary)
+                Text("\(hex())")
+                    .font(.body)
+                    .bold()
+                    .textSelection(.enabled)
+            }
         }
+        .tapToCopy("#\(hex())")
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             regenerate()
         }
         .navigationTitle("Generate.Color.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                ResultHistoryButton(items: $history) { item in
-                    if let rgb = historyColors[item.value] {
-                        withAnimation(.default.speed(2)) {
-                            red = rgb.red
-                            green = rgb.green
-                            blue = rgb.blue
-                        }
-                    }
+        .resultHistory($history) { item in
+            if let rgb = historyColors[item.value] {
+                withAnimation(.default.speed(2)) {
+                    red = rgb.red
+                    green = rgb.green
+                    blue = rgb.blue
                 }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    UIPasteboard.general.string =
-                    """
-                    Color(red: \(red) / 255, green: \(green) / 255, blue: \(blue) / 255)
-                    """
-                    swiftUICodeCopyTrigger += 1
-                    swiftUICodeCopied = true
-                    swiftUICodeResetTask?.cancel()
-                    swiftUICodeResetTask = Task {
-                        try? await Task.sleep(for: .seconds(1.5))
-                        guard !Task.isCancelled else { return }
-                        swiftUICodeCopied = false
-                    }
-                } label: {
-                    if swiftUICodeCopied {
-                        Label(.sharedCopied, systemImage: "checkmark")
-                            .contentTransition(.symbolEffect(.replace))
-                    } else {
-                        Text(.sharedCopySwiftUICode)
-                    }
-                }
-                .sensoryFeedback(.success, trigger: swiftUICodeCopyTrigger)
             }
         }
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant("\(red), \(green), \(blue)")
-        )
+            copyValue: "\(red), \(green), \(blue)"
+        ) {
+            HStack(spacing: 10) {
+                rgbReadout("Shared.Red", value: red)
+                rgbReadout("Shared.Green", value: green)
+                rgbReadout("Shared.Blue", value: blue)
+            }
+        }
+    }
+
+    private func rgbReadout(_ title: LocalizedStringKey, value: Int) -> some View {
+        HStack(spacing: 6) {
+            Text(title)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
+            Spacer(minLength: 2)
+            Text("\(value)")
+                .font(.body.weight(.semibold).monospacedDigit())
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 7)
+        .frame(maxWidth: .infinity)
+        .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
     }
 
     func regenerate() {

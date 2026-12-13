@@ -22,34 +22,32 @@ struct URLView: View {
                 : "Developer.URLDecode.Placeholder",
             inputText: $inputText,
             result: $result
-        ) {
-            Divider()
-            Picker("Developer.URL.Mode", selection: $mode) {
-                ForEach(Mode.allCases, id: \.self) { item in
-                    Text(LocalizedStringKey(item.rawValue)).tag(item)
-                }
-            }
-            .pickerStyle(.segmented)
-            .padding()
-        }
+        )
         .onChange(of: mode) {
             result = ""
         }
         .randomlyNavigation(title: "Developer.URL.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: mode == .encode ? "Developer.Encode" : "Developer.Decode",
             icon: "link",
             action: perform,
-            disabled: .constant(inputText.isEmpty),
-            copyValue: .constant(result),
-            copyDisabled: .constant(result.isEmpty),
+            disabled: inputText.isEmpty,
+            copyValue: result,
+            copyDisabled: result.isEmpty,
             pasteAction: {
                 if let string = UIPasteboard.general.string {
                     inputText = string
                     perform()
                 }
             }
-        )
+        ) {
+            Picker("Developer.URL.Mode", selection: $mode) {
+                ForEach(Mode.allCases, id: \.self) { item in
+                    Text(LocalizedStringKey(item.rawValue)).tag(item)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
     }
 
     func perform() {

@@ -14,7 +14,6 @@ struct GroupListView: View {
     @State var groupCount: Float = 2
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
-    @State private var groupFeedbackTrigger: Int = 0
 
     var maxGroupCount: Float {
         max(Float(items.count), 2)
@@ -70,38 +69,46 @@ struct GroupListView: View {
                     }
                 }
             }
-            .safeAreaInset(edge: .bottom) {
+            .toolBottomSheet(
+                text: "Group.Action",
+                icon: "rectangle.3.group",
+                action: group,
+                disabled: items.count < 2,
+                copyDisabled: groupedItems.isEmpty,
+                copyAction: copyGroups
+            ) {
                 HStack {
+                    Text("Group.List.ViewTitle")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
                     Spacer()
-                    HStack(spacing: 12) {
+                    HStack(spacing: 14) {
                         Button {
-                            if groupCount > 2 {
-                                groupCount -= 1
-                            }
+                            if groupCount > 2 { groupCount -= 1 }
                         } label: {
                             Image(systemName: "minus")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(width: 30, height: 30)
+                                .background(.primary.opacity(0.08), in: Circle())
                         }
+                        .buttonStyle(.plain)
                         .disabled(groupCount <= 2)
                         Text("\(Int(groupCount))")
-                            .font(.body)
-                            .fontWeight(.semibold)
-                            .monospacedDigit()
+                            .font(.body.weight(.semibold).monospacedDigit())
+                            .frame(minWidth: 24)
                             .contentTransition(.numericText())
                         Button {
-                            if groupCount < maxGroupCount {
-                                groupCount += 1
-                            }
+                            if groupCount < maxGroupCount { groupCount += 1 }
                         } label: {
                             Image(systemName: "plus")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(width: 30, height: 30)
+                                .background(.primary.opacity(0.08), in: Circle())
                         }
+                        .buttonStyle(.plain)
                         .disabled(groupCount >= maxGroupCount)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .glassEffect(.regular.interactive(), in: .capsule)
                 }
-                .padding(.trailing)
-                .padding(.bottom, 8)
             }
         }
         .navigationTitle("Group.List.ViewTitle")
@@ -114,20 +121,6 @@ struct GroupListView: View {
                 } label: {
                     Text("Shared.Clear")
                 }
-            }
-            ToolbarItemGroup(placement: .bottomBar) {
-                CopyToolbarButton(disabled: groupedItems.isEmpty) {
-                    copyGroups()
-                }
-            }
-            ToolbarItemGroup(placement: .bottomBar) {
-                Button("Group.Action", systemImage: "rectangle.3.group") {
-                    group()
-                    groupFeedbackTrigger += 1
-                }
-                .buttonStyle(.glassProminent)
-                .disabled(items.count < 2)
-                .sensoryFeedback(.impact(weight: .light), trigger: groupFeedbackTrigger)
             }
         }
         .onAppear {

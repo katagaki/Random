@@ -143,39 +143,18 @@ struct ActionBarModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .toolbar {
-                if !copyHidden, copyValue != nil {
-                    ToolbarItem(placement: .bottomBar) {
-                        CopyToolbarButton(
-                            disabled: copyDisabled?.wrappedValue ?? false,
-                            action: copy
-                        )
-                    }
-                }
-                if let pasteAction {
-                    ToolbarItem(placement: .bottomBar) {
-                        Button(action: pasteAction) {
-                            Label(.sharedPaste, systemImage: "doc.on.clipboard")
-                        }
-                        .disabled(pasteDisabled?.wrappedValue ?? false)
-                    }
-                }
-                ToolbarItem(placement: .bottomBar) {
-                    Button(
-                        LocalizedStringKey(text),
-                        systemImage: icon,
-                        action: {
-                            action()
-                            if hapticOnAction {
-                                primaryFeedbackTrigger += 1
-                            }
-                        }
-                    )
-                    .buttonStyle(.glassProminent)
-                    .disabled(disabled)
-                    .sensoryFeedback(.impact(weight: .light), trigger: primaryFeedbackTrigger)
-                }
-            }
+            .toolBottomSheet(
+                text: LocalizedStringKey(text),
+                icon: icon,
+                action: action,
+                disabled: disabled,
+                copyValue: copyValue.map { "\($0.wrappedValue)" },
+                copyHidden: copyHidden,
+                copyDisabled: copyDisabled?.wrappedValue ?? false,
+                pasteAction: pasteAction,
+                pasteDisabled: pasteDisabled?.wrappedValue ?? false,
+                hapticOnAction: hapticOnAction
+            )
     }
 
     func copy() {

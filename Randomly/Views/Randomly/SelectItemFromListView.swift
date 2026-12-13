@@ -13,7 +13,6 @@ struct SelectItemFromListView: View {
     @State var items: [SelectItem] = []
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
-    @State private var selectFeedbackTrigger: Int = 0
     @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
@@ -75,27 +74,19 @@ struct SelectItemFromListView: View {
                         }
                     }
                 }
-                .toolbar {
-                    ToolbarItemGroup(placement: .bottomBar) {
-                        CopyToolbarButton(disabled: selectedItem == nil) {
-                            if let selectedItem {
-                                UIPasteboard.general.string = selectedItem.value
-                            }
-                        }
-                    }
-                    ToolbarItemGroup(placement: .bottomBar) {
-                        Button(.sharedSelect, systemImage: "lasso.sparkles") {
-                            let picked = items.randomElement()!
-                            selectedItem = picked
-                            history.record(picked.value)
-                            selectFeedbackTrigger += 1
-                            scrollView.scrollTo(picked, anchor: .center)
-                        }
-                        .buttonStyle(.glassProminent)
-                        .disabled(items.count == 0)
-                        .sensoryFeedback(.impact(weight: .light), trigger: selectFeedbackTrigger)
-                    }
-                }
+                .toolBottomSheet(
+                    text: "Shared.Select",
+                    icon: "lasso.sparkles",
+                    action: {
+                        let picked = items.randomElement()!
+                        selectedItem = picked
+                        history.record(picked.value)
+                        scrollView.scrollTo(picked, anchor: .center)
+                    },
+                    disabled: items.isEmpty,
+                    copyValue: selectedItem?.value,
+                    copyDisabled: selectedItem == nil
+                )
             }
         }
         .navigationTitle("Select.ItemFromList.ViewTitle")

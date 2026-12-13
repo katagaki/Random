@@ -13,57 +13,46 @@ struct SortShuffleListView: View {
     @State var items: [SelectItem] = []
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
-    @State private var operationFeedbackTrigger: Int = 0
 
     init(mode: ListOperationMode = .shuffle) {
         self._mode = State(initialValue: mode)
     }
 
     var body: some View {
-        VStack(spacing: 0.0) {
-            ScrollViewReader { scrollView in
-                List {
-                    ForEach(items, id: \.id) { item in
-                        EditableListRow(
-                            item: item,
-                            editor: editor,
-                            focusedField: $focusedField,
-                            onDelete: {
-                                if let index = items.firstIndex(where: { $0.id == item.id }) {
-                                    items.remove(at: index)
-                                }
+        ScrollViewReader { scrollView in
+            List {
+                ForEach(items, id: \.id) { item in
+                    EditableListRow(
+                        item: item,
+                        editor: editor,
+                        focusedField: $focusedField,
+                        onDelete: {
+                            if let index = items.firstIndex(where: { $0.id == item.id }) {
+                                items.remove(at: index)
                             }
-                        )
-                        .onSubmit {
-                            editor.commitEdit(items: &items)
                         }
-                    }
-                    NewItemRow(editor: editor, focusedField: $focusedField) {
-                        editor.addNewItem(items: &items)
+                    )
+                    .onSubmit {
+                        editor.commitEdit(items: &items)
                     }
                 }
-                .listStyle(.plain)
-                .onChange(of: items) {
-                    if items.count > 0 {
-                        scrollView.scrollTo(items.last!.id, anchor: .bottom)
-                    }
+                NewItemRow(editor: editor, focusedField: $focusedField) {
+                    editor.addNewItem(items: &items)
                 }
-                .overlay {
-                    if items.count == 0 {
-                        EmptyListOverlay {
-                            ListItemEditor.pasteFromClipboard(items: &items)
-                        }
+            }
+            .listStyle(.plain)
+            .onChange(of: items) {
+                if items.count > 0 {
+                    scrollView.scrollTo(items.last!.id, anchor: .bottom)
+                }
+            }
+            .overlay {
+                if items.count == 0 {
+                    EmptyListOverlay {
+                        ListItemEditor.pasteFromClipboard(items: &items)
                     }
                 }
             }
-            Divider()
-            Picker("List.Order.Mode", selection: $mode) {
-                ForEach(ListOperationMode.allCases, id: \.self) { operationMode in
-                    Text(LocalizedStringKey(operationMode.rawValue)).tag(operationMode)
-                }
-            }
-            .pickerStyle(.segmented)
-            .padding()
         }
         .navigationTitle("List.Order.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
@@ -75,22 +64,25 @@ struct SortShuffleListView: View {
                     Text("Shared.Clear")
                 }
             }
-            ToolbarItemGroup(placement: .bottomBar) {
-                CopyToolbarButton(disabled: items.isEmpty) {
-                    UIPasteboard.general.string = items.reduce(into: "", { result, item in
-                        result += "\(item.value)\n"
-                    })
+        }
+        .toolBottomSheet(
+            text: operationButtonLabel,
+            icon: operationButtonIcon,
+            action: performOperation,
+            disabled: items.isEmpty,
+            copyDisabled: items.isEmpty,
+            copyAction: {
+                UIPasteboard.general.string = items.reduce(into: "", { result, item in
+                    result += "\(item.value)\n"
+                })
+            }
+        ) {
+            Picker("List.Order.Mode", selection: $mode) {
+                ForEach(ListOperationMode.allCases, id: \.self) { operationMode in
+                    Text(LocalizedStringKey(operationMode.rawValue)).tag(operationMode)
                 }
             }
-            ToolbarItemGroup(placement: .bottomBar) {
-                Button(operationButtonLabel, systemImage: operationButtonIcon) {
-                    performOperation()
-                    operationFeedbackTrigger += 1
-                }
-                .buttonStyle(.glassProminent)
-                .disabled(items.isEmpty)
-                .sensoryFeedback(.impact(weight: .light), trigger: operationFeedbackTrigger)
-            }
+            .pickerStyle(.segmented)
         }
         .onAppear {
             focusedField = .newItemField

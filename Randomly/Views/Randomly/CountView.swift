@@ -18,7 +18,6 @@ struct CountView: View {
     @State var currentValue: Int = 0
     @State var hasStarted: Bool = false
     @FocusState var isTextFieldActive: Bool
-    @State private var countFeedbackTrigger: Int = 0
 
     init(mode: CountMode = .up) {
         self._mode = State(initialValue: mode)
@@ -26,113 +25,125 @@ struct CountView: View {
     }
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            LargeDisplayTextView(
-                String(currentValue),
-                fontSize: 200
-            )
-            Spacer()
-
-            if !hasStarted {
-                Divider()
-                VStack(alignment: .leading, spacing: 16.0) {
-                    Picker("Count.Mode", selection: $mode) {
-                        ForEach(CountMode.allCases, id: \.self) { countMode in
-                            Text(LocalizedStringKey(countMode.rawValue)).tag(countMode)
+        LargeDisplayTextView(String(currentValue), fontSize: 200)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onChange(of: mode) { oldMode, newMode in
+                if oldMode == .up && newMode == .down && startingValue == 0 {
+                    startingValue = 100
+                } else if oldMode == .down && newMode == .up && startingValue == 100 {
+                    startingValue = 0
+                }
+            }
+            .randomlyNavigation(title: "Count.ViewTitle")
+            .safeAreaInset(edge: .bottom) {
+                if !hasStarted {
+                    ToolBottomSheet(
+                        actionText: "Count.Start",
+                        actionIcon: "play.fill",
+                        action: start,
+                        actionDisabled: useRange && rangeEnd <= rangeStart,
+                        copyValue: nil,
+                        copyHidden: true,
+                        copyDisabled: true,
+                        copyAction: nil,
+                        pasteAction: nil,
+                        pasteDisabled: true,
+                        secondaryActionText: nil,
+                        secondaryAction: nil,
+                        secondaryActionDisabled: true,
+                        hapticOnAction: true,
+                        hasConfig: true
+                    ) {
+                        Picker("Count.Mode", selection: $mode) {
+                            ForEach(CountMode.allCases, id: \.self) { countMode in
+                                Text(LocalizedStringKey(countMode.rawValue)).tag(countMode)
+                            }
                         }
-                    }
-                    .pickerStyle(.segmented)
+                        .pickerStyle(.segmented)
 
-                    VStack(alignment: .leading, spacing: 8.0) {
-                        Text("Count.StartingValue")
-                            .font(.body)
-                            .bold()
-                        TextField("", value: $startingValue, format: .number)
-                            .textFieldStyle(.roundedBorder)
-                            .keyboardType(.numberPad)
-                            .focused($isTextFieldActive)
-                    }
-
-                    Toggle(isOn: $useRange) {
-                        Text("Count.UseRandomRange")
-                            .font(.body)
-                            .bold()
-                    }
-
-                    if useRange {
-                        RangeInputView(
-                            label: mode == .up ? "Count.IncrementRange" : "Count.DecrementRange",
-                            rangeStart: $rangeStart,
-                            rangeEnd: $rangeEnd,
-                            isTextFieldActive: $isTextFieldActive
-                        )
-                    } else {
-                        VStack(alignment: .leading, spacing: 8.0) {
-                            Text(mode == .up ? "Count.IncrementValue" : "Count.DecrementValue")
-                                .font(.body)
-                                .bold()
-                            TextField("", value: $changeValue, format: .number)
-                                .textFieldStyle(.roundedBorder)
+                        HStack(spacing: 10) {
+                            Text("Count.StartingValue")
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            TextField("", value: $startingValue, format: .number)
                                 .keyboardType(.numberPad)
                                 .focused($isTextFieldActive)
+                                .font(.body.weight(.semibold).monospacedDigit())
+                                .multilineTextAlignment(.trailing)
+                                .frame(width: 100)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
                         }
-                    }
 
-                    HStack {
-                        Spacer()
-                        if isTextFieldActive {
-                            Button {
-                                isTextFieldActive = false
-                            } label: {
-                                Label("Shared.Done", systemImage: "keyboard.chevron.compact.down")
-                                    .labelStyle(.iconOnly)
+                        Toggle(isOn: $useRange) {
+                            Text("Count.UseRandomRange")
+                                .font(.subheadline.weight(.medium))
+                        }
+
+                        if useRange {
+                            RangeInputView(
+                                label: mode == .up ? "Count.IncrementRange" : "Count.DecrementRange",
+                                rangeStart: $rangeStart,
+                                rangeEnd: $rangeEnd,
+                                isTextFieldActive: $isTextFieldActive
+                            )
+                        } else {
+                            HStack(spacing: 10) {
+                                Text(mode == .up ? "Count.IncrementValue" : "Count.DecrementValue")
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(.secondary)
+                                Spacer()
+                                TextField("", value: $changeValue, format: .number)
+                                    .keyboardType(.numberPad)
+                                    .focused($isTextFieldActive)
+                                    .font(.body.weight(.semibold).monospacedDigit())
+                                    .multilineTextAlignment(.trailing)
+                                    .frame(width: 100)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                                    .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
                             }
-                            .buttonStyle(.bordered)
+                        }
+
+                        if isTextFieldActive {
+                            HStack {
+                                Spacer()
+                                Button {
+                                    isTextFieldActive = false
+                                } label: {
+                                    Image(systemName: "keyboard.chevron.compact.down")
+                                        .font(.body.weight(.semibold))
+                                        .padding(8)
+                                        .background(.primary.opacity(0.08), in: Circle())
+                                }
+                                .buttonStyle(.plain)
+                            }
                         }
                     }
-                }
-                .padding()
-            }
-        }
-        .onChange(of: mode) { oldMode, newMode in
-            if oldMode == .up && newMode == .down && startingValue == 0 {
-                startingValue = 100
-            } else if oldMode == .down && newMode == .up && startingValue == 100 {
-                startingValue = 0
-            }
-        }
-        .randomlyNavigation(title: "Count.ViewTitle")
-        .toolbar {
-            if !hasStarted {
-                ToolbarItemGroup(placement: .bottomBar) {
-                    Button("Count.Start", systemImage: "play.fill") {
-                        start()
-                        countFeedbackTrigger += 1
-                    }
-                    .buttonStyle(.glassProminent)
-                    .disabled(useRange && rangeEnd <= rangeStart)
-                    .sensoryFeedback(.impact(weight: .light), trigger: countFeedbackTrigger)
-                }
-            } else {
-                ToolbarItemGroup(placement: .bottomBar) {
-                    Button("Shared.Reset", systemImage: "arrow.counterclockwise") {
-                        reset()
-                    }
-                }
-                ToolbarItemGroup(placement: .bottomBar) {
-                    Button(
-                        mode == .up ? "Count.Increment" : "Count.Decrement",
-                        systemImage: mode == .up ? "plus" : "minus"
+                } else {
+                    ToolBottomSheet(
+                        actionText: mode == .up ? "Count.Increment" : "Count.Decrement",
+                        actionIcon: mode == .up ? "plus" : "minus",
+                        action: change,
+                        actionDisabled: false,
+                        copyValue: nil,
+                        copyHidden: true,
+                        copyDisabled: true,
+                        copyAction: nil,
+                        pasteAction: nil,
+                        pasteDisabled: true,
+                        secondaryActionText: "Shared.Reset",
+                        secondaryAction: reset,
+                        secondaryActionDisabled: false,
+                        hapticOnAction: true,
+                        hasConfig: false
                     ) {
-                        change()
-                        countFeedbackTrigger += 1
+                        EmptyView()
                     }
-                    .buttonStyle(.glassProminent)
-                    .sensoryFeedback(.impact(weight: .light), trigger: countFeedbackTrigger)
                 }
             }
-        }
     }
 
     func start() {

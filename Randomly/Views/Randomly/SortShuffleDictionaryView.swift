@@ -19,61 +19,86 @@ struct SortShuffleDictionaryView: View {
 
     var body: some View {
         DictionaryView(items: $items) {
-            VStack(spacing: 12.0) {
-                Picker("Dictionary.Order.Mode", selection: $mode) {
-                    ForEach(DictionaryOperationMode.allCases, id: \.self) { operationMode in
-                        Text(LocalizedStringKey(operationMode.rawValue)).tag(operationMode)
-                    }
+            Divider().padding(.horizontal, 16)
+            Picker("Dictionary.Order.Mode", selection: $mode) {
+                ForEach(DictionaryOperationMode.allCases, id: \.self) { operationMode in
+                    Text(LocalizedStringKey(operationMode.rawValue)).tag(operationMode)
                 }
-                .pickerStyle(.segmented)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            Divider().padding(.horizontal, 16)
+            HStack(spacing: 10) {
+                Button {
+                    UIPasteboard.general.string = items.reduce(into: "", { result, item in
+                        result += "\(item.value)\n"
+                    })
+                } label: {
+                    Label(.sharedCopy, systemImage: "doc.on.doc")
+                        .font(.body.weight(.semibold))
+                        .lineLimit(1)
+                        .padding(.horizontal, 16)
+                        .frame(minHeight: 48)
+                        .background(.primary.opacity(0.08), in: Capsule())
+                        .foregroundStyle(.primary)
+                }
+                .buttonStyle(.plain)
+                .disabled(items.isEmpty)
+                .opacity(items.isEmpty ? 0.4 : 1)
 
                 switch mode {
                 case .sort:
-                    ActionBar(primaryActionText: "Shared.Sort.ByValue",
-                              primaryActionIconName: "arrow.up.and.down",
-                              copyDisabled: .constant(items.count == 0),
-                              primaryActionDisabled: .constant(items.count == 0)) {
-                        items.sort { lhs, rhs in
-                            lhs.value < rhs.value
-                        }
-                    } copyAction: {
-                        UIPasteboard.general.string = items.reduce(into: "", { result, item in
-                            result += "\(item.value)\n"
-                        })
+                    Button {
+                        items.sort { $0.id < $1.id }
+                        sortByKeyFeedbackTrigger += 1
+                    } label: {
+                        Text("Shared.Sort.ByKey")
+                            .font(.body.weight(.semibold))
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(.primary.opacity(0.08), in: Capsule())
+                            .foregroundStyle(.primary)
                     }
-                    .secondaryAction {
-                        Button {
-                            items.sort { lhs, rhs in
-                                lhs.id < rhs.id
-                            }
-                            sortByKeyFeedbackTrigger += 1
-                        } label: {
-                            Label("Shared.Sort.ByKey", systemImage: "arrow.up.and.down")
-                                .bold()
-                                .padding(.horizontal, 4.0)
-                                .frame(minHeight: 42.0)
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .clipShape(RoundedRectangle(cornerRadius: 99))
-                        .disabled(items.count == 0)
-                        .sensoryFeedback(.impact(weight: .light), trigger: sortByKeyFeedbackTrigger)
+                    .buttonStyle(.plain)
+                    .disabled(items.isEmpty)
+                    .opacity(items.isEmpty ? 0.4 : 1)
+                    .sensoryFeedback(.impact(weight: .light), trigger: sortByKeyFeedbackTrigger)
+
+                    Button {
+                        items.sort { $0.value < $1.value }
+                        sortByKeyFeedbackTrigger += 1
+                    } label: {
+                        Text("Shared.Sort.ByValue")
+                            .font(.body.weight(.semibold))
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(Color.accentColor, in: Capsule())
+                            .foregroundStyle(.white)
                     }
-                    .frame(maxWidth: .infinity)
+                    .buttonStyle(.plain)
+                    .disabled(items.isEmpty)
+                    .opacity(items.isEmpty ? 0.45 : 1)
+
                 case .shuffle:
-                    ActionBar(primaryActionText: "Shared.Shuffle",
-                              primaryActionIconName: "arrow.up.and.down.and.sparkles",
-                              copyDisabled: .constant(items.count == 0),
-                              primaryActionDisabled: .constant(items.count == 0)) {
+                    Button {
                         items.shuffle()
-                    } copyAction: {
-                        UIPasteboard.general.string = items.reduce(into: "", { result, item in
-                            result += "\(item.value)\n"
-                        })
+                        sortByKeyFeedbackTrigger += 1
+                    } label: {
+                        Text("Shared.Shuffle")
+                            .font(.body.weight(.semibold))
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(Color.accentColor, in: Capsule())
+                            .foregroundStyle(.white)
                     }
-                    .frame(maxWidth: .infinity)
+                    .buttonStyle(.plain)
+                    .disabled(items.isEmpty)
+                    .opacity(items.isEmpty ? 0.45 : 1)
+                    .sensoryFeedback(.impact(weight: .light), trigger: sortByKeyFeedbackTrigger)
                 }
             }
+            .padding(12)
         }
         .navigationTitle("Dictionary.Order.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)

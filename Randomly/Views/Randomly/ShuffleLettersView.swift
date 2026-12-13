@@ -15,51 +15,45 @@ struct ShuffleLettersView: View {
     @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            LargeDisplayTextView(result, fontSize: 80)
-            Spacer()
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                VStack(alignment: .leading, spacing: 8.0) {
+        LargeDisplayTextView(result, fontSize: 80)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .randomlyNavigation(title: "Shuffle.Letters.ViewTitle")
+            .resultHistory($history) { item in
+                animateChange {
+                    result = item.value
+                }
+            }
+            .toolBottomSheet(
+                text: "Shared.Shuffle",
+                icon: "arrow.up.and.down.and.sparkles",
+                action: shuffle,
+                disabled: inputText.isEmpty,
+                copyValue: result,
+                copyDisabled: result.isEmpty
+            ) {
+                HStack(spacing: 8) {
                     TextField("Shuffle.Letters.Placeholder", text: $inputText)
-                        .textFieldStyle(.roundedBorder)
                         .submitLabel(.done)
                         .focused($isTextFieldActive)
                         .onSubmit {
                             isTextFieldActive = false
                         }
-                    HStack {
-                        Spacer()
-                        if isTextFieldActive {
-                            Button {
-                                isTextFieldActive = false
-                            } label: {
-                                Label("Shared.Done", systemImage: "keyboard.chevron.compact.down")
-                                    .labelStyle(.iconOnly)
-                            }
-                            .buttonStyle(.bordered)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                    if isTextFieldActive {
+                        Button {
+                            isTextFieldActive = false
+                        } label: {
+                            Image(systemName: "keyboard.chevron.compact.down")
+                                .font(.body.weight(.semibold))
+                                .padding(8)
+                                .background(.primary.opacity(0.08), in: Circle())
                         }
+                        .buttonStyle(.plain)
                     }
                 }
-                .padding()
             }
-            .frame(maxWidth: .infinity)
-        }
-        .randomlyNavigation(title: "Shuffle.Letters.ViewTitle")
-        .resultHistory($history) { item in
-            animateChange {
-                result = item.value
-            }
-        }
-        .actionBar(
-            text: "Shared.Shuffle",
-            icon: "arrow.up.and.down.and.sparkles",
-            action: shuffle,
-            disabled: .constant(inputText.isEmpty),
-            copyValue: .constant(result),
-            copyDisabled: .constant(result.isEmpty)
-        )
     }
 
     func shuffle() {

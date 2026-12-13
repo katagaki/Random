@@ -22,32 +22,17 @@ struct GenerateTokenView: View {
     @State private var generatedValue: String = ""
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            ScrollView(.horizontal) {
-                Text(generatedValue)
-                    .font(.system(size: 30, weight: .heavy, design: .monospaced))
-                    .lineLimit(1)
-                    .textSelection(.enabled)
-                    .padding()
-                    .contentTransition(.numericText())
-            }
-            .scrollIndicators(.hidden)
-            Spacer()
-            Divider()
-            VStack(alignment: .leading, spacing: 12.0) {
-                Picker("Developer.Token.Format", selection: $format) {
-                    Text("Developer.Token.Format.Hex").tag(TokenFormat.hex)
-                    Text("Developer.Token.Format.Base64").tag(TokenFormat.base64)
-                    Text("Developer.Token.Format.NanoID").tag(TokenFormat.nanoID)
-                    Text("Developer.Token.Format.ULID").tag(TokenFormat.ulid)
-                }
-                .pickerStyle(.segmented)
-
-                formatControls
-            }
-            .padding()
+        ScrollView(.horizontal) {
+            Text(generatedValue)
+                .font(.system(size: 30, weight: .heavy, design: .monospaced))
+                .lineLimit(1)
+                .textSelection(.enabled)
+                .padding()
+                .contentTransition(.numericText())
         }
+        .scrollIndicators(.hidden)
+        .tapToCopy(generatedValue)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             regenerate()
         }
@@ -65,13 +50,22 @@ struct GenerateTokenView: View {
             }
         }
         .randomlyNavigation(title: "Developer.Token.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant(generatedValue)
-        )
+            copyValue: generatedValue
+        ) {
+            Picker("Developer.Token.Format", selection: $format) {
+                Text("Developer.Token.Format.Hex").tag(TokenFormat.hex)
+                Text("Developer.Token.Format.Base64").tag(TokenFormat.base64)
+                Text("Developer.Token.Format.NanoID").tag(TokenFormat.nanoID)
+                Text("Developer.Token.Format.ULID").tag(TokenFormat.ulid)
+            }
+            .pickerStyle(.segmented)
+
+            formatControls
+        }
     }
 
     @ViewBuilder
@@ -80,26 +74,31 @@ struct GenerateTokenView: View {
         case .hex:
             VStack(alignment: .leading, spacing: 8.0) {
                 Text("Developer.Token.Bytes.\(String(Int(byteLength)))")
+                    .font(.subheadline.weight(.medium))
                 Slider(value: $byteLength, in: 4...64, step: 4) { editing in
                     if !editing {
                         regenerate()
                     }
                 }
                 Toggle("Developer.Token.Uppercase", isOn: $uppercaseHex)
+                    .font(.subheadline.weight(.medium))
             }
         case .base64:
             VStack(alignment: .leading, spacing: 8.0) {
                 Text("Developer.Token.Bytes.\(String(Int(byteLength)))")
+                    .font(.subheadline.weight(.medium))
                 Slider(value: $byteLength, in: 4...64, step: 4) { editing in
                     if !editing {
                         regenerate()
                     }
                 }
                 Toggle("Developer.Token.URLSafe", isOn: $urlSafeBase64)
+                    .font(.subheadline.weight(.medium))
             }
         case .nanoID:
             VStack(alignment: .leading, spacing: 8.0) {
                 Text("Developer.Token.Length.\(String(Int(nanoIDLength)))")
+                    .font(.subheadline.weight(.medium))
                 Slider(value: $nanoIDLength, in: 8...64, step: 1) { editing in
                     if !editing {
                         regenerate()

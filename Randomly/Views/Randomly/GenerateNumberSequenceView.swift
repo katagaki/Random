@@ -21,46 +21,17 @@ struct GenerateNumberSequenceView: View {
     }
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            ScrollView(.horizontal) {
-                Text(sequenceText)
-                    .font(.system(size: 30, weight: .heavy, design: .rounded))
-                    .lineLimit(1)
-                    .textSelection(.enabled)
-                    .padding()
-                    .contentTransition(.numericText())
-            }
-            .scrollIndicators(.hidden)
-            .tapToCopy(sequenceText)
-            Spacer()
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                VStack(alignment: .leading, spacing: 8.0) {
-                    Text("Generate.NumberSequence.Count.\(String(Int(count)))")
-                    Slider(value: $count, in: 1...20, step: 1)
-                    HStack(alignment: .center, spacing: 8.0) {
-                        HStack(alignment: .center, spacing: 4.0) {
-                            Text("Shared.Min")
-                                .font(.body)
-                                .bold()
-                            TextField("1", text: $minimum)
-                                .keyboardType(.numberPad)
-                        }
-                        HStack(alignment: .center, spacing: 4.0) {
-                            Text("Shared.Max")
-                                .font(.body)
-                                .bold()
-                            TextField("100", text: $maximum)
-                                .keyboardType(.numberPad)
-                        }
-                    }
-                    .textFieldStyle(.roundedBorder)
-                    .focused($isTextFieldActive)
-                }
+        ScrollView(.horizontal) {
+            Text(sequenceText)
+                .font(.system(size: 30, weight: .heavy, design: .rounded))
+                .lineLimit(1)
+                .textSelection(.enabled)
                 .padding()
-            }
+                .contentTransition(.numericText())
         }
+        .scrollIndicators(.hidden)
+        .tapToCopy(sequenceText)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             regenerate()
         }
@@ -75,13 +46,54 @@ struct GenerateNumberSequenceView: View {
                 }
             }
         }
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(parsedMin > parsedMax),
-            copyValue: .constant(sequenceText)
-        )
+            disabled: parsedMin > parsedMax,
+            copyValue: sequenceText
+        ) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Generate.NumberSequence.Count.\(String(Int(count)))")
+                    .font(.subheadline.weight(.medium))
+                Slider(value: $count, in: 1...20, step: 1)
+            }
+            HStack(spacing: 10) {
+                Text("Shared.Min")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
+                TextField("1", text: $minimum)
+                    .keyboardType(.numberPad)
+                    .focused($isTextFieldActive)
+                    .font(.body.weight(.semibold).monospacedDigit())
+                    .multilineTextAlignment(.trailing)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                Text("Shared.Max")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
+                TextField("100", text: $maximum)
+                    .keyboardType(.numberPad)
+                    .focused($isTextFieldActive)
+                    .font(.body.weight(.semibold).monospacedDigit())
+                    .multilineTextAlignment(.trailing)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                if isTextFieldActive {
+                    Button {
+                        isTextFieldActive = false
+                    } label: {
+                        Image(systemName: "keyboard.chevron.compact.down")
+                            .font(.body.weight(.semibold))
+                            .padding(8)
+                            .background(.primary.opacity(0.08), in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
     }
 
     var parsedMin: Int {

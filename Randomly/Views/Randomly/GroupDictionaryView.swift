@@ -18,7 +18,7 @@ struct GroupDictionaryView: View {
     }
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
+        Group {
             if !groupedItems.isEmpty {
                 List {
                     ForEach(groupedItems.indices, id: \.self) { index in
@@ -32,53 +32,52 @@ struct GroupDictionaryView: View {
                     }
                 }
                 .listStyle(.plain)
+                .toolBottomSheet(
+                    text: "Group.Action",
+                    icon: "rectangle.3.group",
+                    action: group,
+                    disabled: items.count < 2,
+                    copyDisabled: groupedItems.isEmpty,
+                    copyAction: copyGroups
+                ) {
+                    groupCountStepper
+                }
             } else {
                 DictionaryView(items: $items) {
-                    EmptyView()
-                }
-            }
-        }
-        .overlay(alignment: .bottomTrailing) {
-            HStack(spacing: 12) {
-                Button {
-                    if groupCount > 2 {
-                        groupCount -= 1
+                    Divider().padding(.horizontal, 16)
+                    groupCountStepper
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 12)
+                    Divider().padding(.horizontal, 16)
+                    HStack(spacing: 10) {
+                        Button(action: copyGroups) {
+                            Label(.sharedCopy, systemImage: "doc.on.doc")
+                                .font(.body.weight(.semibold))
+                                .lineLimit(1)
+                                .padding(.horizontal, 18)
+                                .frame(minHeight: 48)
+                                .background(.primary.opacity(0.08), in: Capsule())
+                                .foregroundStyle(.primary)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(groupedItems.isEmpty)
+                        .opacity(groupedItems.isEmpty ? 0.4 : 1)
+
+                        Button(action: group) {
+                            Text("Group.Action")
+                                .font(.body.weight(.semibold))
+                                .lineLimit(1)
+                                .frame(maxWidth: .infinity, minHeight: 48)
+                                .background(Color.accentColor, in: Capsule())
+                                .foregroundStyle(.white)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(items.count < 2)
+                        .opacity(items.count < 2 ? 0.45 : 1)
                     }
-                } label: {
-                    Image(systemName: "minus")
+                    .padding(12)
                 }
-                .disabled(groupCount <= 2)
-                Text("\(Int(groupCount))")
-                    .font(.body)
-                    .fontWeight(.semibold)
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                Button {
-                    if groupCount < maxGroupCount {
-                        groupCount += 1
-                    }
-                } label: {
-                    Image(systemName: "plus")
-                }
-                .disabled(groupCount >= maxGroupCount)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .glassEffect(.regular.interactive(), in: .capsule)
-            .padding(.trailing)
-            .padding(.bottom, 8)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0.0) {
-            ActionBar(primaryActionText: "Group.Action",
-                      primaryActionIconName: "rectangle.3.group",
-                      copyDisabled: .constant(groupedItems.isEmpty),
-                      primaryActionDisabled: .constant(items.count < 2)) {
-                group()
-            } copyAction: {
-                copyGroups()
-            }
-            .frame(maxWidth: .infinity)
-            .bottomBarBackground()
         }
         .navigationTitle("Group.Dictionary.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
@@ -97,6 +96,41 @@ struct GroupDictionaryView: View {
             groupedItems.removeAll()
         }
         .persistItems(key: "groupDictItems", items: $items)
+    }
+
+    private var groupCountStepper: some View {
+        HStack {
+            Text("Group.Dictionary.ViewTitle")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
+            Spacer()
+            HStack(spacing: 14) {
+                Button {
+                    if groupCount > 2 { groupCount -= 1 }
+                } label: {
+                    Image(systemName: "minus")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(width: 30, height: 30)
+                        .background(.primary.opacity(0.08), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .disabled(groupCount <= 2)
+                Text("\(Int(groupCount))")
+                    .font(.body.weight(.semibold).monospacedDigit())
+                    .frame(minWidth: 24)
+                    .contentTransition(.numericText())
+                Button {
+                    if groupCount < maxGroupCount { groupCount += 1 }
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(width: 30, height: 30)
+                        .background(.primary.opacity(0.08), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .disabled(groupCount >= maxGroupCount)
+            }
+        }
     }
 
     @ViewBuilder

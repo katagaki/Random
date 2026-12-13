@@ -24,35 +24,33 @@ struct Base64View: View {
             inputText: $inputText,
             result: $result,
             errorMessage: errorMessage
-        ) {
-            Divider()
-            Picker("Developer.Base64.Mode", selection: $mode) {
-                ForEach(Mode.allCases, id: \.self) { item in
-                    Text(LocalizedStringKey(item.rawValue)).tag(item)
-                }
-            }
-            .pickerStyle(.segmented)
-            .padding()
-        }
+        )
         .onChange(of: mode) {
             errorMessage = nil
             result = ""
         }
         .randomlyNavigation(title: "Developer.Base64.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: mode == .encode ? "Developer.Encode" : "Developer.Decode",
             icon: mode == .encode ? "lock" : "lock.open",
             action: perform,
-            disabled: .constant(inputText.isEmpty),
-            copyValue: .constant(result),
-            copyDisabled: .constant(result.isEmpty),
+            disabled: inputText.isEmpty,
+            copyValue: result,
+            copyDisabled: result.isEmpty,
             pasteAction: {
                 if let string = UIPasteboard.general.string {
                     inputText = string
                     perform()
                 }
             }
-        )
+        ) {
+            Picker("Developer.Base64.Mode", selection: $mode) {
+                ForEach(Mode.allCases, id: \.self) { item in
+                    Text(LocalizedStringKey(item.rawValue)).tag(item)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
     }
 
     func perform() {

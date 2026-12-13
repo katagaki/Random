@@ -23,30 +23,11 @@ struct GenerateCoordinateView: View {
     }
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Map(position: $position) {
-                Marker("", coordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude))
-            }
-            .transition(.opacity)
-            HStack(alignment: .center, spacing: 8.0) {
-                HStack(alignment: .center, spacing: 4.0) {
-                    Text("Shared.Latitude")
-                        .font(.body)
-                        .bold()
-                    TextField("", value: $latitude, format: .number)
-                }
-                HStack(alignment: .center, spacing: 4.0) {
-                    Text("Shared.Longitude")
-                        .font(.body)
-                        .bold()
-                    TextField("", value: $longitude, format: .number)
-                }
-            }
-            .textFieldStyle(.roundedBorder)
-            .focused($isTextFieldActive)
-            .disabled(true)
-            .padding()
+        Map(position: $position) {
+            Marker("", coordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude))
         }
+        .ignoresSafeArea(edges: .bottom)
+        .transition(.opacity)
         .task {
             regenerate()
         }
@@ -64,13 +45,32 @@ struct GenerateCoordinateView: View {
                 }
             }
         }
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant(copyText)
-        )
+            copyValue: copyText
+        ) {
+            HStack(spacing: 10) {
+                coordinateReadout("Shared.Latitude", value: latitude)
+                coordinateReadout("Shared.Longitude", value: longitude)
+            }
+        }
+    }
+
+    private func coordinateReadout(_ title: LocalizedStringKey, value: Double) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.secondary)
+            Text(String(format: "%.5f", value))
+                .font(.subheadline.weight(.semibold).monospacedDigit())
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 7)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
     }
 
     func regenerate() {
