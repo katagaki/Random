@@ -17,17 +17,17 @@ struct GenerateUUIDView: View {
     }
 
     var body: some View {
-        ScrollView(.horizontal) {
-            Text(generatedUUID)
-                .font(.system(size: 30, weight: .heavy, design: .monospaced))
-                .lineLimit(1)
-                .textSelection(.enabled)
-                .padding()
-                .contentTransition(.numericText())
-        }
-        .scrollIndicators(.hidden)
-        .tapToCopy(generatedUUID)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        Text(generatedUUID)
+            .font(.system(size: 32, weight: .heavy, design: .monospaced))
+            .multilineTextAlignment(.center)
+            .lineLimit(1...4)
+            .minimumScaleFactor(0.45)
+            .textSelection(.enabled)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 16)
+            .contentTransition(.numericText())
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .tapToCopy(generatedUUID)
         .task {
             regenerate()
         }

@@ -41,17 +41,17 @@ struct WordView: View {
     @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
-        ScrollView(.horizontal) {
-            Text(word)
-                .font(.system(size: 50, weight: .heavy, design: .rounded))
-                .lineLimit(1)
-                .textSelection(.enabled)
-                .padding()
-                .contentTransition(.numericText())
-        }
-        .scrollIndicators(.hidden)
-        .tapToCopy(word)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        Text(word)
+            .font(.system(size: 48, weight: .heavy, design: .rounded))
+            .multilineTextAlignment(.center)
+            .lineLimit(2)
+            .minimumScaleFactor(0.35)
+            .textSelection(.enabled)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 16)
+            .contentTransition(.numericText())
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .tapToCopy(word)
         .randomlyNavigation(title: "Word.ViewTitle")
         .resultHistory($history) { item in
             animateChange {

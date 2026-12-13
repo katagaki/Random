@@ -17,6 +17,9 @@ struct GenerateCoordinateView: View {
     @FocusState var isTextFieldActive: Bool
     @State private var history: [ResultHistoryItem] = []
     @State private var historyCoordinates: [String: (Double, Double)] = [:]
+    @State private var placeName: String?
+    @State private var isGeocoding: Bool = false
+    @State private var geocodeTask: Task<Void, Never>?
 
     var copyText: String {
         "\(String(format: "%.6f", latitude)), \(String(format: "%.6f", longitude))"
@@ -31,6 +34,9 @@ struct GenerateCoordinateView: View {
         .task {
             regenerate()
         }
+        .onDisappear {
+            geocodeTask?.cancel()
+        }
         .navigationTitle("Generate.Coordinate.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
         .resultHistory($history) { item in
@@ -43,6 +49,7 @@ struct GenerateCoordinateView: View {
                         distance: 10000000
                     ))
                 }
+                reverseGeocode(latitude: coord.0, longitude: coord.1)
             }
         }
         .toolBottomSheet(
@@ -51,9 +58,87 @@ struct GenerateCoordinateView: View {
             action: regenerate,
             copyValue: copyText
         ) {
+            HStack(spacing: 8) {
+                if isGeocoding {
+                    ProgressView()
+                        .controlSize(.small)
+                } else {
+                    Image(systemName: placeName != nil ? "mappin.and.ellipse" : "water.waves")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                }
+
+                Group {
+                    if let placeName {
+                        Text(placeName)
+                            .foregroundStyle(.primary)
+                    } else if isGeocoding {
+                        Text("Generate.Coordinate.Locating")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("Generate.Coordinate.UnknownPlace")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .font(.subheadline.weight(.medium))
+                .lineLimit(1)
+                .truncationMode(.tail)
+
+                Spacer(minLength: 4)
+
+                Button(action: openInMaps) {
+                    Label("Generate.Coordinate.OpenInMaps", systemImage: "map")
+                        .font(.caption.weight(.semibold))
+                        .lineLimit(1)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(Color.accentColor.opacity(0.14), in: Capsule())
+                        .foregroundStyle(Color.accentColor)
+                }
+                .buttonStyle(.plain)
+            }
+
             HStack(spacing: 10) {
                 coordinateReadout("Shared.Latitude", value: latitude)
                 coordinateReadout("Shared.Longitude", value: longitude)
+            }
+        }
+    }
+
+    private func openInMaps() {
+        let location = CLLocation(latitude: latitude, longitude: longitude)
+        let mapItem = MKMapItem(location: location, address: nil)
+        mapItem.name = placeName ?? copyText
+        mapItem.openInMaps()
+    }
+
+    private func reverseGeocode(latitude: Double, longitude: Double) {
+        geocodeTask?.cancel()
+        placeName = nil
+        isGeocoding = true
+        geocodeTask = Task {
+            let location = CLLocation(latitude: latitude, longitude: longitude)
+            guard let request = MKReverseGeocodingRequest(location: location) else {
+                isGeocoding = false
+                return
+            }
+            do {
+                let mapItems = try await request.mapItems
+                guard !Task.isCancelled else { return }
+                if let item = mapItems.first {
+                    let reps = item.addressRepresentations
+                    let resolved = reps?.cityWithContext(.full)
+                        ?? reps?.regionName
+                        ?? item.name
+                    if let resolved, !resolved.isEmpty {
+                        placeName = resolved
+                    }
+                }
+            } catch {
+                // Keep nil to show ocean/uninhabited fallback
+            }
+            if !Task.isCancelled {
+                isGeocoding = false
             }
         }
     }
@@ -109,5 +194,6 @@ struct GenerateCoordinateView: View {
         let text = copyText
         historyCoordinates[text] = (latitude, longitude)
         history.record(text)
+        reverseGeocode(latitude: latitude, longitude: longitude)
     }
 }

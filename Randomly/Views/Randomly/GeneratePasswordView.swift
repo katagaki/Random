@@ -9,7 +9,59 @@ import SwiftUI
 
 struct GeneratePasswordView: View {
 
-    @ObservedObject var password = Password(
+    private enum PasswordStrength: Equatable {
+        case weak
+        case fair
+        case strong
+        case veryStrong
+
+        var level: Int {
+            switch self {
+            case .weak: return 1
+            case .fair: return 2
+            case .strong: return 3
+            case .veryStrong: return 4
+            }
+        }
+
+        var color: Color {
+            switch self {
+            case .weak: return .red
+            case .fair: return .orange
+            case .strong: return .green
+            case .veryStrong: return .teal
+            }
+        }
+
+        var label: LocalizedStringKey {
+            switch self {
+            case .weak: return "Generate.Password.Strength.Weak"
+            case .fair: return "Generate.Password.Strength.Fair"
+            case .strong: return "Generate.Password.Strength.Strong"
+            case .veryStrong: return "Generate.Password.Strength.VeryStrong"
+            }
+        }
+
+        static func evaluate(password: String) -> PasswordStrength {
+            var poolSize = 0
+            if password.contains(where: \.isUppercase) { poolSize += 26 }
+            if password.contains(where: \.isLowercase) { poolSize += 26 }
+            if password.contains(where: \.isNumber) { poolSize += 10 }
+            if password.contains(where: { !$0.isLetter && !$0.isNumber }) {
+                poolSize += Password.Policy.containsSymbols.rawValue.count
+            }
+            guard poolSize > 0, !password.isEmpty else { return .weak }
+            let entropy = Double(password.count) * log2(Double(poolSize))
+            switch entropy {
+            case ..<100: return .weak
+            case 100..<192: return .fair
+            case 192..<256: return .strong
+            default: return .veryStrong
+            }
+        }
+    }
+
+    @StateObject private var password = Password(
         forPolicies: [.containsUppercase, .containsLowercase, .containsNumbers, .containsSymbols],
         withMinLength: 8,
         withMaxLength: 20
@@ -22,18 +74,41 @@ struct GeneratePasswordView: View {
     @State var useSymbols: Bool = true
     @State private var history: [ResultHistoryItem] = []
 
+    private var passwordFontSize: CGFloat {
+        switch password.generated.count {
+        case ...20: return 36
+        case ...40: return 28
+        default: return 22
+        }
+    }
+
+    private var strength: PasswordStrength {
+        PasswordStrength.evaluate(password: password.generated)
+    }
+
     var body: some View {
-        ScrollView(.horizontal) {
-            Text(password.attributed())
-                .font(.system(size: 50, weight: .heavy, design: .monospaced))
-                .lineLimit(1)
-                .textSelection(.enabled)
-                .padding()
-                .contentTransition(.numericText())
+        ScrollView(.vertical) {
+            VStack(spacing: 16) {
+                Text(password.attributed())
+                    .font(.system(size: passwordFontSize, weight: .heavy, design: .monospaced))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+                    .contentTransition(.numericText())
+
+                if !password.generated.isEmpty {
+                    strengthIndicator
+                        .transition(.opacity)
+                }
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 16)
+            .frame(maxWidth: .infinity)
+            .containerRelativeFrame(.vertical)
         }
         .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize)
         .tapToCopy(password.generated)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onChange(of: useUppercase) {
             evaluatePasswordPolicy()
         }
@@ -92,6 +167,25 @@ struct GeneratePasswordView: View {
                 }
             }
         }
+    }
+
+    private var strengthIndicator: some View {
+        HStack(spacing: 8) {
+            HStack(spacing: 3) {
+                ForEach(0..<4, id: \.self) { index in
+                    Capsule()
+                        .fill(index < strength.level ? strength.color : Color.primary.opacity(0.12))
+                        .frame(width: 14, height: 4)
+                }
+            }
+            Text(strength.label)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(strength.color)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background(strength.color.opacity(0.12), in: Capsule())
+        .animation(.snappy(duration: 0.25), value: strength)
     }
 
     private func policyChip(_ label: String, isOn: Binding<Bool>) -> some View {

@@ -102,7 +102,9 @@ struct DictionaryView<Content: View>: View {
             }
         }
         .onAppear {
-            focusedField = .keyField
+            if !items.isEmpty {
+                focusedField = .keyField
+            }
         }
     }
 

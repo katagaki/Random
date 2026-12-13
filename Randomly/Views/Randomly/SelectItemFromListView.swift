@@ -14,6 +14,7 @@ struct SelectItemFromListView: View {
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
     @State private var history: [ResultHistoryItem] = []
+    @State private var isShowingClearConfirmation: Bool = false
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -101,15 +102,30 @@ struct SelectItemFromListView: View {
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
-                    items.removeAll()
+                    isShowingClearConfirmation = true
                 } label: {
                     Text("Shared.Clear")
                 }
+                .disabled(items.isEmpty)
             }
         }
-        .onAppear {
-            focusedField = .newItemField
+        .confirmationDialog(
+            "Shared.Clear.Confirmation.Title",
+            isPresented: $isShowingClearConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Shared.Clear.Confirmation.Confirm", role: .destructive) {
+                items.removeAll()
+                selectedItem = nil
+            }
+        } message: {
+            Text("Shared.Clear.Confirmation.Message")
         }
         .persistItems(key: "selectItems", items: $items)
+        .onAppear {
+            if !items.isEmpty {
+                focusedField = .newItemField
+            }
+        }
     }
 }

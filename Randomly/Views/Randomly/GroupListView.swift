@@ -14,6 +14,7 @@ struct GroupListView: View {
     @State var groupCount: Float = 2
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
+    @State private var isShowingClearConfirmation: Bool = false
 
     var maxGroupCount: Float {
         max(Float(items.count), 2)
@@ -116,17 +117,31 @@ struct GroupListView: View {
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
-                    items.removeAll()
-                    groupedItems.removeAll()
+                    isShowingClearConfirmation = true
                 } label: {
                     Text("Shared.Clear")
                 }
+                .disabled(items.isEmpty)
             }
         }
-        .onAppear {
-            focusedField = .newItemField
+        .confirmationDialog(
+            "Shared.Clear.Confirmation.Title",
+            isPresented: $isShowingClearConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Shared.Clear.Confirmation.Confirm", role: .destructive) {
+                items.removeAll()
+                groupedItems.removeAll()
+            }
+        } message: {
+            Text("Shared.Clear.Confirmation.Message")
         }
         .persistItems(key: "groupListItems", items: $items)
+        .onAppear {
+            if !items.isEmpty {
+                focusedField = .newItemField
+            }
+        }
     }
 
     @ViewBuilder

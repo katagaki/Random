@@ -13,6 +13,7 @@ struct SortShuffleListView: View {
     @State var items: [SelectItem] = []
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
+    @State private var isShowingClearConfirmation: Bool = false
 
     init(mode: ListOperationMode = .shuffle) {
         self._mode = State(initialValue: mode)
@@ -59,11 +60,23 @@ struct SortShuffleListView: View {
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
-                    items.removeAll()
+                    isShowingClearConfirmation = true
                 } label: {
                     Text("Shared.Clear")
                 }
+                .disabled(items.isEmpty)
             }
+        }
+        .confirmationDialog(
+            "Shared.Clear.Confirmation.Title",
+            isPresented: $isShowingClearConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Shared.Clear.Confirmation.Confirm", role: .destructive) {
+                items.removeAll()
+            }
+        } message: {
+            Text("Shared.Clear.Confirmation.Message")
         }
         .toolBottomSheet(
             text: operationButtonLabel,
@@ -84,14 +97,16 @@ struct SortShuffleListView: View {
             }
             .pickerStyle(.segmented)
         }
-        .onAppear {
-            focusedField = .newItemField
-        }
         .persistItems(
             key: "listOrderItems",
             fallbackKeys: ["shuffleListItems", "sortListItems"],
             items: $items
         )
+        .onAppear {
+            if !items.isEmpty {
+                focusedField = .newItemField
+            }
+        }
     }
 
     private var operationButtonLabel: LocalizedStringKey {
