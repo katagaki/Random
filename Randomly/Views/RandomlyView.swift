@@ -9,16 +9,28 @@ import SwiftUI
 
 struct RandomlyView: View {
 
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @EnvironmentObject var navigationManager: NavigationManager
     @StateObject private var toolUsageStore = ToolUsageStore()
     @State var showingMoreSheet = false
     @State private var searchText = ""
     @State private var isSearchPresented = false
+    @State private var columnVisibility: NavigationSplitViewVisibility = .all
 
-    let columns = [
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12)
-    ]
+    private var isRegularWidth: Bool {
+        horizontalSizeClass == .regular
+    }
+
+    private var columns: [GridItem] {
+        if isRegularWidth {
+            [GridItem(.adaptive(minimum: 165), spacing: 12)]
+        } else {
+            [
+                GridItem(.flexible(), spacing: 12),
+                GridItem(.flexible(), spacing: 12)
+            ]
+        }
+    }
 
     private var hasSearchQuery: Bool {
         !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -28,45 +40,86 @@ struct RandomlyView: View {
         ToolCatalog.search(searchText)
     }
 
+    private var selectedCanonicalPath: ViewPath? {
+        navigationManager.randomlyTabPath.last.map { ToolCatalog.canonicalPath(for: $0) }
+    }
+
     var body: some View {
-        NavigationStack(path: $navigationManager.randomlyTabPath) {
-            contentView
-                .background(Color(.systemGroupedBackground))
-                .searchable(
-                    text: $searchText,
-                    isPresented: $isSearchPresented,
-                    prompt: Text("Home.Search.Prompt")
-                )
-                .onSubmit(of: .search) {
+        Group {
+            if isRegularWidth {
+                regularSplitView
+            } else {
+                compactStackView
+            }
+        }
+        .sheet(isPresented: $showingMoreSheet) {
+            moreSheet
+        }
+        .onChange(of: navigationManager.randomlyTabPath) { oldPath, newPath in
+            if let latest = newPath.last, latest != oldPath.last {
+                toolUsageStore.recordRecent(latest)
+                if hasSearchQuery {
                     toolUsageStore.recordSearch(searchText)
                 }
+            }
+        }
+    }
+
+    private var compactStackView: some View {
+        NavigationStack(path: $navigationManager.randomlyTabPath) {
+            catalogRootView
                 .navigationDestination(
                     for: ViewPath.self,
                     destination: { Self.destination(for: $0) }
                 )
-                .navigationTitle("View.Randomly")
-                .toolbarTitleDisplayMode(.inlineLarge)
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            showingMoreSheet = true
-                        } label: {
-                            Image(systemName: "ellipsis")
-                        }
-                    }
-                }
-                .sheet(isPresented: $showingMoreSheet) {
-                    moreSheet
-                }
-                .onChange(of: navigationManager.randomlyTabPath) { oldPath, newPath in
-                    if let latest = newPath.last, latest != oldPath.last {
-                        toolUsageStore.recordRecent(latest)
-                        if hasSearchQuery {
-                            toolUsageStore.recordSearch(searchText)
-                        }
-                    }
-                }
         }
+    }
+
+    private var regularSplitView: some View {
+        NavigationSplitView(columnVisibility: $columnVisibility) {
+            catalogRootView
+                .navigationSplitViewColumnWidth(min: 320, ideal: 380, max: 520)
+        } detail: {
+            NavigationStack {
+                if let selected = navigationManager.randomlyTabPath.last {
+                    Self.destination(for: selected)
+                        .id(selected)
+                } else {
+                    ContentUnavailableView {
+                        Label("Home.Split.Empty.Title", systemImage: "square.grid.2x2")
+                    } description: {
+                        Text("Home.Split.Empty.Description")
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(.systemGroupedBackground))
+                }
+            }
+        }
+        .navigationSplitViewStyle(.balanced)
+    }
+
+    private var catalogRootView: some View {
+        contentView
+            .background(Color(.systemGroupedBackground))
+            .searchable(
+                text: $searchText,
+                isPresented: $isSearchPresented,
+                prompt: Text("Home.Search.Prompt")
+            )
+            .onSubmit(of: .search) {
+                toolUsageStore.recordSearch(searchText)
+            }
+            .navigationTitle("View.Randomly")
+            .toolbarTitleDisplayMode(.inlineLarge)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showingMoreSheet = true
+                    } label: {
+                        Image(systemName: "ellipsis")
+                    }
+                }
+            }
     }
 
     @ViewBuilder
@@ -100,9 +153,12 @@ struct RandomlyView: View {
             .padding(.vertical)
         }
     }
+}
+
+private extension RandomlyView {
 
     @ViewBuilder
-    private var searchLandingView: some View {
+    var searchLandingView: some View {
         if toolUsageStore.recentSearches.isEmpty && toolUsageStore.recentTools.isEmpty {
             catalogView
         } else {
@@ -122,7 +178,7 @@ struct RandomlyView: View {
     }
 
     @ViewBuilder
-    private var searchResultsView: some View {
+    var searchResultsView: some View {
         let results = searchResults
         if results.isEmpty {
             ContentUnavailableView {
@@ -143,7 +199,7 @@ struct RandomlyView: View {
         }
     }
 
-    private var previousSearchesSection: some View {
+    var previousSearchesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 ListSectionHeader(text: "Home.Search.Previous")
@@ -205,7 +261,7 @@ struct RandomlyView: View {
         }
     }
 
-    private var recentsSection: some View {
+    var recentsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 ListSectionHeader(text: "Home.Recents")
@@ -230,7 +286,7 @@ struct RandomlyView: View {
         }
     }
 
-    private func toolGridSection(header: LocalizedStringKey, tools: [ToolItem]) -> some View {
+    func toolGridSection(header: LocalizedStringKey, tools: [ToolItem]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             ListSectionHeader(text: header)
                 .font(.body)
@@ -245,15 +301,19 @@ struct RandomlyView: View {
         }
     }
 
-    private func toolCard(for tool: ToolItem) -> some View {
+    func toolCard(for tool: ToolItem) -> some View {
         GridCardView(
             tool: tool,
             isFavorite: toolUsageStore.isFavorite(tool.destination),
+            isSelected: isRegularWidth && selectedCanonicalPath == tool.destination,
             onToggleFavorite: {
                 withAnimation {
                     toolUsageStore.toggleFavorite(tool.destination)
                 }
-            }
+            },
+            onSelect: isRegularWidth ? {
+                navigationManager.randomlyTabPath = [tool.destination]
+            } : nil
         )
     }
 }

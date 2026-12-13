@@ -14,7 +14,9 @@ struct GridCardView<Destination: Hashable>: View {
     let iconColor: Color?
     let iconGradient: LinearGradient?
     let isFavorite: Bool
+    let isSelected: Bool
     let onToggleFavorite: (() -> Void)?
+    let onSelect: (() -> Void)?
 
     @State private var isPressed = false
 
@@ -24,7 +26,9 @@ struct GridCardView<Destination: Hashable>: View {
         icon: String,
         iconColor: Color,
         isFavorite: Bool = false,
-        onToggleFavorite: (() -> Void)? = nil
+        isSelected: Bool = false,
+        onToggleFavorite: (() -> Void)? = nil,
+        onSelect: (() -> Void)? = nil
     ) {
         self.destination = destination
         self.title = title
@@ -32,7 +36,9 @@ struct GridCardView<Destination: Hashable>: View {
         self.iconColor = iconColor
         self.iconGradient = nil
         self.isFavorite = isFavorite
+        self.isSelected = isSelected
         self.onToggleFavorite = onToggleFavorite
+        self.onSelect = onSelect
     }
 
     init(
@@ -41,7 +47,9 @@ struct GridCardView<Destination: Hashable>: View {
         icon: String,
         iconGradient: LinearGradient,
         isFavorite: Bool = false,
-        onToggleFavorite: (() -> Void)? = nil
+        isSelected: Bool = false,
+        onToggleFavorite: (() -> Void)? = nil,
+        onSelect: (() -> Void)? = nil
     ) {
         self.destination = destination
         self.title = title
@@ -49,36 +57,20 @@ struct GridCardView<Destination: Hashable>: View {
         self.iconColor = nil
         self.iconGradient = iconGradient
         self.isFavorite = isFavorite
+        self.isSelected = isSelected
         self.onToggleFavorite = onToggleFavorite
+        self.onSelect = onSelect
     }
 
-    private let cornerRadius: CGFloat = 24.0
-    private let padding: CGFloat = 16.0
+    private let cornerRadius: CGFloat = 20.0
+    private let minCardHeight: CGFloat = 56.0
 
     var body: some View {
-        let link = NavigationLink(value: destination) {
-            HStack(alignment: .center, spacing: 10) {
-                Image(systemName: icon)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 20.0, height: 20.0)
-                    .foregroundStyle(iconStyle)
-                Text(title)
-                    .font(.subheadline)
-                    .fontWeight(.medium)
-                    .lineLimit(1)
-                    .foregroundStyle(.primary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(padding)
-            .background(isPressed ? Color(.tertiarySystemGroupedBackground) : Color(.secondarySystemGroupedBackground))
-            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
-        }
-        .buttonStyle(PressableCardButtonStyle(isPressed: $isPressed))
-        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        let card = interactiveCard
+            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
 
         if let onToggleFavorite {
-            link.contextMenu {
+            card.contextMenu {
                 Button {
                     onToggleFavorite()
                 } label: {
@@ -89,8 +81,56 @@ struct GridCardView<Destination: Hashable>: View {
                 }
             }
         } else {
-            link
+            card
         }
+    }
+
+    @ViewBuilder
+    private var interactiveCard: some View {
+        if let onSelect {
+            Button(action: onSelect) {
+                cardContent
+            }
+            .buttonStyle(PressableCardButtonStyle(isPressed: $isPressed))
+        } else {
+            NavigationLink(value: destination) {
+                cardContent
+            }
+            .buttonStyle(PressableCardButtonStyle(isPressed: $isPressed))
+        }
+    }
+
+    private var cardContent: some View {
+        HStack(alignment: .center, spacing: 10) {
+            Image(systemName: icon)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 20.0, height: 20.0)
+                .foregroundStyle(isSelected ? AnyShapeStyle(.white) : iconStyle)
+            Text(title)
+                .font(.subheadline)
+                .fontWeight(.medium)
+                .lineLimit(2)
+                .minimumScaleFactor(0.85)
+                .multilineTextAlignment(.leading)
+                .foregroundStyle(isSelected ? Color.white : Color.primary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, 16.0)
+        .padding(.vertical, 12.0)
+        .frame(maxWidth: .infinity, minHeight: minCardHeight, maxHeight: .infinity, alignment: .leading)
+        .background(cardBackgroundColor)
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    }
+
+    private var cardBackgroundColor: Color {
+        if isSelected {
+            return Color.accentColor
+        }
+        if isPressed {
+            return Color(.tertiarySystemGroupedBackground)
+        }
+        return Color(.secondarySystemGroupedBackground)
     }
 
     private var iconStyle: AnyShapeStyle {
@@ -105,7 +145,9 @@ extension GridCardView where Destination == ViewPath {
     init(
         tool: ToolItem,
         isFavorite: Bool = false,
-        onToggleFavorite: (() -> Void)? = nil
+        isSelected: Bool = false,
+        onToggleFavorite: (() -> Void)? = nil,
+        onSelect: (() -> Void)? = nil
     ) {
         self.destination = tool.destination
         self.title = tool.title
@@ -113,7 +155,9 @@ extension GridCardView where Destination == ViewPath {
         self.iconColor = tool.iconColor
         self.iconGradient = tool.iconGradient
         self.isFavorite = isFavorite
+        self.isSelected = isSelected
         self.onToggleFavorite = onToggleFavorite
+        self.onSelect = onSelect
     }
 }
 

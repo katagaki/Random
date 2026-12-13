@@ -6922,6 +6922,40 @@
         }
       }
     },
+    "Home.Split.Empty.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a tool from the sidebar to get started."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイドバーからツールを選択してください。"
+          }
+        }
+      }
+    },
+    "Home.Split.Empty.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a Tool"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ツールを選択"
+          }
+        }
+      }
+    },
     "List.Order" : {
       "extractionState" : "manual",
       "localizations" : {
