@@ -31,12 +31,11 @@ struct PickTimeView: View {
                 }
             }
         }
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Pick",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant(formattedTime())
+            copyValue: formattedTime()
         )
     }
 

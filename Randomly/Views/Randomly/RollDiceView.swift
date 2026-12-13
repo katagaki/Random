@@ -25,32 +25,45 @@ struct RollDiceView: View {
             }
         )
         .ignoresSafeArea()
+        .safeAreaInset(edge: .top, spacing: 0) {
+            ZStack {
+                if !controller.rolledValues.isEmpty {
+                    resultPill
+                }
+            }
+            .padding(.top, 8)
+            .animation(.spring(response: 0.35, dampingFraction: 0.82), value: controller.rolledValues)
+            .allowsHitTesting(false)
+        }
         .randomlyNavigation(title: "Do.DiceRoll.ViewTitle")
         .toolBottomSheet(
             text: "Do.DiceRoll.ViewTitle",
             icon: "die.face.5.fill",
             action: { rollDice(count: lastDiceCount) },
-            copyHidden: true
-        ) {
-            HStack(spacing: 8) {
-                ForEach(1...5, id: \.self) { count in
-                    Button {
-                        rollDice(count: count)
-                    } label: {
-                        Text("\(count)")
-                            .font(.subheadline.weight(.semibold).monospacedDigit())
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 8)
-                            .background(
-                                lastDiceCount == count ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.06),
-                                in: Capsule()
-                            )
-                            .foregroundStyle(lastDiceCount == count ? Color.accentColor : Color.secondary)
+            copyHidden: true,
+            config: {
+                HStack(spacing: 8) {
+                    ForEach(1...5, id: \.self) { count in
+                        Button {
+                            rollDice(count: count)
+                        } label: {
+                            Text("\(count)")
+                                .font(.subheadline.weight(.semibold).monospacedDigit())
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 8)
+                                .background(
+                                    lastDiceCount == count
+                                        ? Color.accentColor.opacity(0.18)
+                                        : Color.primary.opacity(0.06),
+                                    in: Capsule()
+                                )
+                                .foregroundStyle(lastDiceCount == count ? Color.accentColor : Color.secondary)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
-        }
+        )
         .onChange(of: colorScheme) { _, newValue in
             controller.updateAppearance(isDark: newValue == .dark)
         }
@@ -58,6 +71,21 @@ struct RollDiceView: View {
             controller.updateAppearance(isDark: colorScheme == .dark)
         }
         .toolbarColorScheme(colorScheme, for: .navigationBar)
+    }
+
+    private var resultPill: some View {
+        Group {
+            if controller.rolledValues.count == 1, let value = controller.rolledValues.first {
+                Text("\(value)")
+            } else {
+                Text("Do.DiceRoll.Total.\(String(controller.total))")
+            }
+        }
+        .font(.headline.weight(.bold).monospacedDigit())
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .glassEffect(.regular, in: .capsule)
+        .transition(.scale(scale: 0.9).combined(with: .opacity))
     }
 
     private func rollDice(count: Int) {

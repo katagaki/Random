@@ -45,13 +45,13 @@ struct JWTDecoderView: View {
             }
         }
         .randomlyNavigation(title: "Developer.JWTDecoder.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Developer.Decode",
             icon: "key.viewfinder",
             action: decodeToken,
-            disabled: .constant(inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty),
-            copyValue: .constant(decoded?.combinedJSON ?? ""),
-            copyDisabled: .constant(decoded == nil),
+            disabled: inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            copyValue: decoded?.combinedJSON ?? "",
+            copyDisabled: decoded == nil,
             pasteAction: {
                 if let string = UIPasteboard.general.string {
                     inputText = string

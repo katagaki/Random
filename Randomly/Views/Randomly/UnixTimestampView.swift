@@ -65,16 +65,6 @@ struct UnixTimestampView: View {
 
     var body: some View {
         List {
-            Section {
-                Picker("Developer.UnixTimestamp.Mode", selection: $mode) {
-                    Text("Developer.UnixTimestamp.Mode.ToDate").tag(Mode.timestampToDate)
-                    Text("Developer.UnixTimestamp.Mode.ToTimestamp").tag(Mode.dateToTimestamp)
-                }
-                .pickerStyle(.segmented)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
-            }
-
             if mode == .timestampToDate {
                 timestampInputSection
             } else {
@@ -105,17 +95,29 @@ struct UnixTimestampView: View {
             }
         }
         .randomlyNavigation(title: "Developer.UnixTimestamp.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Developer.UnixTimestamp.Now",
             icon: "clock",
             action: setToNow,
-            disabled: .constant(false),
-            copyValue: .constant(primaryCopyValue),
-            copyDisabled: .constant(primaryCopyValue.isEmpty),
+            copyValue: primaryCopyValue,
+            copyDisabled: primaryCopyValue.isEmpty,
             pasteAction: {
                 if let string = UIPasteboard.general.string {
                     handlePaste(string)
                 }
+            },
+            config: {
+                Picker("Developer.UnixTimestamp.Mode", selection: $mode) {
+                    Text("Developer.UnixTimestamp.Mode.ToDate").tag(Mode.timestampToDate)
+                    Text("Developer.UnixTimestamp.Mode.ToTimestamp").tag(Mode.dateToTimestamp)
+                }
+                .pickerStyle(.segmented)
+
+                Picker("Developer.UnixTimestamp.Unit", selection: $unit) {
+                    Text("Developer.UnixTimestamp.Unit.Seconds").tag(Unit.seconds)
+                    Text("Developer.UnixTimestamp.Unit.Milliseconds").tag(Unit.milliseconds)
+                }
+                .pickerStyle(.segmented)
             }
         )
     }
@@ -130,12 +132,6 @@ struct UnixTimestampView: View {
             .keyboardType(.asciiCapable)
             .autocorrectionDisabled()
             .textInputAutocapitalization(.never)
-
-            Picker("Developer.UnixTimestamp.Unit", selection: $unit) {
-                Text("Developer.UnixTimestamp.Unit.Seconds").tag(Unit.seconds)
-                Text("Developer.UnixTimestamp.Unit.Milliseconds").tag(Unit.milliseconds)
-            }
-            .pickerStyle(.segmented)
         }
     }
 
@@ -146,11 +142,6 @@ struct UnixTimestampView: View {
                 selection: $selectedDate,
                 displayedComponents: [.date, .hourAndMinute]
             )
-            Picker("Developer.UnixTimestamp.Unit", selection: $unit) {
-                Text("Developer.UnixTimestamp.Unit.Seconds").tag(Unit.seconds)
-                Text("Developer.UnixTimestamp.Unit.Milliseconds").tag(Unit.milliseconds)
-            }
-            .pickerStyle(.segmented)
         }
     }
 

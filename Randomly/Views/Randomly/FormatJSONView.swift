@@ -20,33 +20,32 @@ struct FormatJSONView: View {
             inputText: $inputText,
             result: $result,
             errorMessage: errorMessage
-        ) {
-            Divider()
-            Picker("Developer.FormatJSON.Indent", selection: $indentSize) {
-                Text("Developer.FormatJSON.Indent.2").tag(2)
-                Text("Developer.FormatJSON.Indent.4").tag(4)
-            }
-            .pickerStyle(.segmented)
-            .padding()
-        }
+        )
         .onChange(of: indentSize) {
             if !inputText.isEmpty {
                 formatJSON()
             }
         }
         .randomlyNavigation(title: "Developer.FormatJSON.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Developer.FormatJSON.Action",
             icon: "curlybraces",
             action: formatJSON,
-            disabled: .constant(inputText.isEmpty),
-            copyValue: .constant(result),
-            copyDisabled: .constant(result.isEmpty),
+            disabled: inputText.isEmpty,
+            copyValue: result,
+            copyDisabled: result.isEmpty,
             pasteAction: {
                 if let string = UIPasteboard.general.string {
                     inputText = string
                     formatJSON()
                 }
+            },
+            config: {
+                Picker("Developer.FormatJSON.Indent", selection: $indentSize) {
+                    Text("Developer.FormatJSON.Indent.2").tag(2)
+                    Text("Developer.FormatJSON.Indent.4").tag(4)
+                }
+                .pickerStyle(.segmented)
             }
         )
     }

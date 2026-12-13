@@ -33,8 +33,6 @@ struct IPListerView: View {
                     .keyboardType(.asciiCapable)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
-
-                Toggle("Networking.IPLister.UsableOnly", isOn: $usableOnly)
             }
 
             if let errorMessage {
@@ -93,18 +91,22 @@ struct IPListerView: View {
                 }
             }
         }
-        .actionBar(
+        .toolBottomSheet(
             text: "Networking.IPLister.List",
             icon: "list.bullet.rectangle",
             action: parseRange,
-            disabled: .constant(rangeInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty),
-            copyValue: .constant(exportText),
-            copyDisabled: .constant(exportText.isEmpty),
+            disabled: rangeInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            copyValue: exportText,
+            copyDisabled: exportText.isEmpty,
             pasteAction: {
                 if let string = UIPasteboard.general.string {
                     rangeInput = string.trimmingCharacters(in: .whitespacesAndNewlines)
                     parseRange()
                 }
+            },
+            config: {
+                Toggle("Networking.IPLister.UsableOnly", isOn: $usableOnly)
+                    .font(.subheadline.weight(.medium))
             }
         )
     }

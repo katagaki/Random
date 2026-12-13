@@ -68,13 +68,12 @@ struct PickCountryView: View {
         .task {
             regenerate()
         }
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Pick",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant(copyText),
-            copyDisabled: .constant(selectedCountry == nil)
+            copyValue: copyText,
+            copyDisabled: selectedCountry == nil
         )
     }
 
