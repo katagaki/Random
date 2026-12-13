@@ -105,22 +105,28 @@ class Password: ObservableObject {
         }
     }
 
-    func attributed() -> AttributedString {
-        var attributedString = AttributedString(generated)
-        for indice in attributedString.characters.indices {
-            let char: Character = attributedString.characters[indice]
+    func attributed(groupSize: Int? = nil) -> AttributedString {
+        var result = AttributedString()
+        for (index, char) in generated.enumerated() {
+            if let groupSize, groupSize > 0, index > 0, index.isMultiple(of: groupSize) {
+                var separator = AttributedString(" ")
+                separator.font = .system(size: 16, design: .monospaced)
+                result.append(separator)
+            }
+            var piece = AttributedString(String(char))
             switch true {
             case char.isUppercase:
-                attributedString[indice..<attributedString.characters.index(after: indice)].foregroundColor = .indigo
+                piece.foregroundColor = .indigo
             case char.isLowercase:
-                attributedString[indice..<attributedString.characters.index(after: indice)].foregroundColor = .blue
+                piece.foregroundColor = .blue
             case char.isNumber:
-                attributedString[indice..<attributedString.characters.index(after: indice)].foregroundColor = .red
+                piece.foregroundColor = .red
             default:
-                attributedString[indice..<attributedString.characters.index(after: indice)].foregroundColor = .orange
+                piece.foregroundColor = .orange
             }
+            result.append(piece)
         }
-        return attributedString
+        return result
     }
 
     // swiftlint:disable identifier_name

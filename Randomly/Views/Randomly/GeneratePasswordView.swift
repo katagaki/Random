@@ -88,12 +88,11 @@ struct GeneratePasswordView: View {
 
     var body: some View {
         ScrollView(.vertical) {
-            VStack(spacing: 16) {
-                Text(password.attributed())
+            VStack(alignment: .leading, spacing: 16) {
+                Text(password.attributed(groupSize: 4))
                     .font(.system(size: passwordFontSize, weight: .heavy, design: .monospaced))
-                    .multilineTextAlignment(.center)
+                    .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
-                    .textSelection(.enabled)
                     .contentTransition(.numericText())
 
                 if !password.generated.isEmpty {
@@ -103,7 +102,7 @@ struct GeneratePasswordView: View {
             }
             .padding(.horizontal, 24)
             .padding(.vertical, 16)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .containerRelativeFrame(.vertical)
         }
         .scrollIndicators(.hidden)
