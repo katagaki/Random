@@ -1,4 +1,3 @@
-// swiftlint:disable file_length
 //
 //  RandomlyView.swift
 //  Random
@@ -8,403 +7,253 @@
 
 import SwiftUI
 
-struct RandomlyView: View { // swiftlint:disable:this type_body_length
+struct RandomlyView: View {
 
     @EnvironmentObject var navigationManager: NavigationManager
+    @StateObject private var toolUsageStore = ToolUsageStore()
     @State var showingMoreSheet = false
+    @State private var searchText = ""
+    @State private var isSearchPresented = false
 
     let columns = [
         GridItem(.flexible(), spacing: 12),
         GridItem(.flexible(), spacing: 12)
     ]
 
+    private var hasSearchQuery: Bool {
+        !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private var searchResults: [ToolItem] {
+        ToolCatalog.search(searchText)
+    }
+
     var body: some View {
         NavigationStack(path: $navigationManager.randomlyTabPath) {
+            contentView
+                .background(Color(.systemGroupedBackground))
+                .searchable(
+                    text: $searchText,
+                    isPresented: $isSearchPresented,
+                    prompt: Text("Home.Search.Prompt")
+                )
+                .onSubmit(of: .search) {
+                    toolUsageStore.recordSearch(searchText)
+                }
+                .navigationDestination(
+                    for: ViewPath.self,
+                    destination: { Self.destination(for: $0) }
+                )
+                .navigationTitle("View.Randomly")
+                .toolbarTitleDisplayMode(.inlineLarge)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showingMoreSheet = true
+                        } label: {
+                            Image(systemName: "ellipsis")
+                        }
+                    }
+                }
+                .sheet(isPresented: $showingMoreSheet) {
+                    moreSheet
+                }
+                .onChange(of: navigationManager.randomlyTabPath) { oldPath, newPath in
+                    if let latest = newPath.last, latest != oldPath.last {
+                        toolUsageStore.recordRecent(latest)
+                        if hasSearchQuery {
+                            toolUsageStore.recordSearch(searchText)
+                        }
+                    }
+                }
+        }
+    }
+
+    @ViewBuilder
+    private var contentView: some View {
+        if hasSearchQuery {
+            searchResultsView
+        } else if isSearchPresented {
+            searchLandingView
+        } else {
+            catalogView
+        }
+    }
+
+    private var catalogView: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28.0) {
+                if !toolUsageStore.favoriteTools.isEmpty {
+                    toolGridSection(
+                        header: "Home.Favorites",
+                        tools: toolUsageStore.favoriteTools
+                    )
+                }
+
+                ForEach(ToolCatalog.categories) { category in
+                    toolGridSection(
+                        header: category.title,
+                        tools: category.tools
+                    )
+                }
+            }
+            .padding(.vertical)
+        }
+    }
+
+    @ViewBuilder
+    private var searchLandingView: some View {
+        if toolUsageStore.recentSearches.isEmpty && toolUsageStore.recentTools.isEmpty {
+            catalogView
+        } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28.0) {
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.Numbers")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.pickNumber,
-                                title: "Select.Number",
-                                icon: "number",
-                                iconColor: .blue
-                            )
-                            GridCardView(
-                                destination: ViewPath.generateNumberSequence,
-                                title: "Generate.NumberSequence",
-                                icon: "list.number",
-                                iconColor: .blue
-                            )
-                        }
-                        .padding(.horizontal)
+                    if !toolUsageStore.recentSearches.isEmpty {
+                        previousSearchesSection
                     }
 
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.Text")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.pickLetter,
-                                title: "Select.Letter",
-                                icon: "character",
-                                iconColor: .green
-                            )
-                            GridCardView(
-                                destination: ViewPath.word,
-                                title: "Generate.Word",
-                                icon: "textformat.abc",
-                                iconColor: .green
-                            )
-                            GridCardView(
-                                destination: ViewPath.pickEmoji,
-                                title: "Select.Emoji",
-                                icon: "face.smiling.inverse",
-                                iconColor: .yellow
-                            )
-                            GridCardView(
-                                destination: ViewPath.generateLoremIpsum,
-                                title: "Generate.LoremIpsum",
-                                icon: "text.alignleft",
-                                iconColor: .gray
-                            )
-                            GridCardView(
-                                destination: ViewPath.selectWordFromText,
-                                title: "Select.WordFromText",
-                                icon: "doc.text",
-                                iconColor: .gray
-                            )
-                            GridCardView(
-                                destination: ViewPath.shuffleLetters,
-                                title: "Shuffle.Letters",
-                                icon: "textformat.abc",
-                                iconColor: .gray
-                            )
-                        }
-                        .padding(.horizontal)
-                    }
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.DateTimeTools")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.pickDate,
-                                title: "Generate.Date",
-                                icon: "calendar",
-                                iconColor: .red
-                            )
-                            GridCardView(
-                                destination: ViewPath.pickMonth,
-                                title: "Pick.Month",
-                                icon: "calendar.circle",
-                                iconColor: .red
-                            )
-                            GridCardView(
-                                destination: ViewPath.pickDayOfWeek,
-                                title: "Pick.DayOfWeek",
-                                icon: "calendar.day.timeline.left",
-                                iconColor: .red
-                            )
-                            GridCardView(
-                                destination: ViewPath.pickTime,
-                                title: "Generate.Time",
-                                icon: "clock",
-                                iconColor: .red
-                            )
-                        }
-                        .padding(.horizontal)
-                    }
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.ListTools")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.selectItemFromList,
-                                title: "Select.ItemFromList",
-                                icon: "checkmark.circle",
-                                iconColor: .orange
-                            )
-                            GridCardView(
-                                destination: ViewPath.selectGroupFromList,
-                                title: "Select.Group",
-                                icon: "checkmark.rectangle.stack",
-                                iconColor: .orange
-                            )
-                            GridCardView(
-                                destination: ViewPath.shuffleList,
-                                title: "Shuffle.List",
-                                icon: "shuffle",
-                                iconColor: .mint
-                            )
-                            GridCardView(
-                                destination: ViewPath.sortList,
-                                title: "Sort.List",
-                                icon: "arrow.up.arrow.down",
-                                iconColor: .mint
-                            )
-                            GridCardView(
-                                destination: ViewPath.groupList,
-                                title: "Group.List",
-                                icon: "rectangle.3.group",
-                                iconColor: .cyan
-                            )
-                        }
-                        .padding(.horizontal)
-                    }
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.Dictionaries")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.shuffleDict,
-                                title: "Shuffle.Dictionary",
-                                icon: "shuffle",
-                                iconColor: .brown
-                            )
-                            GridCardView(
-                                destination: ViewPath.sortDict,
-                                title: "Sort.Dictionary",
-                                icon: "arrow.up.arrow.down",
-                                iconColor: .brown
-                            )
-                        }
-                        .padding(.horizontal)
-                    }
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.Security")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.generatePassword,
-                                title: "Generate.Password",
-                                icon: "key.fill",
-                                iconColor: .teal
-                            )
-                            GridCardView(
-                                destination: ViewPath.generatePassphrase,
-                                title: "Generate.Passphrase",
-                                icon: "lock.shield",
-                                iconColor: .teal
-                            )
-                        }
-                        .padding(.horizontal)
-                    }
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.ChartTools")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.chartBar,
-                                title: "Chart.Bar",
-                                icon: "chart.bar.fill",
-                                iconColor: .purple
-                            )
-                            GridCardView(
-                                destination: ViewPath.chartPie,
-                                title: "Chart.Pie",
-                                icon: "chart.pie.fill",
-                                iconColor: .purple
-                            )
-                            GridCardView(
-                                destination: ViewPath.chartLine,
-                                title: "Chart.Line",
-                                icon: "chart.xyaxis.line",
-                                iconColor: .purple
-                            )
-                            GridCardView(
-                                destination: ViewPath.chartScatter,
-                                title: "Chart.Scatter",
-                                icon: "chart.dots.scatter",
-                                iconColor: .purple
-                            )
-                        }
-                        .padding(.horizontal)
-                    }
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.Simulators")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.tossCoin,
-                                title: "Do.CoinFlip",
-                                icon: "centsign.circle.fill",
-                                iconColor: .yellow
-                            )
-                            GridCardView(
-                                destination: ViewPath.rollDice,
-                                title: "Do.DiceRoll",
-                                icon: "die.face.5.fill",
-                                iconColor: .red
-                            )
-                            GridCardView(
-                                destination: ViewPath.drawCard,
-                                title: "Do.CardDraw",
-                                icon: "square.on.square.fill",
-                                iconColor: .gray
-                            )
-                        }
-                        .padding(.horizontal)
-                    }
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.Counters")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.countUp,
-                                title: "Count.Up",
-                                icon: "plus.circle.fill",
-                                iconColor: Locale.current.language.languageCode == .japanese ? .red : .green
-                            )
-                            GridCardView(
-                                destination: ViewPath.countDown,
-                                title: "Count.Down",
-                                icon: "minus.circle.fill",
-                                iconColor: Locale.current.language.languageCode == .japanese ? .blue : .red
-                            )
-                        }
-                        .padding(.horizontal)
-                    }
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.Developer")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.generateUUIDv4,
-                                title: "Generate.UUIDv4",
-                                icon: "number.square",
-                                iconColor: .indigo
-                            )
-                            GridCardView(
-                                destination: ViewPath.generateUUIDv7,
-                                title: "Generate.UUIDv7",
-                                icon: "number.square",
-                                iconColor: .indigo
-                            )
-                            GridCardView(
-                                destination: ViewPath.base64Encode,
-                                title: "Developer.Base64Encode",
-                                icon: "lock",
-                                iconColor: .blue
-                            )
-                            GridCardView(
-                                destination: ViewPath.base64Decode,
-                                title: "Developer.Base64Decode",
-                                icon: "lock.open",
-                                iconColor: .blue
-                            )
-                            GridCardView(
-                                destination: ViewPath.urlEncode,
-                                title: "Developer.URLEncode",
-                                icon: "link",
-                                iconColor: .green
-                            )
-                            GridCardView(
-                                destination: ViewPath.urlDecode,
-                                title: "Developer.URLDecode",
-                                icon: "link.badge.plus",
-                                iconColor: .green
-                            )
-                            GridCardView(
-                                destination: ViewPath.formatJSON,
-                                title: "Developer.FormatJSON",
-                                icon: "curlybraces",
-                                iconColor: .yellow
-                            )
-                        }
-                        .padding(.horizontal)
-                    }
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        ListSectionHeader(text: "Shared.Others")
-                            .font(.body)
-                            .padding(.horizontal)
-
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            GridCardView(
-                                destination: ViewPath.pickCountry,
-                                title: "Generate.Country",
-                                icon: "globe",
-                                iconColor: .gray
-                            )
-                            GridCardView(
-                                destination: ViewPath.generateColor,
-                                title: "Generate.Color",
-                                icon: "paintpalette.fill",
-                                iconGradient: LinearGradient(
-                                    colors: [
-                                        .red,
-                                        .orange,
-                                        .yellow,
-                                        .green,
-                                        .cyan,
-                                        .blue,
-                                        .purple
-                                    ],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
-                            )
-                            GridCardView(
-                                destination: ViewPath.generateCoordinate,
-                                title: "Generate.Coordinate",
-                                icon: "mappin.and.ellipse",
-                                iconColor: .red
-                            )
-                        }
-                        .padding(.horizontal)
+                    if !toolUsageStore.recentTools.isEmpty {
+                        recentsSection
                     }
                 }
                 .padding(.vertical)
             }
-            .background(Color(.systemGroupedBackground))
-            .navigationDestination(
-                for: ViewPath.self,
-                destination: { Self.destination(for: $0) }
-            )
-            .navigationTitle("View.Randomly")
-            .toolbarTitleDisplayMode(.inlineLarge)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showingMoreSheet = true
-                    } label: {
-                        Image(systemName: "ellipsis")
+        }
+    }
+
+    @ViewBuilder
+    private var searchResultsView: some View {
+        let results = searchResults
+        if results.isEmpty {
+            ContentUnavailableView {
+                Label("Home.Search.Empty.Title", systemImage: "magnifyingglass")
+            } description: {
+                Text("Home.Search.Empty.Description")
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 12) {
+                    ForEach(results) { tool in
+                        toolCard(for: tool)
+                    }
+                }
+                .padding()
+            }
+        }
+    }
+
+    private var previousSearchesSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                ListSectionHeader(text: "Home.Search.Previous")
+                    .font(.body)
+                Spacer()
+                Button("Home.Recents.Clear") {
+                    withAnimation {
+                        toolUsageStore.clearSearches()
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal)
+
+            VStack(spacing: 0) {
+                ForEach(Array(toolUsageStore.recentSearches.enumerated()), id: \.element) { index, query in
+                    HStack(spacing: 12) {
+                        Button {
+                            searchText = query
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "clock.arrow.circlepath")
+                                    .foregroundStyle(.secondary)
+                                Text(query)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.primary)
+                                    .lineLimit(1)
+                                Spacer()
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            withAnimation {
+                                toolUsageStore.removeSearch(query)
+                            }
+                        } label: {
+                            Image(systemName: "xmark")
+                                .font(.caption)
+                                .foregroundStyle(.tertiary)
+                                .padding(4)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+
+                    if index < toolUsageStore.recentSearches.count - 1 {
+                        Divider()
+                            .padding(.leading, 42)
                     }
                 }
             }
-            .sheet(isPresented: $showingMoreSheet) {
-                moreSheet
-            }
+            .background(Color(.secondarySystemGroupedBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .padding(.horizontal)
         }
+    }
+
+    private var recentsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                ListSectionHeader(text: "Home.Recents")
+                    .font(.body)
+                Spacer()
+                Button("Home.Recents.Clear") {
+                    withAnimation {
+                        toolUsageStore.clearRecents()
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal)
+
+            LazyVGrid(columns: columns, spacing: 12) {
+                ForEach(toolUsageStore.recentTools) { tool in
+                    toolCard(for: tool)
+                }
+            }
+            .padding(.horizontal)
+        }
+    }
+
+    private func toolGridSection(header: LocalizedStringKey, tools: [ToolItem]) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ListSectionHeader(text: header)
+                .font(.body)
+                .padding(.horizontal)
+
+            LazyVGrid(columns: columns, spacing: 12) {
+                ForEach(tools) { tool in
+                    toolCard(for: tool)
+                }
+            }
+            .padding(.horizontal)
+        }
+    }
+
+    private func toolCard(for tool: ToolItem) -> some View {
+        GridCardView(
+            tool: tool,
+            isFavorite: toolUsageStore.isFavorite(tool.destination),
+            onToggleFavorite: {
+                withAnimation {
+                    toolUsageStore.toggleFavorite(tool.destination)
+                }
+            }
+        )
     }
 }
