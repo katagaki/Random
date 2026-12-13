@@ -1,12 +1,53 @@
 import SwiftUI
 
+@MainActor
+@Observable
+final class CopyToastManager {
+    static let shared = CopyToastManager()
+
+    var isPresented: Bool = false
+    private var dismissTask: Task<Void, Never>?
+
+    func show() {
+        dismissTask?.cancel()
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
+            isPresented = true
+        }
+        dismissTask = Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            guard !Task.isCancelled else { return }
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+                isPresented = false
+            }
+        }
+    }
+}
+
+struct CopyToastOverlayModifier: ViewModifier {
+    @State private var manager = CopyToastManager.shared
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(alignment: .top) {
+                if manager.isPresented {
+                    Label(.sharedCopied, systemImage: "checkmark")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .glassEffect(.regular, in: .capsule)
+                        .padding(.top, 52)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .allowsHitTesting(false)
+                }
+            }
+    }
+}
+
 struct TapToCopyModifier: ViewModifier {
     let value: String
     let isEnabled: Bool
 
-    @State private var showCopied: Bool = false
     @State private var feedbackTrigger: Int = 0
-    @State private var resetTask: Task<Void, Never>?
 
     func body(content: Content) -> some View {
         content
@@ -15,29 +56,7 @@ struct TapToCopyModifier: ViewModifier {
                 guard isEnabled, !value.isEmpty else { return }
                 UIPasteboard.general.string = value
                 feedbackTrigger += 1
-                withAnimation(.snappy(duration: 0.2)) {
-                    showCopied = true
-                }
-                resetTask?.cancel()
-                resetTask = Task {
-                    try? await Task.sleep(for: .seconds(1.5))
-                    guard !Task.isCancelled else { return }
-                    withAnimation(.snappy(duration: 0.2)) {
-                        showCopied = false
-                    }
-                }
-            }
-            .overlay(alignment: .bottom) {
-                if showCopied {
-                    Label(.sharedCopied, systemImage: "checkmark")
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .glassEffect(.regular, in: .capsule)
-                        .transition(.opacity.combined(with: .scale(scale: 0.9)))
-                        .allowsHitTesting(false)
-                        .offset(y: 12)
-                }
+                CopyToastManager.shared.show()
             }
             .sensoryFeedback(.success, trigger: feedbackTrigger)
     }
@@ -46,5 +65,9 @@ struct TapToCopyModifier: ViewModifier {
 extension View {
     func tapToCopy(_ value: String, enabled: Bool = true) -> some View {
         modifier(TapToCopyModifier(value: value, isEnabled: enabled))
+    }
+
+    func copyToastOverlay() -> some View {
+        modifier(CopyToastOverlayModifier())
     }
 }
