@@ -10,6 +10,7 @@ import SwiftUI
 struct PickMonthView: View {
 
     @State var generatedMonth: Int = 1
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -21,6 +22,14 @@ struct PickMonthView: View {
             regenerate()
         }
         .randomlyNavigation(title: "Pick.Month.ViewTitle")
+        .resultHistory($history) { item in
+            let symbols = DateFormatter().standaloneMonthSymbols ?? []
+            if let index = symbols.firstIndex(of: item.value) {
+                animateChange {
+                    generatedMonth = index + 1
+                }
+            }
+        }
         .actionBar(
             text: "Shared.Pick",
             icon: "sparkles",
@@ -34,6 +43,7 @@ struct PickMonthView: View {
         animateChange {
             generatedMonth = Int.random(in: 1...12)
         }
+        history.record(formattedMonth())
     }
 
     func formattedMonth() -> String {

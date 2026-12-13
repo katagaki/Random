@@ -29,7 +29,8 @@ struct TossCoinView: View {
             icon: "hands.sparkles.fill",
             action: { controller.flip() },
             disabled: .constant(false),
-            copyHidden: true
+            copyHidden: true,
+            hapticOnAction: false
         )
         .onChange(of: colorScheme) { _, newValue in
             controller.updateAppearance(isDark: newValue == .dark)

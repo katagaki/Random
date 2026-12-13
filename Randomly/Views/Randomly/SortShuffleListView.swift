@@ -102,7 +102,6 @@ struct SortShuffleListView: View {
         }
     }
 
-
     private var operationButtonIcon: String {
         switch mode {
         case .sort:

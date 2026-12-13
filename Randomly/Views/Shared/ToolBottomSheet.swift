@@ -19,10 +19,15 @@ struct ToolBottomSheet<Config: View>: View {
     let secondaryAction: (() -> Void)?
     let secondaryActionDisabled: Bool
 
+    let hapticOnAction: Bool
+
     let hasConfig: Bool
     @ViewBuilder let config: () -> Config
 
     @State private var didCopy = false
+    @State private var copyFeedbackTrigger: Int = 0
+    @State private var copyResetTask: Task<Void, Never>?
+    @State private var primaryFeedbackTrigger: Int = 0
 
     var body: some View {
         VStack(spacing: 0) {
@@ -43,9 +48,10 @@ struct ToolBottomSheet<Config: View>: View {
                 if !copyHidden, copyValue != nil || copyAction != nil {
                     Button(action: performCopy) {
                         Label(
-                            didCopy ? "Copied" : "Shared.Copy",
+                            didCopy ? .sharedCopied : .sharedCopy,
                             systemImage: didCopy ? "checkmark" : "doc.on.doc"
                         )
+                        .contentTransition(.symbolEffect(.replace))
                         .font(.body.weight(.semibold))
                         .lineLimit(1)
                         .padding(.horizontal, 18)
@@ -56,6 +62,7 @@ struct ToolBottomSheet<Config: View>: View {
                     .buttonStyle(.plain)
                     .disabled(copyDisabled)
                     .opacity(copyDisabled ? 0.4 : 1)
+                    .sensoryFeedback(.success, trigger: copyFeedbackTrigger)
                 }
 
                 if let pasteAction {
@@ -88,7 +95,12 @@ struct ToolBottomSheet<Config: View>: View {
                     .opacity(secondaryActionDisabled ? 0.4 : 1)
                 }
 
-                Button(action: action) {
+                Button {
+                    action()
+                    if hapticOnAction {
+                        primaryFeedbackTrigger += 1
+                    }
+                } label: {
                     Text(actionText)
                         .font(.body.weight(.semibold))
                         .lineLimit(1)
@@ -99,6 +111,7 @@ struct ToolBottomSheet<Config: View>: View {
                 .buttonStyle(.plain)
                 .disabled(actionDisabled)
                 .opacity(actionDisabled ? 0.45 : 1)
+                .sensoryFeedback(.impact(weight: .light), trigger: primaryFeedbackTrigger)
             }
             .padding(12)
         }
@@ -114,11 +127,14 @@ struct ToolBottomSheet<Config: View>: View {
         } else if let copyValue {
             UIPasteboard.general.string = copyValue
         }
+        copyFeedbackTrigger += 1
         withAnimation(.snappy(duration: 0.2)) {
             didCopy = true
         }
-        Task {
-            try? await Task.sleep(for: .seconds(1.2))
+        copyResetTask?.cancel()
+        copyResetTask = Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            guard !Task.isCancelled else { return }
             withAnimation(.snappy(duration: 0.2)) {
                 didCopy = false
             }
@@ -142,6 +158,7 @@ extension View {
         secondaryActionText: LocalizedStringKey? = nil,
         secondaryAction: (() -> Void)? = nil,
         secondaryActionDisabled: Bool = false,
+        hapticOnAction: Bool = true,
         @ViewBuilder config: @escaping () -> Config
     ) -> some View {
         safeAreaInset(edge: .bottom) {
@@ -159,6 +176,7 @@ extension View {
                 secondaryActionText: secondaryActionText,
                 secondaryAction: secondaryAction,
                 secondaryActionDisabled: secondaryActionDisabled,
+                hapticOnAction: hapticOnAction,
                 hasConfig: true,
                 config: config
             )
@@ -178,7 +196,8 @@ extension View {
         pasteDisabled: Bool = false,
         secondaryActionText: LocalizedStringKey? = nil,
         secondaryAction: (() -> Void)? = nil,
-        secondaryActionDisabled: Bool = false
+        secondaryActionDisabled: Bool = false,
+        hapticOnAction: Bool = true
     ) -> some View {
         safeAreaInset(edge: .bottom) {
             ToolBottomSheet(
@@ -195,6 +214,7 @@ extension View {
                 secondaryActionText: secondaryActionText,
                 secondaryAction: secondaryAction,
                 secondaryActionDisabled: secondaryActionDisabled,
+                hapticOnAction: hapticOnAction,
                 hasConfig: false,
                 config: { EmptyView() }
             )

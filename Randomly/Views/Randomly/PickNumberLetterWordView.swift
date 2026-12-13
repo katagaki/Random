@@ -15,6 +15,7 @@ struct PickNumberLetterWordView: View {
     @State var rangeStart: Int = 1
     @State var rangeEnd: Int = 100
     @FocusState var isTextFieldActive: Bool
+    @State private var history: [ResultHistoryItem] = []
 
     var isPickDisabled: Bool {
         rangeEnd <= rangeStart ||
@@ -29,6 +30,11 @@ struct PickNumberLetterWordView: View {
                 regenerate()
             }
             .randomlyNavigation(title: LocalizedStringKey(mode.rawValue))
+            .resultHistory($history) { item in
+                animateChange {
+                    result = item.value
+                }
+            }
             .modifier(
                 PickNumberBottomSheetModifier(
                     mode: mode,
@@ -52,6 +58,7 @@ struct PickNumberLetterWordView: View {
                 result = String(Character(UnicodeScalar(65 + letterIndex)!))
             }
         }
+        history.record(result)
     }
 }
 

@@ -14,6 +14,7 @@ struct SelectGroupFromListView: View {
     @State var groupSize: Float = 2
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
+    @State private var history: [ResultHistoryItem] = []
 
     var maxGroupSize: Float {
         max(Float(items.count), 1)
@@ -125,6 +126,9 @@ struct SelectGroupFromListView: View {
         .navigationTitle("Select.Group.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ResultHistoryButton(items: $history)
+            }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
                     items.removeAll()
@@ -144,5 +148,8 @@ struct SelectGroupFromListView: View {
         animateChange {
             selectedItems = Array(items.shuffled().prefix(Int(groupSize)))
         }
+        let joined = selectedItems.map(\.value).joined(separator: "\n")
+        let display = selectedItems.map(\.value).joined(separator: ", ")
+        history.record(joined, displayText: display)
     }
 }

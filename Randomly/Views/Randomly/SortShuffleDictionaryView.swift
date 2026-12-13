@@ -11,6 +11,7 @@ struct SortShuffleDictionaryView: View {
 
     @State var mode: DictionaryOperationMode
     @State var items: [SelectItem] = []
+    @State private var sortByKeyFeedbackTrigger: Int = 0
 
     var persistenceKey: String {
         mode == .shuffle ? "shuffleDictItems" : "sortDictItems"
@@ -41,6 +42,7 @@ struct SortShuffleDictionaryView: View {
                 case .sort:
                     Button {
                         items.sort { $0.id < $1.id }
+                        sortByKeyFeedbackTrigger += 1
                     } label: {
                         Text("Shared.Sort.ByKey")
                             .font(.body.weight(.semibold))
@@ -52,9 +54,11 @@ struct SortShuffleDictionaryView: View {
                     .buttonStyle(.plain)
                     .disabled(items.isEmpty)
                     .opacity(items.isEmpty ? 0.4 : 1)
+                    .sensoryFeedback(.impact(weight: .light), trigger: sortByKeyFeedbackTrigger)
 
                     Button {
                         items.sort { $0.value < $1.value }
+                        sortByKeyFeedbackTrigger += 1
                     } label: {
                         Text("Shared.Sort.ByValue")
                             .font(.body.weight(.semibold))
@@ -70,6 +74,7 @@ struct SortShuffleDictionaryView: View {
                 case .shuffle:
                     Button {
                         items.shuffle()
+                        sortByKeyFeedbackTrigger += 1
                     } label: {
                         Text("Shared.Shuffle")
                             .font(.body.weight(.semibold))
@@ -81,6 +86,7 @@ struct SortShuffleDictionaryView: View {
                     .buttonStyle(.plain)
                     .disabled(items.isEmpty)
                     .opacity(items.isEmpty ? 0.45 : 1)
+                    .sensoryFeedback(.impact(weight: .light), trigger: sortByKeyFeedbackTrigger)
                 }
             }
             .padding(12)

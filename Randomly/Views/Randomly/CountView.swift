@@ -45,6 +45,7 @@ struct CountView: View {
                         secondaryActionText: nil,
                         secondaryAction: nil,
                         secondaryActionDisabled: true,
+                        hapticOnAction: true,
                         hasConfig: true
                     ) {
                         HStack(spacing: 10) {
@@ -123,6 +124,7 @@ struct CountView: View {
                         secondaryActionText: "Shared.Reset",
                         secondaryAction: reset,
                         secondaryActionDisabled: false,
+                        hapticOnAction: true,
                         hasConfig: false
                     ) {
                         EmptyView()

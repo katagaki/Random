@@ -16,6 +16,7 @@ struct DrawCardView: View {
     @State var cardsDrawn: [PlayingCard] = []
     @State var numberOfCardsToDraw: Float = 1.0
     @State private var drawDebounceTask: Task<Void, Never>?
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         CardSceneView(controller: controller)
@@ -34,10 +35,12 @@ struct DrawCardView: View {
             }
             .toolbarColorScheme(colorScheme, for: .navigationBar)
             .randomlyNavigation(title: "Do.CardDraw.ViewTitle")
+            .resultHistory($history)
             .toolBottomSheet(
                 text: "Shared.Draw",
                 icon: "sparkles",
                 action: drawCards,
+                copyDisabled: cardsDrawn.isEmpty,
                 copyAction: copyCardNames
             ) {
                 VStack(alignment: .leading, spacing: 6) {
@@ -70,6 +73,8 @@ struct DrawCardView: View {
         for _ in 0..<Int(numberOfCardsToDraw) {
             cardsDrawn.append(cardsInDeck.remove(at: (0..<cardsInDeck.count).randomElement()!))
         }
+        let drawnNames = cardsDrawn.map { $0.name() }
+        history.record(drawnNames.joined(separator: "\n"), displayText: drawnNames.joined(separator: ", "))
         controller.deal(cards: cardsDrawn)
     }
 

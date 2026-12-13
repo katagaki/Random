@@ -12,11 +12,17 @@ struct ShuffleLettersView: View {
     @State var inputText: String = ""
     @State var result: String = ""
     @FocusState var isTextFieldActive: Bool
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         LargeDisplayTextView(result, fontSize: 80)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .randomlyNavigation(title: "Shuffle.Letters.ViewTitle")
+            .resultHistory($history) { item in
+                animateChange {
+                    result = item.value
+                }
+            }
             .toolBottomSheet(
                 text: "Shared.Shuffle",
                 icon: "arrow.up.and.down.and.sparkles",
@@ -54,5 +60,6 @@ struct ShuffleLettersView: View {
         animateChange {
             result = String(inputText.shuffled())
         }
+        history.record(result)
     }
 }

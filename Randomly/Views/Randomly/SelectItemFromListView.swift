@@ -13,6 +13,7 @@ struct SelectItemFromListView: View {
     @State var items: [SelectItem] = []
     @State var editor = ListItemEditor()
     @FocusState var focusedField: ListFocusedField?
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         VStack(alignment: .center, spacing: 8.0) {
@@ -77,8 +78,10 @@ struct SelectItemFromListView: View {
                     text: "Shared.Select",
                     icon: "lasso.sparkles",
                     action: {
-                        selectedItem = items.randomElement()!
-                        scrollView.scrollTo(selectedItem!, anchor: .center)
+                        let picked = items.randomElement()!
+                        selectedItem = picked
+                        history.record(picked.value)
+                        scrollView.scrollTo(picked, anchor: .center)
                     },
                     disabled: items.isEmpty,
                     copyValue: selectedItem?.value,
@@ -89,6 +92,13 @@ struct SelectItemFromListView: View {
         .navigationTitle("Select.ItemFromList.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ResultHistoryButton(items: $history) { item in
+                    if let match = items.first(where: { $0.value == item.value }) {
+                        selectedItem = match
+                    }
+                }
+            }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
                     items.removeAll()

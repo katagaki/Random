@@ -10,6 +10,7 @@ import SwiftUI
 struct PickEmojiView: View {
 
     @State var result: String = ""
+    @State private var history: [ResultHistoryItem] = []
 
     static let emojiRanges: [ClosedRange<UInt32>] = [
         0x1F600...0x1F64F, // Emoticons
@@ -44,6 +45,11 @@ struct PickEmojiView: View {
             regenerate()
         }
         .randomlyNavigation(title: "Select.Emoji.ViewTitle")
+        .resultHistory($history) { item in
+            animateChange {
+                result = item.value
+            }
+        }
         .actionBar(
             text: "Shared.Pick",
             icon: "sparkles",
@@ -57,6 +63,7 @@ struct PickEmojiView: View {
         animateChange {
             result = Self.allEmoji.randomElement() ?? "😀"
         }
+        history.record(result)
     }
 }
 

@@ -20,6 +20,7 @@ struct GeneratePasswordView: View {
     @State var useUppercase: Bool = true
     @State var useNumbers: Bool = true
     @State var useSymbols: Bool = true
+    @State private var history: [ResultHistoryItem] = []
 
     var body: some View {
         ScrollView(.horizontal) {
@@ -31,6 +32,7 @@ struct GeneratePasswordView: View {
                 .contentTransition(.numericText())
         }
         .scrollIndicators(.hidden)
+        .tapToCopy(password.generated)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onChange(of: useUppercase) {
             evaluatePasswordPolicy()
@@ -44,7 +46,20 @@ struct GeneratePasswordView: View {
         .onChange(of: useSymbols) {
             evaluatePasswordPolicy()
         }
+        .onChange(of: password.isAnimating) { _, isAnimating in
+            if !isAnimating {
+                history.record(password.generated)
+            }
+        }
+        .onAppear {
+            history.record(password.generated)
+        }
         .randomlyNavigation(title: "Generate.Password.ViewTitle")
+        .resultHistory($history) { item in
+            animateChange {
+                password.generated = item.value
+            }
+        }
         .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",

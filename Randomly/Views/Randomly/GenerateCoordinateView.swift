@@ -15,6 +15,8 @@ struct GenerateCoordinateView: View {
     @State var longitude: Double = 0.0
     @State var position: MapCameraPosition = .automatic
     @FocusState var isTextFieldActive: Bool
+    @State private var history: [ResultHistoryItem] = []
+    @State private var historyCoordinates: [String: (Double, Double)] = [:]
 
     var copyText: String {
         "\(String(format: "%.6f", latitude)), \(String(format: "%.6f", longitude))"
@@ -31,6 +33,18 @@ struct GenerateCoordinateView: View {
         }
         .navigationTitle("Generate.Coordinate.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
+        .resultHistory($history) { item in
+            if let coord = historyCoordinates[item.value] {
+                withAnimation(.default.speed(2)) {
+                    latitude = coord.0
+                    longitude = coord.1
+                    position = .camera(MapCamera(
+                        centerCoordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
+                        distance: 10000000
+                    ))
+                }
+            }
+        }
         .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
@@ -92,5 +106,8 @@ struct GenerateCoordinateView: View {
                 distance: 10000000
             ))
         }
+        let text = copyText
+        historyCoordinates[text] = (latitude, longitude)
+        history.record(text)
     }
 }

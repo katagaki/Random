@@ -9,10 +9,18 @@ import SwiftUI
 
 struct GenerateColorView: View {
 
+    private struct RGBColor {
+        let red: Int
+        let green: Int
+        let blue: Int
+    }
+
     @State var red: Int = 0
     @State var green: Int = 0
     @State var blue: Int = 0
     @FocusState var isTextFieldActive: Bool
+    @State private var history: [ResultHistoryItem] = []
+    @State private var historyColors: [String: RGBColor] = [:]
 
     var body: some View {
         VStack(alignment: .center, spacing: 4.0) {
@@ -39,12 +47,22 @@ struct GenerateColorView: View {
                     .textSelection(.enabled)
             }
         }
+        .tapToCopy("#\(hex())")
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             regenerate()
         }
         .navigationTitle("Generate.Color.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)
+        .resultHistory($history) { item in
+            if let rgb = historyColors[item.value] {
+                withAnimation(.default.speed(2)) {
+                    red = rgb.red
+                    green = rgb.green
+                    blue = rgb.blue
+                }
+            }
+        }
         .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
@@ -80,6 +98,10 @@ struct GenerateColorView: View {
             green = (0..<255).randomElement() ?? 0
             blue = (0..<255).randomElement() ?? 0
         }
+        let hexString = "#\(hex())"
+        let rgbString = "\(red), \(green), \(blue)"
+        historyColors[rgbString] = RGBColor(red: red, green: green, blue: blue)
+        history.record(rgbString, displayText: "\(hexString)  (\(rgbString))")
     }
 
     func hex() -> String {

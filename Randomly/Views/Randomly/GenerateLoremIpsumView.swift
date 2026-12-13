@@ -50,6 +50,7 @@ struct GenerateLoremIpsumView: View {
     @State var mode: LoremMode = .sentences
     @State var count: Float = 3
     @State var isFirstGeneration: Bool = true
+    @State private var history: [ResultHistoryItem] = []
 
     var countRange: ClosedRange<Float> {
         switch mode {
@@ -68,6 +69,7 @@ struct GenerateLoremIpsumView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentTransition(.numericText())
         }
+        .tapToCopy(result)
         .onChange(of: mode) {
             count = min(count, countRange.upperBound)
             regenerate()
@@ -76,6 +78,11 @@ struct GenerateLoremIpsumView: View {
             regenerate()
         }
         .randomlyNavigation(title: "Generate.LoremIpsum.ViewTitle")
+        .resultHistory($history) { item in
+            animateChange {
+                result = item.value
+            }
+        }
         .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
@@ -100,6 +107,7 @@ struct GenerateLoremIpsumView: View {
         animateChange {
             result = generate()
         }
+        history.record(result)
     }
 
     func generate() -> String {

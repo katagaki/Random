@@ -14,10 +14,15 @@ struct GenerateNumberSequenceView: View {
     @State var minimum: String = "1"
     @State var maximum: String = "100"
     @FocusState var isTextFieldActive: Bool
+    @State private var history: [ResultHistoryItem] = []
+
+    var sequenceText: String {
+        numbers.map(String.init).joined(separator: ", ")
+    }
 
     var body: some View {
         ScrollView(.horizontal) {
-            Text(numbers.map(String.init).joined(separator: ", "))
+            Text(sequenceText)
                 .font(.system(size: 30, weight: .heavy, design: .rounded))
                 .lineLimit(1)
                 .textSelection(.enabled)
@@ -25,17 +30,28 @@ struct GenerateNumberSequenceView: View {
                 .contentTransition(.numericText())
         }
         .scrollIndicators(.hidden)
+        .tapToCopy(sequenceText)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             regenerate()
         }
         .randomlyNavigation(title: "Generate.NumberSequence.ViewTitle")
+        .resultHistory($history) { item in
+            let parsed = item.value
+                .components(separatedBy: ", ")
+                .compactMap(Int.init)
+            if !parsed.isEmpty {
+                animateChange {
+                    numbers = parsed
+                }
+            }
+        }
         .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
             disabled: parsedMin > parsedMax,
-            copyValue: numbers.map(String.init).joined(separator: ", ")
+            copyValue: sequenceText
         ) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Generate.NumberSequence.Count.\(String(Int(count)))")
@@ -95,5 +111,6 @@ struct GenerateNumberSequenceView: View {
         animateChange {
             numbers = (0..<Int(count)).map { _ in Int.random(in: min...max) }
         }
+        history.record(sequenceText)
     }
 }
