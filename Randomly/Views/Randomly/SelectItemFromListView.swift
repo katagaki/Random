@@ -15,18 +15,6 @@ struct SelectItemFromListView: View {
     @FocusState var focusedField: ListFocusedField?
 
     var body: some View {
-        Group {
-            if #available(iOS 26.0, *) {
-                ios26Body
-            } else {
-                legacyBody
-            }
-        }
-        .persistItems(key: "selectItems", items: $items)
-    }
-
-    @available(iOS 26.0, *)
-    var ios26Body: some View {
         VStack(alignment: .center, spacing: 8.0) {
             ScrollViewReader { scrollView in
                 List {
@@ -117,35 +105,6 @@ struct SelectItemFromListView: View {
         .onAppear {
             focusedField = .newItemField
         }
-    }
-
-    var legacyBody: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            ScrollViewReader { scrollView in
-                ListView(selectedItem: $selectedItem,
-                         items: $items) {
-                    ActionBar(primaryActionText: "Shared.Select",
-                              primaryActionIconName: "lasso.sparkles",
-                              copyDisabled: .constant(selectedItem == nil),
-                              primaryActionDisabled: .constant(items.count == 0)) {
-                        selectedItem = items.randomElement()!
-                        scrollView.scrollTo(selectedItem!, anchor: .center)
-                    } copyAction: {
-                        UIPasteboard.general.string = selectedItem!.value
-                    }
-                }
-            }
-        }
-        .navigationTitle("Select.ItemFromList.ViewTitle")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    items.removeAll()
-                } label: {
-                    Text("Shared.Clear")
-                }
-            }
-        }
+        .persistItems(key: "selectItems", items: $items)
     }
 }

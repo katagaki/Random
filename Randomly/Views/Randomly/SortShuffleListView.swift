@@ -20,18 +20,6 @@ struct SortShuffleListView: View {
     }
 
     var body: some View {
-        Group {
-            if #available(iOS 26.0, *) {
-                ios26Body
-            } else {
-                legacyBody
-            }
-        }
-        .persistItems(key: persistenceKey, items: $items)
-    }
-
-    @available(iOS 26.0, *)
-    var ios26Body: some View {
         ScrollViewReader { scrollView in
             List {
                 ForEach(items, id: \.id) { item in
@@ -96,35 +84,7 @@ struct SortShuffleListView: View {
         .onAppear {
             focusedField = .newItemField
         }
-    }
-
-    var legacyBody: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            ListView(selectedItem: .constant(nil),
-                     items: $items) {
-                ActionBar(primaryActionText: operationButtonLabelKey,
-                          primaryActionIconName: operationButtonIcon,
-                          copyDisabled: .constant(items.count == 0),
-                          primaryActionDisabled: .constant(items.count == 0)) {
-                    performOperation()
-                } copyAction: {
-                    UIPasteboard.general.string = items.reduce(into: "", { result, item in
-                        result += "\(item.value)\n"
-                    })
-                }
-            }
-        }
-        .navigationTitle(navigationTitle)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    items.removeAll()
-                } label: {
-                    Text("Shared.Clear")
-                }
-            }
-        }
+        .persistItems(key: persistenceKey, items: $items)
     }
 
     private var navigationTitle: LocalizedStringKey {
@@ -145,14 +105,6 @@ struct SortShuffleListView: View {
         }
     }
 
-    private var operationButtonLabelKey: LocalizedStringKey {
-        switch mode {
-        case .sort:
-            return "Shared.Sort"
-        case .shuffle:
-            return "Shared.Shuffle"
-        }
-    }
 
     private var operationButtonIcon: String {
         switch mode {

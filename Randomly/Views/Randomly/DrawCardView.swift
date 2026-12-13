@@ -14,15 +14,6 @@ struct DrawCardView: View {
     @State var numberOfCardsToDraw: Float = 1.0
 
     var body: some View {
-        if #available(iOS 26.0, *) {
-            ios26Body
-        } else {
-            legacyBody
-        }
-    }
-
-    @available(iOS 26.0, *)
-    var ios26Body: some View {
         ScrollView {
             cardGrid
                 .padding()
@@ -59,41 +50,6 @@ struct DrawCardView: View {
                 .buttonStyle(.glassProminent)
             }
         }
-    }
-
-    var legacyBody: some View {
-        ScrollView {
-            cardGrid
-                .padding()
-        }
-        .safeAreaInset(edge: .bottom) {
-            VStack(alignment: .center, spacing: 16.0) {
-                VStack(alignment: .leading, spacing: 8.0) {
-                    Text("Do.CardDraw.NumberToDraw.\(String(Int(numberOfCardsToDraw)))")
-                    Slider(value: $numberOfCardsToDraw, in: 1...6, step: 1)
-                }
-                ActionBar(primaryActionText: "Shared.Draw",
-                          primaryActionIconName: "sparkles",
-                          copyDisabled: .constant(false),
-                          primaryActionDisabled: .constant(false)) {
-                    drawCards()
-                } copyAction: {
-                    let cardNames: String = cardsDrawn.reduce(into: "", { partialResult, card in
-                        partialResult += card.name() + "\n"
-                    })
-                    UIPasteboard.general.string = cardNames.trimmingCharacters(in: .whitespacesAndNewlines)
-                }
-                .frame(maxWidth: .infinity)
-            }
-            .bottomBarBackground()
-        }
-        .task {
-            drawCards()
-        }
-        .onChange(of: numberOfCardsToDraw) {
-            drawCards()
-        }
-        .randomlyNavigation(title: "Do.CardDraw.ViewTitle")
     }
 
     var cardGrid: some View {

@@ -34,21 +34,8 @@ struct GridCardView<Destination: Hashable>: View {
         self.iconGradient = iconGradient
     }
 
-    private var cornerRadius: CGFloat {
-        if #available(iOS 26.0, *) {
-            return 24.0
-        } else {
-            return 12.0
-        }
-    }
-
-    private var padding: CGFloat {
-        if #available(iOS 26.0, *) {
-            return 16.0
-        } else {
-            return 12.0
-        }
-    }
+    private let cornerRadius: CGFloat = 24.0
+    private let padding: CGFloat = 16.0
 
     var body: some View {
         NavigationLink(value: destination) {
