@@ -69,7 +69,7 @@ private struct ResultHistoryPopoverView: View {
                         items.removeAll()
                         dismiss()
                     }
-                    .font(.subheadline)
+                    .font(.headline)
                 }
             }
             .padding(.horizontal, 20)

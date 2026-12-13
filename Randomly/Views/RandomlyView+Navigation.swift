@@ -95,6 +95,18 @@ extension RandomlyView {
             URLView(mode: .encode)
         case .urlDecode:
             URLView(mode: .decode)
+        case .unixTimestamp:
+            UnixTimestampView()
+        case .hashGenerator:
+            HashGeneratorView()
+        case .generateToken:
+            GenerateTokenView()
+        case .jwtDecoder:
+            JWTDecoderView()
+        case .cidrCalculator:
+            CIDRCalculatorView()
+        case .ipLister:
+            IPListerView()
         default:
             Color.clear
         }

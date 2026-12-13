@@ -333,6 +333,7 @@ enum IntentError: Error, CustomLocalizedStringResourceConvertible {
     case insufficientItems
     case invalidBase64
     case invalidJSON
+    case invalidInput
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
@@ -352,6 +353,8 @@ enum IntentError: Error, CustomLocalizedStringResourceConvertible {
             "Intent.Error.InvalidBase64"
         case .invalidJSON:
             "Intent.Error.InvalidJSON"
+        case .invalidInput:
+            "Intent.Error.InvalidInput"
         }
     }
 }

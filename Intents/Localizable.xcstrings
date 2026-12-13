@@ -1,1039 +1,240 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Intent.GenerateNumber.Title" : {
+    "Intent.Base64Decode.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generate Number in Range"
+            "value" : "Decodes a Base64 string into plain text."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "範囲内の数字を生成"
+            "value" : "Base64文字列をテキストにデコードします。"
           }
         }
       }
     },
-    "Intent.GenerateNumber.Description" : {
+    "Intent.Base64Decode.Text" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generates a random number within the specified range."
+            "value" : "Base64 Text"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指定された範囲内でランダムな数字を生成します。"
+            "value" : "Base64テキスト"
           }
         }
       }
     },
-    "Intent.GenerateNumber.Minimum" : {
+    "Intent.Base64Decode.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minimum"
+            "value" : "Base64 Decode"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最小値"
+            "value" : "Base64デコード"
           }
         }
       }
     },
-    "Intent.GenerateNumber.Maximum" : {
+    "Intent.Base64Encode.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maximum"
+            "value" : "Encodes text as a Base64 string."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最大値"
+            "value" : "テキストをBase64文字列にエンコードします。"
           }
         }
       }
     },
-    "Intent.GenerateWord.Title" : {
+    "Intent.Base64Encode.Text" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generate Word"
+            "value" : "Text"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "単語を生成"
+            "value" : "テキスト"
           }
         }
       }
     },
-    "Intent.GenerateWord.Description" : {
+    "Intent.Base64Encode.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generates a random pronounceable word with the specified length."
+            "value" : "Base64 Encode"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指定された長さのランダムな発音可能な単語を生成します。"
+            "value" : "Base64エンコード"
           }
         }
       }
     },
-    "Intent.GenerateWord.Length" : {
+    "Intent.CalculateCIDR.CIDR" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Length"
+            "value" : "CIDR"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文字数"
+            "value" : "CIDR"
           }
         }
       }
     },
-    "Intent.LoremIpsum.Mode" : {
+    "Intent.CalculateCIDR.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorem Ipsum Mode"
+            "value" : "Calculates network, broadcast, subnet mask, wildcard mask, and usable host range for an IPv4 CIDR block."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorem Ipsumモード"
+            "value" : "IPv4 CIDRブロックのネットワーク、ブロードキャスト、サブネットマスク、ワイルドカードマスク、使用可能ホスト範囲を計算します。"
           }
         }
       }
     },
-    "Intent.LoremIpsum.Mode.Words" : {
+    "Intent.CalculateCIDR.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Words"
+            "value" : "Calculate CIDR"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "単語"
+            "value" : "CIDRを計算"
           }
         }
       }
     },
-    "Intent.LoremIpsum.Mode.Sentences" : {
+    "Intent.ConvertTimestamp.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sentences"
+            "value" : "Converts between Unix timestamps and ISO 8601 dates, or returns the current Unix timestamp."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文"
+            "value" : "UnixタイムスタンプとISO 8601日時を相互変換、または現在のUnixタイムスタンプを返します。"
           }
         }
       }
     },
-    "Intent.LoremIpsum.Mode.Paragraphs" : {
+    "Intent.ConvertTimestamp.Input" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paragraphs"
+            "value" : "Timestamp or ISO 8601"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "段落"
+            "value" : "タイムスタンプまたはISO 8601"
           }
         }
       }
     },
-    "Intent.GenerateLoremIpsum.Title" : {
+    "Intent.ConvertTimestamp.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generate Lorem Ipsum"
+            "value" : "Convert Unix Timestamp"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorem Ipsumを生成"
+            "value" : "Unixタイムスタンプを変換"
           }
         }
       }
     },
-    "Intent.GenerateLoremIpsum.Description" : {
+    "Intent.Dictionary.Entries" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generates lorem ipsum placeholder text."
+            "value" : "Entries (key: value)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorem Ipsumのプレースホルダーテキストを生成します。"
+            "value" : "項目（キー: 値）"
           }
         }
       }
     },
-    "Intent.GenerateLoremIpsum.Mode" : {
+    "Intent.DrawCard.BlackJoker" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mode"
+            "value" : "Black Joker"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "モード"
-          }
-        }
-      }
-    },
-    "Intent.GenerateLoremIpsum.Count" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Count"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "数量"
-          }
-        }
-      }
-    },
-    "Intent.GeneratePassword.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generate Password"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "パスワードを生成"
-          }
-        }
-      }
-    },
-    "Intent.GeneratePassword.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generates a random password with the specified options."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "指定されたオプションでランダムなパスワードを生成します。"
-          }
-        }
-      }
-    },
-    "Intent.GeneratePassword.MinLength" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minimum Length"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最小文字数"
-          }
-        }
-      }
-    },
-    "Intent.GeneratePassword.MaxLength" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maximum Length"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最大文字数"
-          }
-        }
-      }
-    },
-    "Intent.GeneratePassword.Uppercase" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Include Uppercase"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "大文字を含む"
-          }
-        }
-      }
-    },
-    "Intent.GeneratePassword.Lowercase" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Include Lowercase"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "小文字を含む"
-          }
-        }
-      }
-    },
-    "Intent.GeneratePassword.Numbers" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Include Numbers"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "数字を含む"
-          }
-        }
-      }
-    },
-    "Intent.GeneratePassword.Symbols" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Include Symbols"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "記号を含む"
-          }
-        }
-      }
-    },
-    "Intent.GenerateColor.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generate Color"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "色を生成"
-          }
-        }
-      }
-    },
-    "Intent.GenerateColor.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generates a random RGB color and returns it as a hex code."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ランダムなRGBカラーを生成し、16進数コードとして返します。"
-          }
-        }
-      }
-    },
-    "Intent.GenerateCoordinates.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generate Coordinates"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "座標を生成"
-          }
-        }
-      }
-    },
-    "Intent.GenerateCoordinates.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generates random geographic coordinates, biased toward land regions."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "陸地に偏ったランダムな地理座標を生成します。"
-          }
-        }
-      }
-    },
-    "Intent.SelectLetter.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select Letter"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アルファベットを選択"
-          }
-        }
-      }
-    },
-    "Intent.SelectLetter.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selects a random letter from A to Z."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AからZまでのランダムなアルファベットを選択します。"
-          }
-        }
-      }
-    },
-    "Intent.SelectWord.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select Word"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "単語を選択"
-          }
-        }
-      }
-    },
-    "Intent.SelectWord.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selects a random English word from the dictionary."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "辞書からランダムな英単語を選択します。"
-          }
-        }
-      }
-    },
-    "Intent.SelectEmoji.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select Emoji"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "絵文字を選択"
-          }
-        }
-      }
-    },
-    "Intent.SelectEmoji.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selects a random emoji."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ランダムな絵文字を選択します。"
-          }
-        }
-      }
-    },
-    "Intent.SelectDate.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select Date"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "日付を選択"
-          }
-        }
-      }
-    },
-    "Intent.SelectDate.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selects a random date within the specified range."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "指定された範囲内でランダムな日付を選択します。"
-          }
-        }
-      }
-    },
-    "Intent.SelectDate.StartDate" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start Date"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開始日"
-          }
-        }
-      }
-    },
-    "Intent.SelectDate.EndDate" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "End Date"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "終了日"
-          }
-        }
-      }
-    },
-    "Intent.SelectTime.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select Time"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "時刻を選択"
-          }
-        }
-      }
-    },
-    "Intent.SelectTime.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selects a random time of day."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ランダムな時刻を選択します。"
-          }
-        }
-      }
-    },
-    "Intent.SelectCountry.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select Country"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "国を選択"
-          }
-        }
-      }
-    },
-    "Intent.SelectCountry.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selects a random country and returns its name."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ランダムな国を選択し、その名前を返します。"
-          }
-        }
-      }
-    },
-    "Intent.Error.InvalidRange" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The maximum value must be greater than or equal to the minimum value."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最大値は最小値以上である必要があります。"
-          }
-        }
-      }
-    },
-    "Intent.Error.NoCharacterSets" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "At least one character set must be enabled."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "少なくとも1つの文字セットを有効にする必要があります。"
-          }
-        }
-      }
-    },
-    "Intent.Error.WordlistUnavailable" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The word list could not be loaded."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "単語リストを読み込めませんでした。"
-          }
-        }
-      }
-    },
-    "Intent.Shortcut.GenerateNumber" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generate Number"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "数字を生成"
-          }
-        }
-      }
-    },
-    "Intent.Shortcut.GenerateWord" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generate Word"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "単語を生成"
-          }
-        }
-      }
-    },
-    "Intent.Shortcut.GeneratePassword" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generate Password"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "パスワードを生成"
-          }
-        }
-      }
-    },
-    "Intent.Shortcut.SelectEmoji" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select Emoji"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "絵文字を選択"
-          }
-        }
-      }
-    },
-    "Intent.Shortcut.SelectCountry" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select Country"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "国を選択"
-          }
-        }
-      }
-    },
-    "Intent.FlipCoin.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flip Coin"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "コイントス"
-          }
-        }
-      }
-    },
-    "Intent.FlipCoin.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flips a coin and returns heads or tails."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "コインを投げて表か裏を返します。"
-          }
-        }
-      }
-    },
-    "Intent.FlipCoin.Heads" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Heads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "表"
-          }
-        }
-      }
-    },
-    "Intent.FlipCoin.Tails" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tails"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "裏"
-          }
-        }
-      }
-    },
-    "Intent.RollDice.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Roll Dice"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サイコロを振る"
-          }
-        }
-      }
-    },
-    "Intent.RollDice.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rolls one or more dice with the specified number of sides."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "指定された面数のサイコロを1つ以上振ります。"
-          }
-        }
-      }
-    },
-    "Intent.RollDice.Count" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Number of Dice"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サイコロの数"
-          }
-        }
-      }
-    },
-    "Intent.RollDice.Sides" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sides"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "面数"
-          }
-        }
-      }
-    },
-    "Intent.DrawCard.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Draw Card"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "トランプを引く"
-          }
-        }
-      }
-    },
-    "Intent.DrawCard.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Draws one or more playing cards from a standard deck."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "トランプのデッキからカードを1枚以上引きます。"
-          }
-        }
-      }
-    },
-    "Intent.DrawCard.Count" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Number of Cards"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "枚数"
-          }
-        }
-      }
-    },
-    "Intent.DrawCard.IncludeJokers" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Include Jokers"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ジョーカーを含む"
+            "value" : "ブラックジョーカー"
           }
         }
       }
@@ -1055,70 +256,53 @@
         }
       }
     },
-    "Intent.DrawCard.Suit.Club" : {
+    "Intent.DrawCard.Count" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clubs"
+            "value" : "Number of Cards"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "クラブ"
+            "value" : "枚数"
           }
         }
       }
     },
-    "Intent.DrawCard.Suit.Diamond" : {
+    "Intent.DrawCard.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diamonds"
+            "value" : "Draws one or more playing cards from a standard deck."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ダイヤ"
+            "value" : "トランプのデッキからカードを1枚以上引きます。"
           }
         }
       }
     },
-    "Intent.DrawCard.Suit.Heart" : {
+    "Intent.DrawCard.IncludeJokers" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hearts"
+            "value" : "Include Jokers"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ハート"
-          }
-        }
-      }
-    },
-    "Intent.DrawCard.Suit.Spade" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spades"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "スペード"
+            "value" : "ジョーカーを含む"
           }
         }
       }
@@ -1136,6 +320,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "エース"
+          }
+        }
+      }
+    },
+    "Intent.DrawCard.Rank.10" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10"
+          }
+        }
+      }
+    },
+    "Intent.DrawCard.Rank.11" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jack"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ジャック"
+          }
+        }
+      }
+    },
+    "Intent.DrawCard.Rank.12" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイーン"
+          }
+        }
+      }
+    },
+    "Intent.DrawCard.Rank.13" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "King"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キング"
           }
         }
       }
@@ -1276,74 +528,6 @@
         }
       }
     },
-    "Intent.DrawCard.Rank.10" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ten"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10"
-          }
-        }
-      }
-    },
-    "Intent.DrawCard.Rank.11" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jack"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ジャック"
-          }
-        }
-      }
-    },
-    "Intent.DrawCard.Rank.12" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Queen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "クイーン"
-          }
-        }
-      }
-    },
-    "Intent.DrawCard.Rank.13" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "King"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キング"
-          }
-        }
-      }
-    },
     "Intent.DrawCard.RedJoker" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1361,410 +545,308 @@
         }
       }
     },
-    "Intent.DrawCard.BlackJoker" : {
+    "Intent.DrawCard.Suit.Club" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Black Joker"
+            "value" : "Clubs"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ブラックジョーカー"
+            "value" : "クラブ"
           }
         }
       }
     },
-    "Intent.GeneratePassphrase.Title" : {
+    "Intent.DrawCard.Suit.Diamond" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generate Passphrase"
+            "value" : "Diamonds"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "パスフレーズを生成"
+            "value" : "ダイヤ"
           }
         }
       }
     },
-    "Intent.GeneratePassphrase.Description" : {
+    "Intent.DrawCard.Suit.Heart" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generates a random passphrase from dictionary words."
+            "value" : "Hearts"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "辞書からランダムなパスフレーズを生成します。"
+            "value" : "ハート"
           }
         }
       }
     },
-    "Intent.GeneratePassphrase.WordCount" : {
+    "Intent.DrawCard.Suit.Spade" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Word Count"
+            "value" : "Spades"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "単語数"
+            "value" : "スペード"
           }
         }
       }
     },
-    "Intent.GeneratePassphrase.Separator" : {
+    "Intent.DrawCard.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Separator"
+            "value" : "Draw Card"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "区切り文字"
+            "value" : "トランプを引く"
           }
         }
       }
     },
-    "Intent.GeneratePassphrase.Capitalize" : {
+    "Intent.Error.EmptyInput" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capitalize Words"
+            "value" : "Please provide at least one item or non-empty text."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "先頭を大文字にする"
+            "value" : "少なくとも1つの項目または空でないテキストを入力してください。"
           }
         }
       }
     },
-    "Intent.GeneratePassphrase.IncludeNumber" : {
+    "Intent.Error.InsufficientItems" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Include Number"
+            "value" : "At least two items are required to create groups."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "数字を含む"
+            "value" : "グループを作成するには少なくとも2つの項目が必要です。"
           }
         }
       }
     },
-    "Intent.GenerateUUIDv4.Title" : {
+    "Intent.Error.InvalidBase64" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generate UUID v4"
+            "value" : "The input is not a valid Base64 string."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "UUID v4を生成"
+            "value" : "入力は有効なBase64文字列ではありません。"
           }
         }
       }
     },
-    "Intent.GenerateUUIDv4.Description" : {
+    "Intent.Error.InvalidCount" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generates a random version 4 UUID."
+            "value" : "The count must be valid for the given options."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ランダムなバージョン4 UUIDを生成します。"
+            "value" : "指定されたオプションに対して有効な数を入力してください。"
           }
         }
       }
     },
-    "Intent.GenerateUUIDv7.Title" : {
+    "Intent.Error.InvalidInput" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generate UUID v7"
+            "value" : "The provided input is not valid."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "UUID v7を生成"
+            "value" : "入力された値が無効です。"
           }
         }
       }
     },
-    "Intent.GenerateUUIDv7.Description" : {
+    "Intent.Error.InvalidJSON" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generates a time-ordered version 7 UUID."
+            "value" : "The input is not valid JSON."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "時刻順のバージョン7 UUIDを生成します。"
+            "value" : "入力は有効なJSONではありません。"
           }
         }
       }
     },
-    "Intent.Base64Encode.Title" : {
+    "Intent.Error.InvalidRange" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base64 Encode"
+            "value" : "The maximum value must be greater than or equal to the minimum value."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base64エンコード"
+            "value" : "最大値は最小値以上である必要があります。"
           }
         }
       }
     },
-    "Intent.Base64Encode.Description" : {
+    "Intent.Error.NoCharacterSets" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encodes text as a Base64 string."
+            "value" : "At least one character set must be enabled."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "テキストをBase64文字列にエンコードします。"
+            "value" : "少なくとも1つの文字セットを有効にする必要があります。"
           }
         }
       }
     },
-    "Intent.Base64Encode.Text" : {
+    "Intent.Error.WordlistUnavailable" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Text"
+            "value" : "The word list could not be loaded."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "テキスト"
+            "value" : "単語リストを読み込めませんでした。"
           }
         }
       }
     },
-    "Intent.Base64Decode.Title" : {
+    "Intent.FlipCoin.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base64 Decode"
+            "value" : "Flips a coin and returns heads or tails."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base64デコード"
+            "value" : "コインを投げて表か裏を返します。"
           }
         }
       }
     },
-    "Intent.Base64Decode.Description" : {
+    "Intent.FlipCoin.Heads" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Decodes a Base64 string into plain text."
+            "value" : "Heads"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base64文字列をテキストにデコードします。"
+            "value" : "表"
           }
         }
       }
     },
-    "Intent.Base64Decode.Text" : {
+    "Intent.FlipCoin.Tails" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base64 Text"
+            "value" : "Tails"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base64テキスト"
+            "value" : "裏"
           }
         }
       }
     },
-    "Intent.URLEncode.Title" : {
+    "Intent.FlipCoin.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL Encode"
+            "value" : "Flip Coin"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URLエンコード"
-          }
-        }
-      }
-    },
-    "Intent.URLEncode.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Percent-encodes text for use in a URL."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "URLで使用できるようにテキストをパーセントエンコードします。"
-          }
-        }
-      }
-    },
-    "Intent.URLEncode.Text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Text"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "テキスト"
-          }
-        }
-      }
-    },
-    "Intent.URLDecode.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "URL Decode"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "URLデコード"
-          }
-        }
-      }
-    },
-    "Intent.URLDecode.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Decodes percent-encoded URL text."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "パーセントエンコードされたURLテキストをデコードします。"
-          }
-        }
-      }
-    },
-    "Intent.URLDecode.Text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "URL-Encoded Text"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "URLエンコード済みテキスト"
-          }
-        }
-      }
-    },
-    "Intent.FormatJSON.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Format JSON"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JSON整形"
+            "value" : "コイントス"
           }
         }
       }
@@ -1786,23 +868,6 @@
         }
       }
     },
-    "Intent.FormatJSON.Text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JSON"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JSON"
-          }
-        }
-      }
-    },
     "Intent.FormatJSON.IndentSize" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1816,23 +881,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "インデント"
-          }
-        }
-      }
-    },
-    "Intent.FormatJSON.IndentSize.Two" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2 Spaces"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2スペース"
           }
         }
       }
@@ -1854,143 +902,194 @@
         }
       }
     },
-    "Intent.List.Items" : {
+    "Intent.FormatJSON.IndentSize.Two" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Items"
+            "value" : "2 Spaces"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "項目"
+            "value" : "2スペース"
           }
         }
       }
     },
-    "Intent.SortOrder" : {
+    "Intent.FormatJSON.Text" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Order"
+            "value" : "JSON"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "並び順"
+            "value" : "JSON"
           }
         }
       }
     },
-    "Intent.SortOrder.Ascending" : {
+    "Intent.FormatJSON.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ascending"
+            "value" : "Format JSON"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "昇順"
+            "value" : "JSON整形"
           }
         }
       }
     },
-    "Intent.SortOrder.Descending" : {
+    "Intent.GenerateColor.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descending"
+            "value" : "Generates a random RGB color and returns it as a hex code."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "降順"
+            "value" : "ランダムなRGBカラーを生成し、16進数コードとして返します。"
           }
         }
       }
     },
-    "Intent.SelectItemFromList.Title" : {
+    "Intent.GenerateColor.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select Item from List"
+            "value" : "Generate Color"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リストから項目を選択"
+            "value" : "色を生成"
           }
         }
       }
     },
-    "Intent.SelectItemFromList.Description" : {
+    "Intent.GenerateCoordinates.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selects a random item from the given list."
+            "value" : "Generates random geographic coordinates, biased toward land regions."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指定されたリストからランダムに1つの項目を選択します。"
+            "value" : "陸地に偏ったランダムな地理座標を生成します。"
           }
         }
       }
     },
-    "Intent.SelectGroupFromList.Title" : {
+    "Intent.GenerateCoordinates.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select Group from List"
+            "value" : "Generate Coordinates"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リストからグループを選択"
+            "value" : "座標を生成"
           }
         }
       }
     },
-    "Intent.SelectGroupFromList.Description" : {
+    "Intent.GenerateHash.Algorithm" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selects multiple random items from the given list."
+            "value" : "Algorithm"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指定されたリストからランダムに複数の項目を選択します。"
+            "value" : "アルゴリズム"
           }
         }
       }
     },
-    "Intent.SelectGroupFromList.Count" : {
+    "Intent.GenerateHash.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computes a SHA-256, SHA-512, or MD5 hash for the given text."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定されたテキストのSHA-256、SHA-512、またはMD5ハッシュを計算します。"
+          }
+        }
+      }
+    },
+    "Intent.GenerateHash.Text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テキスト"
+          }
+        }
+      }
+    },
+    "Intent.GenerateHash.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Hash"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハッシュを生成"
+          }
+        }
+      }
+    },
+    "Intent.GenerateLoremIpsum.Count" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -2002,92 +1101,602 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択数"
+            "value" : "数量"
           }
         }
       }
     },
-    "Intent.ShuffleList.Title" : {
+    "Intent.GenerateLoremIpsum.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shuffle List"
+            "value" : "Generates lorem ipsum placeholder text."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リストをシャッフル"
+            "value" : "Lorem Ipsumのプレースホルダーテキストを生成します。"
           }
         }
       }
     },
-    "Intent.ShuffleList.Description" : {
+    "Intent.GenerateLoremIpsum.Mode" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Randomly shuffles the items in a list."
+            "value" : "Mode"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リストの項目をランダムにシャッフルします。"
+            "value" : "モード"
           }
         }
       }
     },
-    "Intent.SortList.Title" : {
+    "Intent.GenerateLoremIpsum.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sort List"
+            "value" : "Generate Lorem Ipsum"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リストを並べ替え"
+            "value" : "Lorem Ipsumを生成"
           }
         }
       }
     },
-    "Intent.SortList.Description" : {
+    "Intent.GenerateNumber.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sorts the items in a list."
+            "value" : "Generates a random number within the specified range."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リストの項目を並べ替えます。"
+            "value" : "指定された範囲内でランダムな数字を生成します。"
           }
         }
       }
     },
-    "Intent.GroupList.Title" : {
+    "Intent.GenerateNumber.Maximum" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Group List"
+            "value" : "Maximum"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リストをグループ化"
+            "value" : "最大値"
+          }
+        }
+      }
+    },
+    "Intent.GenerateNumber.Minimum" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最小値"
+          }
+        }
+      }
+    },
+    "Intent.GenerateNumber.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Number in Range"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範囲内の数字を生成"
+          }
+        }
+      }
+    },
+    "Intent.GenerateNumberSequence.Count" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Count"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個数"
+          }
+        }
+      }
+    },
+    "Intent.GenerateNumberSequence.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generates a sequence of random numbers within the specified range."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定された範囲内でランダムな数列を生成します。"
+          }
+        }
+      }
+    },
+    "Intent.GenerateNumberSequence.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Number Sequence"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数列を生成"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassphrase.Capitalize" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capitalize Words"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先頭を大文字にする"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassphrase.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generates a random passphrase from dictionary words."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辞書からランダムなパスフレーズを生成します。"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassphrase.IncludeNumber" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include Number"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数字を含む"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassphrase.Separator" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separator"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区切り文字"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassphrase.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Passphrase"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスフレーズを生成"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassphrase.WordCount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Word Count"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語数"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassword.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generates a random password with the specified options."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定されたオプションでランダムなパスワードを生成します。"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassword.Lowercase" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include Lowercase"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小文字を含む"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassword.MaxLength" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum Length"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大文字数"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassword.MinLength" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum Length"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最小文字数"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassword.Numbers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include Numbers"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数字を含む"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassword.Symbols" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include Symbols"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記号を含む"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassword.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Password"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワードを生成"
+          }
+        }
+      }
+    },
+    "Intent.GeneratePassword.Uppercase" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include Uppercase"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大文字を含む"
+          }
+        }
+      }
+    },
+    "Intent.GenerateToken.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generates cryptographically random Hex, Base64, NanoID, or ULID values."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暗号学的に安全なHex、Base64、NanoID、またはULIDを生成します。"
+          }
+        }
+      }
+    },
+    "Intent.GenerateToken.Format" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "形式"
+          }
+        }
+      }
+    },
+    "Intent.GenerateToken.Length" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Length / Bytes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "長さ / バイト数"
+          }
+        }
+      }
+    },
+    "Intent.GenerateToken.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Random Bytes or ID"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランダムバイト・IDを生成"
+          }
+        }
+      }
+    },
+    "Intent.GenerateUUIDv4.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generates a random version 4 UUID."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランダムなバージョン4 UUIDを生成します。"
+          }
+        }
+      }
+    },
+    "Intent.GenerateUUIDv4.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate UUID v4"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UUID v4を生成"
+          }
+        }
+      }
+    },
+    "Intent.GenerateUUIDv7.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generates a time-ordered version 7 UUID."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時刻順のバージョン7 UUIDを生成します。"
+          }
+        }
+      }
+    },
+    "Intent.GenerateUUIDv7.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate UUID v7"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UUID v7を生成"
+          }
+        }
+      }
+    },
+    "Intent.GenerateWord.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generates a random pronounceable word with the specified length."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定された長さのランダムな発音可能な単語を生成します。"
+          }
+        }
+      }
+    },
+    "Intent.GenerateWord.Length" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Length"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字数"
+          }
+        }
+      }
+    },
+    "Intent.GenerateWord.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Word"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語を生成"
           }
         }
       }
@@ -2143,177 +1752,449 @@
         }
       }
     },
-    "Intent.Dictionary.Entries" : {
+    "Intent.GroupList.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entries (key: value)"
+            "value" : "Group List"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "項目（キー: 値）"
+            "value" : "リストをグループ化"
           }
         }
       }
     },
-    "Intent.ShuffleDictionary.Title" : {
+    "Intent.Hash.Algorithm" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shuffle Dictionary"
+            "value" : "Hash Algorithm"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "辞書をシャッフル"
+            "value" : "ハッシュアルゴリズム"
           }
         }
       }
     },
-    "Intent.ShuffleDictionary.Description" : {
+    "Intent.Hash.Algorithm.MD5" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Randomly shuffles key-value dictionary entries."
+            "value" : "MD5"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "辞書のキーと値のペアをランダムにシャッフルします。"
+            "value" : "MD5"
           }
         }
       }
     },
-    "Intent.SortDictionary.Title" : {
+    "Intent.Hash.Algorithm.SHA256" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sort Dictionary"
+            "value" : "SHA-256"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "辞書を並べ替え"
+            "value" : "SHA-256"
           }
         }
       }
     },
-    "Intent.SortDictionary.Description" : {
+    "Intent.Hash.Algorithm.SHA512" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sorts key-value dictionary entries by key or value."
+            "value" : "SHA-512"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "辞書のキーと値のペアをキーまたは値で並べ替えます。"
+            "value" : "SHA-512"
           }
         }
       }
     },
-    "Intent.SortDictionary.SortBy" : {
+    "Intent.List.Items" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sort By"
+            "value" : "Items"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "並べ替え基準"
+            "value" : "項目"
           }
         }
       }
     },
-    "Intent.SortDictionary.SortBy.Key" : {
+    "Intent.LoremIpsum.Mode" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Key"
+            "value" : "Lorem Ipsum Mode"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "キー"
+            "value" : "Lorem Ipsumモード"
           }
         }
       }
     },
-    "Intent.SortDictionary.SortBy.Value" : {
+    "Intent.LoremIpsum.Mode.Paragraphs" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Value"
+            "value" : "Paragraphs"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "値"
+            "value" : "段落"
           }
         }
       }
     },
-    "Intent.GenerateNumberSequence.Title" : {
+    "Intent.LoremIpsum.Mode.Sentences" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generate Number Sequence"
+            "value" : "Sentences"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "数列を生成"
+            "value" : "文"
           }
         }
       }
     },
-    "Intent.GenerateNumberSequence.Description" : {
+    "Intent.LoremIpsum.Mode.Words" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generates a sequence of random numbers within the specified range."
+            "value" : "Words"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指定された範囲内でランダムな数列を生成します。"
+            "value" : "単語"
           }
         }
       }
     },
-    "Intent.GenerateNumberSequence.Count" : {
+    "Intent.PickDayOfWeek.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selects a random day of the week."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランダムな曜日を選択します。"
+          }
+        }
+      }
+    },
+    "Intent.PickDayOfWeek.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick Day of Week"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "曜日を選択"
+          }
+        }
+      }
+    },
+    "Intent.PickMonth.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selects a random month of the year."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1年からランダムな月を選択します。"
+          }
+        }
+      }
+    },
+    "Intent.PickMonth.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick Month"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月を選択"
+          }
+        }
+      }
+    },
+    "Intent.RollDice.Count" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Number of Dice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイコロの数"
+          }
+        }
+      }
+    },
+    "Intent.RollDice.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rolls one or more dice with the specified number of sides."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定された面数のサイコロを1つ以上振ります。"
+          }
+        }
+      }
+    },
+    "Intent.RollDice.Sides" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sides"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "面数"
+          }
+        }
+      }
+    },
+    "Intent.RollDice.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roll Dice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイコロを振る"
+          }
+        }
+      }
+    },
+    "Intent.SelectCountry.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selects a random country and returns its name."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランダムな国を選択し、その名前を返します。"
+          }
+        }
+      }
+    },
+    "Intent.SelectCountry.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Country"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "国を選択"
+          }
+        }
+      }
+    },
+    "Intent.SelectDate.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selects a random date within the specified range."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定された範囲内でランダムな日付を選択します。"
+          }
+        }
+      }
+    },
+    "Intent.SelectDate.EndDate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End Date"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了日"
+          }
+        }
+      }
+    },
+    "Intent.SelectDate.StartDate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Date"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始日"
+          }
+        }
+      }
+    },
+    "Intent.SelectDate.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Date"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日付を選択"
+          }
+        }
+      }
+    },
+    "Intent.SelectEmoji.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selects a random emoji."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランダムな絵文字を選択します。"
+          }
+        }
+      }
+    },
+    "Intent.SelectEmoji.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Emoji"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "絵文字を選択"
+          }
+        }
+      }
+    },
+    "Intent.SelectGroupFromList.Count" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -2325,24 +2206,177 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "個数"
+            "value" : "選択数"
           }
         }
       }
     },
-    "Intent.SelectWordFromText.Title" : {
+    "Intent.SelectGroupFromList.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select Word from Text"
+            "value" : "Selects multiple random items from the given list."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "テキストから単語を選択"
+            "value" : "指定されたリストからランダムに複数の項目を選択します。"
+          }
+        }
+      }
+    },
+    "Intent.SelectGroupFromList.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Group from List"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストからグループを選択"
+          }
+        }
+      }
+    },
+    "Intent.SelectItemFromList.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selects a random item from the given list."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定されたリストからランダムに1つの項目を選択します。"
+          }
+        }
+      }
+    },
+    "Intent.SelectItemFromList.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Item from List"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストから項目を選択"
+          }
+        }
+      }
+    },
+    "Intent.SelectLetter.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selects a random letter from A to Z."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AからZまでのランダムなアルファベットを選択します。"
+          }
+        }
+      }
+    },
+    "Intent.SelectLetter.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Letter"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アルファベットを選択"
+          }
+        }
+      }
+    },
+    "Intent.SelectTime.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selects a random time of day."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランダムな時刻を選択します。"
+          }
+        }
+      }
+    },
+    "Intent.SelectTime.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Time"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時刻を選択"
+          }
+        }
+      }
+    },
+    "Intent.SelectWord.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selects a random English word from the dictionary."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辞書からランダムな英単語を選択します。"
+          }
+        }
+      }
+    },
+    "Intent.SelectWord.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Word"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語を選択"
           }
         }
       }
@@ -2360,23 +2394,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "指定されたテキストからランダムに単語を選択します。"
-          }
-        }
-      }
-    },
-    "Intent.SelectWordFromText.Text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Text"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "テキスト"
           }
         }
       }
@@ -2466,19 +2483,240 @@
         }
       }
     },
-    "Intent.ShuffleLetters.Title" : {
+    "Intent.SelectWordFromText.Text" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shuffle Letters"
+            "value" : "Text"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文字をシャッフル"
+            "value" : "テキスト"
+          }
+        }
+      }
+    },
+    "Intent.SelectWordFromText.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Word from Text"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テキストから単語を選択"
+          }
+        }
+      }
+    },
+    "Intent.Shortcut.DrawCard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw Card"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トランプを引く"
+          }
+        }
+      }
+    },
+    "Intent.Shortcut.FlipCoin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flip Coin"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コイントス"
+          }
+        }
+      }
+    },
+    "Intent.Shortcut.GenerateNumber" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Number"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数字を生成"
+          }
+        }
+      }
+    },
+    "Intent.Shortcut.GeneratePassphrase" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Passphrase"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスフレーズを生成"
+          }
+        }
+      }
+    },
+    "Intent.Shortcut.GeneratePassword" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Password"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワードを生成"
+          }
+        }
+      }
+    },
+    "Intent.Shortcut.GenerateUUID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate UUID"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UUIDを生成"
+          }
+        }
+      }
+    },
+    "Intent.Shortcut.GenerateWord" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Word"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語を生成"
+          }
+        }
+      }
+    },
+    "Intent.Shortcut.RollDice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roll Dice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイコロを振る"
+          }
+        }
+      }
+    },
+    "Intent.Shortcut.SelectCountry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Country"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "国を選択"
+          }
+        }
+      }
+    },
+    "Intent.Shortcut.SelectEmoji" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Emoji"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "絵文字を選択"
+          }
+        }
+      }
+    },
+    "Intent.ShuffleDictionary.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Randomly shuffles key-value dictionary entries."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辞書のキーと値のペアをランダムにシャッフルします。"
+          }
+        }
+      }
+    },
+    "Intent.ShuffleDictionary.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shuffle Dictionary"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辞書をシャッフル"
           }
         }
       }
@@ -2517,240 +2755,410 @@
         }
       }
     },
-    "Intent.PickMonth.Title" : {
+    "Intent.ShuffleLetters.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pick Month"
+            "value" : "Shuffle Letters"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "月を選択"
+            "value" : "文字をシャッフル"
           }
         }
       }
     },
-    "Intent.PickMonth.Description" : {
+    "Intent.ShuffleList.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selects a random month of the year."
+            "value" : "Randomly shuffles the items in a list."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1年からランダムな月を選択します。"
+            "value" : "リストの項目をランダムにシャッフルします。"
           }
         }
       }
     },
-    "Intent.PickDayOfWeek.Title" : {
+    "Intent.ShuffleList.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pick Day of Week"
+            "value" : "Shuffle List"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "曜日を選択"
+            "value" : "リストをシャッフル"
           }
         }
       }
     },
-    "Intent.PickDayOfWeek.Description" : {
+    "Intent.SortDictionary.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selects a random day of the week."
+            "value" : "Sorts key-value dictionary entries by key or value."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ランダムな曜日を選択します。"
+            "value" : "辞書のキーと値のペアをキーまたは値で並べ替えます。"
           }
         }
       }
     },
-    "Intent.Error.InvalidCount" : {
+    "Intent.SortDictionary.SortBy" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The count must be valid for the given options."
+            "value" : "Sort By"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指定されたオプションに対して有効な数を入力してください。"
+            "value" : "並べ替え基準"
           }
         }
       }
     },
-    "Intent.Error.EmptyInput" : {
+    "Intent.SortDictionary.SortBy.Key" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Please provide at least one item or non-empty text."
+            "value" : "Key"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "少なくとも1つの項目または空でないテキストを入力してください。"
+            "value" : "キー"
           }
         }
       }
     },
-    "Intent.Error.InsufficientItems" : {
+    "Intent.SortDictionary.SortBy.Value" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "At least two items are required to create groups."
+            "value" : "Value"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "グループを作成するには少なくとも2つの項目が必要です。"
+            "value" : "値"
           }
         }
       }
     },
-    "Intent.Error.InvalidBase64" : {
+    "Intent.SortDictionary.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The input is not a valid Base64 string."
+            "value" : "Sort Dictionary"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "入力は有効なBase64文字列ではありません。"
+            "value" : "辞書を並べ替え"
           }
         }
       }
     },
-    "Intent.Error.InvalidJSON" : {
+    "Intent.SortList.Description" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The input is not valid JSON."
+            "value" : "Sorts the items in a list."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "入力は有効なJSONではありません。"
+            "value" : "リストの項目を並べ替えます。"
           }
         }
       }
     },
-    "Intent.Shortcut.FlipCoin" : {
+    "Intent.SortList.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flip Coin"
+            "value" : "Sort List"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "コイントス"
+            "value" : "リストを並べ替え"
           }
         }
       }
     },
-    "Intent.Shortcut.RollDice" : {
+    "Intent.SortOrder" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Roll Dice"
+            "value" : "Order"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サイコロを振る"
+            "value" : "並び順"
           }
         }
       }
     },
-    "Intent.Shortcut.DrawCard" : {
+    "Intent.SortOrder.Ascending" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Draw Card"
+            "value" : "Ascending"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "トランプを引く"
+            "value" : "昇順"
           }
         }
       }
     },
-    "Intent.Shortcut.GenerateUUID" : {
+    "Intent.SortOrder.Descending" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generate UUID"
+            "value" : "Descending"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "UUIDを生成"
+            "value" : "降順"
           }
         }
       }
     },
-    "Intent.Shortcut.GeneratePassphrase" : {
+    "Intent.Token.Format" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generate Passphrase"
+            "value" : "Token Format"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "パスフレーズを生成"
+            "value" : "トークン形式"
+          }
+        }
+      }
+    },
+    "Intent.Token.Format.Base64" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base64"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base64"
+          }
+        }
+      }
+    },
+    "Intent.Token.Format.Hex" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hex"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hex"
+          }
+        }
+      }
+    },
+    "Intent.Token.Format.NanoID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NanoID"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NanoID"
+          }
+        }
+      }
+    },
+    "Intent.Token.Format.ULID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ULID"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ULID"
+          }
+        }
+      }
+    },
+    "Intent.URLDecode.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decodes percent-encoded URL text."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パーセントエンコードされたURLテキストをデコードします。"
+          }
+        }
+      }
+    },
+    "Intent.URLDecode.Text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL-Encoded Text"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URLエンコード済みテキスト"
+          }
+        }
+      }
+    },
+    "Intent.URLDecode.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL Decode"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URLデコード"
+          }
+        }
+      }
+    },
+    "Intent.URLEncode.Description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percent-encodes text for use in a URL."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URLで使用できるようにテキストをパーセントエンコードします。"
+          }
+        }
+      }
+    },
+    "Intent.URLEncode.Text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テキスト"
+          }
+        }
+      }
+    },
+    "Intent.URLEncode.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL Encode"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URLエンコード"
           }
         }
       }
