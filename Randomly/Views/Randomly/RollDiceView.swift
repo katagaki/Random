@@ -10,82 +10,145 @@ import SwiftUI
 
 struct RollDiceView: View {
 
-    let scene = SCNScene(named: "Scene Assets.scnassets/Sandbox.scn")!
+    @Environment(\.colorScheme) private var colorScheme
+    @StateObject private var controller = DiceSceneController()
+    @State private var lastDiceCount: Int = 1
 
     var body: some View {
-        SceneKitContainer(scene: scene)
-            .onAppear {
-                resetScene()
+        DiceSceneView(
+            controller: controller,
+            onFlick: { velocity in
+                controller.roll(count: lastDiceCount, flickVelocity: velocity)
+            },
+            onShake: {
+                controller.roll(count: lastDiceCount)
             }
-            .randomlyNavigation(title: "Do.DiceRoll.ViewTitle")
-            .toolbar {
-                ToolbarItemGroup(placement: .bottomBar) {
-                    Button("Shared.Do.RollDice.5", systemImage: "5.square.fill") {
-                        addDice(number: 5)
-                    }
-                    Button("Shared.Do.RollDice.4", systemImage: "4.square.fill") {
-                        addDice(number: 4)
-                    }
-                    Button("Shared.Do.RollDice.3", systemImage: "3.square.fill") {
-                        addDice(number: 3)
-                    }
-                    Button("Shared.Do.RollDice.2", systemImage: "2.square.fill") {
-                        addDice(number: 2)
-                    }
+        )
+        .ignoresSafeArea()
+        .randomlyNavigation(title: "Do.DiceRoll.ViewTitle")
+        .toolbar {
+            ToolbarItemGroup(placement: .bottomBar) {
+                Button("Shared.Do.RollDice.5", systemImage: "5.square.fill") {
+                    rollDice(count: 5)
                 }
-                ToolbarItem(placement: .bottomBar) {
-                    Button("Shared.Do.RollDice", systemImage: "1.square.fill") {
-                        addDice(number: 1)
-                    }
-                    .buttonStyle(.glassProminent)
+                Button("Shared.Do.RollDice.4", systemImage: "4.square.fill") {
+                    rollDice(count: 4)
+                }
+                Button("Shared.Do.RollDice.3", systemImage: "3.square.fill") {
+                    rollDice(count: 3)
+                }
+                Button("Shared.Do.RollDice.2", systemImage: "2.square.fill") {
+                    rollDice(count: 2)
                 }
             }
-    }
-
-    func addDice(number: Int) {
-        resetScene()
-        for index in 0..<number {
-            scene.rootNode.childNode(withName: "objects",
-                                     recursively: false)!.addChildNode(
-                                        dice(position: SCNVector3(0, 8 + (Double(index) * 1.5), 10),
-                                             rotation: SCNVector3(randRadians(),
-                                                                  randRadians(),
-                                                                  randRadians())))
+            ToolbarItem(placement: .bottomBar) {
+                Button("Shared.Do.RollDice", systemImage: "1.square.fill") {
+                    rollDice(count: 1)
+                }
+                .buttonStyle(.glassProminent)
+            }
         }
-        applyForce()
-    }
-
-    func resetScene() {
-        scene.background.contents = UIColor.systemBackground
-        scene.rootNode.childNode(withName: "worldFloor",
-                                 recursively: true)!
-            .geometry?.firstMaterial?.diffuse.contents = UIColor.systemBackground
-        scene.rootNode.childNode(withName: "objects", recursively: false)!.enumerateChildNodes { node, _ in
-            node.removeFromParentNode()
+        .onChange(of: colorScheme) { _, newValue in
+            controller.updateAppearance(isDark: newValue == .dark)
         }
-        scene.rootNode.childNode(withName: "ambientLight", recursively: true)!.light!.intensity = 700
-        scene.rootNode.childNode(withName: "topDownLight", recursively: true)!.light!.intensity = 1000
+        .onAppear {
+            controller.updateAppearance(isDark: colorScheme == .dark)
+        }
+        .toolbarColorScheme(colorScheme, for: .navigationBar)
     }
 
-    func dice(position: SCNVector3, rotation: SCNVector3) -> SCNNode {
-        let diceScene = SCNScene(named: "Scene Assets.scnassets/Dice.scn")
-        let diceNode = diceScene!.rootNode.childNodes[0]
-        diceNode.eulerAngles = rotation
-        diceNode.position = position
-        return diceNode
+    private func rollDice(count: Int) {
+        lastDiceCount = count
+        controller.roll(count: count)
     }
 
-    func applyForce() {
-        for childNode in scene.rootNode.childNode(withName: "objects", recursively: false)!.childNodes {
-            childNode.physicsBody!.applyForce(SCNVector3(0, 0, -1.5),
-                                              asImpulse: true)
-            childNode.physicsBody!.applyTorque(SCNVector4(0.05, 0.05, 0.05, randRadians()),
-                                               asImpulse: false)
+}
+
+private struct DiceSceneView: UIViewRepresentable {
+
+    let controller: DiceSceneController
+    let onFlick: (CGVector) -> Void
+    let onShake: () -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(onFlick: onFlick, onShake: onShake)
+    }
+
+    func makeUIView(context: Context) -> DiceSCNView {
+        let view = DiceSCNView()
+        view.scene = controller.scene
+        view.pointOfView = controller.cameraNode
+        view.delegate = controller
+        view.preferredFramesPerSecond = 120
+        view.antialiasingMode = .multisampling4X
+        view.autoenablesDefaultLighting = false
+        view.allowsCameraControl = false
+        view.isPlaying = true
+        view.backgroundColor = .clear
+        view.onLayout = { size in
+            controller.updateBounds(for: size)
+        }
+        view.onShake = {
+            context.coordinator.onShake()
+        }
+
+        let pan = UIPanGestureRecognizer(
+            target: context.coordinator,
+            action: #selector(Coordinator.handlePan(_:))
+        )
+        view.addGestureRecognizer(pan)
+
+        return view
+    }
+
+    func updateUIView(_ uiView: DiceSCNView, context: Context) {
+        context.coordinator.onFlick = onFlick
+        context.coordinator.onShake = onShake
+    }
+
+    final class Coordinator: NSObject {
+        var onFlick: (CGVector) -> Void
+        var onShake: () -> Void
+
+        init(onFlick: @escaping (CGVector) -> Void, onShake: @escaping () -> Void) {
+            self.onFlick = onFlick
+            self.onShake = onShake
+        }
+
+        @objc func handlePan(_ gesture: UIPanGestureRecognizer) {
+            guard gesture.state == .ended, let view = gesture.view else { return }
+            let velocity = gesture.velocity(in: view)
+            let speed = hypot(velocity.x, velocity.y)
+            guard speed > 180 else { return }
+            onFlick(CGVector(dx: velocity.x, dy: velocity.y))
+        }
+    }
+}
+
+private final class DiceSCNView: SCNView {
+
+    var onLayout: ((CGSize) -> Void)?
+    var onShake: (() -> Void)?
+
+    override var canBecomeFirstResponder: Bool { true }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window != nil {
+            becomeFirstResponder()
         }
     }
 
-    func randRadians() -> Float {
-        return Float.random(in: -3.14...3.14)
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        onLayout?(bounds.size)
     }
 
+    override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
+        if motion == .motionShake {
+            onShake?()
+        } else {
+            super.motionEnded(motion, with: event)
+        }
+    }
 }
