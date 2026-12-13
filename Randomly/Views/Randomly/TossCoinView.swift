@@ -10,57 +10,123 @@ import SwiftUI
 
 struct TossCoinView: View {
 
-    let scene = SCNScene(named: "Scene Assets.scnassets/Sandbox.scn")!
+    @Environment(\.colorScheme) private var colorScheme
+    @StateObject private var controller = CoinSceneController()
 
     var body: some View {
-        SceneKitContainer(scene: scene)
-            .actionBar(
-                text: "Shared.Do.FlipCoin",
-                icon: "hands.sparkles.fill",
-                action: flipCoin,
-                disabled: .constant(false),
-                copyHidden: true
-            )
-            .onAppear {
-                resetScene()
+        CoinSceneView(
+            controller: controller,
+            onFlick: { velocity in
+                controller.flip(flickVelocity: velocity)
+            },
+            onShake: {
+                controller.flip()
             }
-            .randomlyNavigation(title: "Do.CoinFlip.ViewTitle")
-    }
-
-    func flipCoin() {
-        resetScene()
-        scene.rootNode.childNode(withName: "objects",
-                                 recursively: false)!.addChildNode(
-                                    coin(rotation: SCNVector3(randRadians(),
-                                                              randRadians(),
-                                                              randRadians())))
-    }
-
-    func resetScene() {
-        scene.background.contents = UIColor.systemBackground
-        scene.rootNode.childNode(withName: "worldFloor",
-                                 recursively: true)!
-            .geometry?.firstMaterial?.diffuse.contents = UIColor.systemBackground
-        scene.rootNode.childNode(withName: "objects", recursively: false)!.enumerateChildNodes { node, _ in
-            node.removeFromParentNode()
+        )
+        .ignoresSafeArea()
+        .actionBar(
+            text: "Shared.Do.FlipCoin",
+            icon: "hands.sparkles.fill",
+            action: { controller.flip() },
+            disabled: .constant(false),
+            copyHidden: true
+        )
+        .onChange(of: colorScheme) { _, newValue in
+            controller.updateAppearance(isDark: newValue == .dark)
         }
-        scene.rootNode.childNode(withName: "ambientLight", recursively: true)!.light!.intensity = 300
-        scene.rootNode.childNode(withName: "topDownLight", recursively: true)!.light!.intensity = 500
+        .onAppear {
+            controller.updateAppearance(isDark: colorScheme == .dark)
+        }
+        .toolbarColorScheme(colorScheme, for: .navigationBar)
+        .randomlyNavigation(title: "Do.CoinFlip.ViewTitle")
     }
 
-    func coin(rotation: SCNVector3) -> SCNNode {
-        let diceScene = SCNScene(named: "Scene Assets.scnassets/Coin.scn")
-        let diceNode = diceScene!.rootNode.childNodes[0]
-        diceNode.physicsBody!.applyForce(SCNVector3(0, 30, 0),
-                                         asImpulse: true)
-        diceNode.physicsBody!.applyTorque(SCNVector4(0, 3.14, 3.14, randRadians()),
-                                          asImpulse: true)
-        diceNode.position = SCNVector3(0, 8, 0)
-        return diceNode
+}
+
+private struct CoinSceneView: UIViewRepresentable {
+
+    let controller: CoinSceneController
+    let onFlick: (CGVector) -> Void
+    let onShake: () -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(onFlick: onFlick, onShake: onShake)
     }
 
-    func randRadians() -> Float {
-        return Float.random(in: 1.0...3.14)
+    func makeUIView(context: Context) -> CoinSCNView {
+        let view = CoinSCNView()
+        view.scene = controller.scene
+        view.pointOfView = controller.cameraNode
+        view.delegate = controller
+        view.preferredFramesPerSecond = 120
+        view.antialiasingMode = .multisampling4X
+        view.autoenablesDefaultLighting = false
+        view.allowsCameraControl = false
+        view.isPlaying = true
+        view.backgroundColor = .clear
+        view.onLayout = { size in
+            controller.updateBounds(for: size)
+        }
+        view.onShake = {
+            context.coordinator.onShake()
+        }
+
+        let pan = UIPanGestureRecognizer(
+            target: context.coordinator,
+            action: #selector(Coordinator.handlePan(_:))
+        )
+        view.addGestureRecognizer(pan)
+
+        return view
     }
 
+    func updateUIView(_ uiView: CoinSCNView, context: Context) {
+        context.coordinator.onFlick = onFlick
+        context.coordinator.onShake = onShake
+    }
+
+    final class Coordinator: NSObject {
+        var onFlick: (CGVector) -> Void
+        var onShake: () -> Void
+
+        init(onFlick: @escaping (CGVector) -> Void, onShake: @escaping () -> Void) {
+            self.onFlick = onFlick
+            self.onShake = onShake
+        }
+
+        @objc func handlePan(_ gesture: UIPanGestureRecognizer) {
+            guard gesture.state == .ended, let view = gesture.view else { return }
+            let velocity = gesture.velocity(in: view)
+            guard hypot(velocity.x, velocity.y) > 180 else { return }
+            onFlick(CGVector(dx: velocity.x, dy: velocity.y))
+        }
+    }
+}
+
+private final class CoinSCNView: SCNView {
+
+    var onLayout: ((CGSize) -> Void)?
+    var onShake: (() -> Void)?
+
+    override var canBecomeFirstResponder: Bool { true }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window != nil {
+            becomeFirstResponder()
+        }
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        onLayout?(bounds.size)
+    }
+
+    override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
+        if motion == .motionShake {
+            onShake?()
+        } else {
+            super.motionEnded(motion, with: event)
+        }
+    }
 }

@@ -65,11 +65,6 @@
 			path = Randomly;
 			sourceTree = "<group>";
 		};
-		E42E49FF2F7C01140084E87F /* ci_scripts */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ci_scripts;
-			sourceTree = "<group>";
-		};
 		E42E68142F7F93980084E87F /* Intents */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -101,7 +96,6 @@
 		E4DDD3D9266C8FC0003CC064 = {
 			isa = PBXGroup;
 			children = (
-				E42E49FF2F7C01140084E87F /* ci_scripts */,
 				E420AC8B2F34E3E900918578 /* Randomly */,
 				E42E68142F7F93980084E87F /* Intents */,
 				E4DDD3E3266C8FC0003CC064 /* Products */,
