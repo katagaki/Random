@@ -60,29 +60,13 @@ struct GenerateLoremIpsumView: View {
     }
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            ScrollView {
-                Text(result)
-                    .font(.system(size: 18, weight: .regular, design: .serif))
-                    .textSelection(.enabled)
-                    .padding()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentTransition(.numericText())
-            }
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                VStack(alignment: .leading, spacing: 8.0) {
-                    Picker("Generate.LoremIpsum.Mode", selection: $mode) {
-                        ForEach(LoremMode.allCases, id: \.self) { loremMode in
-                            Text(LocalizedStringKey(loremMode.rawValue)).tag(loremMode)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    Text("Generate.LoremIpsum.Count.\(String(Int(count)))")
-                    Slider(value: $count, in: countRange, step: 1)
-                }
+        ScrollView {
+            Text(result)
+                .font(.system(size: 18, weight: .regular, design: .serif))
+                .textSelection(.enabled)
                 .padding()
-            }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentTransition(.numericText())
         }
         .onChange(of: mode) {
             count = min(count, countRange.upperBound)
@@ -92,13 +76,24 @@ struct GenerateLoremIpsumView: View {
             regenerate()
         }
         .randomlyNavigation(title: "Generate.LoremIpsum.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant(result)
-        )
+            copyValue: result
+        ) {
+            Picker("Generate.LoremIpsum.Mode", selection: $mode) {
+                ForEach(LoremMode.allCases, id: \.self) { loremMode in
+                    Text(LocalizedStringKey(loremMode.rawValue)).tag(loremMode)
+                }
+            }
+            .pickerStyle(.segmented)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Generate.LoremIpsum.Count.\(String(Int(count)))")
+                    .font(.subheadline.weight(.medium))
+                Slider(value: $count, in: countRange, step: 1)
+            }
+        }
     }
 
     func regenerate() {

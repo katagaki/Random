@@ -78,38 +78,48 @@ struct SelectGroupFromListView: View {
                     }
                 }
             }
-            .safeAreaInset(edge: .bottom) {
+            .toolBottomSheet(
+                text: "Shared.Select",
+                icon: "lasso.sparkles",
+                action: selectGroup,
+                disabled: items.isEmpty,
+                copyDisabled: selectedItems.isEmpty,
+                copyAction: {
+                    UIPasteboard.general.string = selectedItems.map(\.value).joined(separator: "\n")
+                }
+            ) {
                 HStack {
+                    Text("Select.Group.ViewTitle")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
                     Spacer()
-                    HStack(spacing: 12) {
+                    HStack(spacing: 14) {
                         Button {
-                            if groupSize > 1 {
-                                groupSize -= 1
-                            }
+                            if groupSize > 1 { groupSize -= 1 }
                         } label: {
                             Image(systemName: "minus")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(width: 30, height: 30)
+                                .background(.primary.opacity(0.08), in: Circle())
                         }
+                        .buttonStyle(.plain)
                         .disabled(groupSize <= 1)
                         Text("\(Int(groupSize))")
-                            .font(.body)
-                            .fontWeight(.semibold)
-                            .monospacedDigit()
+                            .font(.body.weight(.semibold).monospacedDigit())
+                            .frame(minWidth: 24)
                             .contentTransition(.numericText())
                         Button {
-                            if groupSize < maxGroupSize {
-                                groupSize += 1
-                            }
+                            if groupSize < maxGroupSize { groupSize += 1 }
                         } label: {
                             Image(systemName: "plus")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(width: 30, height: 30)
+                                .background(.primary.opacity(0.08), in: Circle())
                         }
+                        .buttonStyle(.plain)
                         .disabled(groupSize >= maxGroupSize)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .glassEffect(.regular.interactive(), in: .capsule)
                 }
-                .padding(.trailing)
-                .padding(.bottom, 8)
             }
         }
         .navigationTitle("Select.Group.ViewTitle")
@@ -122,19 +132,6 @@ struct SelectGroupFromListView: View {
                 } label: {
                     Text("Shared.Clear")
                 }
-            }
-            ToolbarItemGroup(placement: .bottomBar) {
-                Button(.sharedCopy, systemImage: "doc.on.doc") {
-                    UIPasteboard.general.string = selectedItems.map(\.value).joined(separator: "\n")
-                }
-                .disabled(selectedItems.isEmpty)
-            }
-            ToolbarItemGroup(placement: .bottomBar) {
-                Button(.sharedSelect, systemImage: "lasso.sparkles") {
-                    selectGroup()
-                }
-                .buttonStyle(.glassProminent)
-                .disabled(items.isEmpty)
             }
         }
         .onAppear {

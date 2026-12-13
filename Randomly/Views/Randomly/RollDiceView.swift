@@ -26,26 +26,29 @@ struct RollDiceView: View {
         )
         .ignoresSafeArea()
         .randomlyNavigation(title: "Do.DiceRoll.ViewTitle")
-        .toolbar {
-            ToolbarItemGroup(placement: .bottomBar) {
-                Button("Shared.Do.RollDice.5", systemImage: "5.square.fill") {
-                    rollDice(count: 5)
+        .toolBottomSheet(
+            text: "Do.DiceRoll.ViewTitle",
+            icon: "die.face.5.fill",
+            action: { rollDice(count: lastDiceCount) },
+            copyHidden: true
+        ) {
+            HStack(spacing: 8) {
+                ForEach(1...5, id: \.self) { count in
+                    Button {
+                        rollDice(count: count)
+                    } label: {
+                        Text("\(count)")
+                            .font(.subheadline.weight(.semibold).monospacedDigit())
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 8)
+                            .background(
+                                lastDiceCount == count ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.06),
+                                in: Capsule()
+                            )
+                            .foregroundStyle(lastDiceCount == count ? Color.accentColor : Color.secondary)
+                    }
+                    .buttonStyle(.plain)
                 }
-                Button("Shared.Do.RollDice.4", systemImage: "4.square.fill") {
-                    rollDice(count: 4)
-                }
-                Button("Shared.Do.RollDice.3", systemImage: "3.square.fill") {
-                    rollDice(count: 3)
-                }
-                Button("Shared.Do.RollDice.2", systemImage: "2.square.fill") {
-                    rollDice(count: 2)
-                }
-            }
-            ToolbarItem(placement: .bottomBar) {
-                Button("Shared.Do.RollDice", systemImage: "1.square.fill") {
-                    rollDice(count: 1)
-                }
-                .buttonStyle(.glassProminent)
             }
         }
         .onChange(of: colorScheme) { _, newValue in

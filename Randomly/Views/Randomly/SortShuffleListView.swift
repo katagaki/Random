@@ -65,22 +65,19 @@ struct SortShuffleListView: View {
                     Text("Shared.Clear")
                 }
             }
-            ToolbarItemGroup(placement: .bottomBar) {
-                Button(.sharedCopy, systemImage: "doc.on.doc") {
-                    UIPasteboard.general.string = items.reduce(into: "", { result, item in
-                        result += "\(item.value)\n"
-                    })
-                }
-                .disabled(items.isEmpty)
-            }
-            ToolbarItemGroup(placement: .bottomBar) {
-                Button(operationButtonLabel, systemImage: operationButtonIcon) {
-                    performOperation()
-                }
-                .buttonStyle(.glassProminent)
-                .disabled(items.isEmpty)
-            }
         }
+        .toolBottomSheet(
+            text: operationButtonLabel,
+            icon: operationButtonIcon,
+            action: performOperation,
+            disabled: items.isEmpty,
+            copyDisabled: items.isEmpty,
+            copyAction: {
+                UIPasteboard.general.string = items.reduce(into: "", { result, item in
+                    result += "\(item.value)\n"
+                })
+            }
+        )
         .onAppear {
             focusedField = .newItemField
         }

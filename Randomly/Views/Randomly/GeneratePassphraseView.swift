@@ -15,47 +15,46 @@ struct GeneratePassphraseView: View {
     @State var words: [String] = []
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            ScrollView(.horizontal) {
-                Text(passphrase)
-                    .font(.system(size: 30, weight: .heavy, design: .monospaced))
-                    .lineLimit(1)
-                    .textSelection(.enabled)
-                    .padding()
-                    .contentTransition(.numericText())
-            }
-            .scrollIndicators(.hidden)
-            Spacer()
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                VStack(alignment: .leading, spacing: 8.0) {
-                    Text("Generate.Passphrase.WordCount.\(String(Int(wordCount)))")
-                    Slider(value: $wordCount, in: 2...8, step: 1)
-                    HStack(alignment: .center, spacing: 4.0) {
-                        Text("Generate.Passphrase.Separator")
-                            .font(.body)
-                            .bold()
-                        TextField("-", text: $separator)
-                            .textFieldStyle(.roundedBorder)
-                            .frame(width: 60)
-                    }
-                }
+        ScrollView(.horizontal) {
+            Text(passphrase)
+                .font(.system(size: 30, weight: .heavy, design: .monospaced))
+                .lineLimit(1)
+                .textSelection(.enabled)
                 .padding()
-            }
+                .contentTransition(.numericText())
         }
+        .scrollIndicators(.hidden)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             loadWords()
             regenerate()
         }
         .randomlyNavigation(title: "Generate.Passphrase.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(words.isEmpty),
-            copyValue: .constant(passphrase)
-        )
+            disabled: words.isEmpty,
+            copyValue: passphrase
+        ) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Generate.Passphrase.WordCount.\(String(Int(wordCount)))")
+                    .font(.subheadline.weight(.medium))
+                Slider(value: $wordCount, in: 2...8, step: 1)
+            }
+            HStack(spacing: 10) {
+                Text("Generate.Passphrase.Separator")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                TextField("-", text: $separator)
+                    .font(.body.weight(.semibold).monospaced())
+                    .multilineTextAlignment(.center)
+                    .frame(width: 60)
+                    .padding(.vertical, 6)
+                    .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+            }
+        }
     }
 
     func loadWords() {

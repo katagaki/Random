@@ -40,35 +40,16 @@ struct WordView: View {
     @State var isAnimating: Bool = false
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            ScrollView(.horizontal) {
-                Text(word)
-                    .font(.system(size: 50, weight: .heavy, design: .rounded))
-                    .lineLimit(1)
-                    .textSelection(.enabled)
-                    .padding()
-                    .contentTransition(.numericText())
-            }
-            .scrollIndicators(.hidden)
-            Spacer()
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                VStack(alignment: .leading, spacing: 8.0) {
-                    if mode == .generate {
-                        Text("Generate.Word.Length.\(String(Int(wordLength)))")
-                        Slider(value: $wordLength, in: 3...20, step: 1)
-                    }
-                    Picker("Word.Mode", selection: $mode) {
-                        ForEach(WordMode.allCases, id: \.self) { wordMode in
-                            Text(LocalizedStringKey(wordMode.rawValue)).tag(wordMode)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                }
+        ScrollView(.horizontal) {
+            Text(word)
+                .font(.system(size: 50, weight: .heavy, design: .rounded))
+                .lineLimit(1)
+                .textSelection(.enabled)
                 .padding()
-            }
+                .contentTransition(.numericText())
         }
+        .scrollIndicators(.hidden)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .randomlyNavigation(title: "Word.ViewTitle")
         .onAppear {
             perform()
@@ -77,14 +58,28 @@ struct WordView: View {
             word = ""
             perform()
         }
-        .actionBar(
+        .toolBottomSheet(
             text: mode == .pick ? "Shared.Pick" : "Shared.Generate",
             icon: "sparkles",
             action: perform,
-            disabled: $isAnimating,
-            copyValue: .constant(word),
-            copyDisabled: .constant(word.isEmpty)
-        )
+            disabled: isAnimating,
+            copyValue: word,
+            copyDisabled: word.isEmpty
+        ) {
+            if mode == .generate {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Generate.Word.Length.\(String(Int(wordLength)))")
+                        .font(.subheadline.weight(.medium))
+                    Slider(value: $wordLength, in: 3...20, step: 1)
+                }
+            }
+            Picker("Word.Mode", selection: $mode) {
+                ForEach(WordMode.allCases, id: \.self) { wordMode in
+                    Text(LocalizedStringKey(wordMode.rawValue)).tag(wordMode)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
     }
 
     func perform() {

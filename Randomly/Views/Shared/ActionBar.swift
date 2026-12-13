@@ -88,33 +88,17 @@ struct ActionBarModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .toolbar {
-                if !copyHidden, copyValue != nil {
-                    ToolbarItem(placement: .bottomBar) {
-                        Button(action: copy) {
-                            Label(.sharedCopy, systemImage: "doc.on.doc")
-                        }
-                        .disabled(copyDisabled?.wrappedValue ?? false)
-                    }
-                }
-                if let pasteAction {
-                    ToolbarItem(placement: .bottomBar) {
-                        Button(action: pasteAction) {
-                            Label(.sharedPaste, systemImage: "doc.on.clipboard")
-                        }
-                        .disabled(pasteDisabled?.wrappedValue ?? false)
-                    }
-                }
-                ToolbarItem(placement: .bottomBar) {
-                    Button(
-                        LocalizedStringKey(text),
-                        systemImage: icon,
-                        action: action
-                    )
-                    .buttonStyle(.glassProminent)
-                    .disabled(disabled)
-                }
-            }
+            .toolBottomSheet(
+                text: LocalizedStringKey(text),
+                icon: icon,
+                action: action,
+                disabled: disabled,
+                copyValue: copyValue.map { "\($0.wrappedValue)" },
+                copyHidden: copyHidden,
+                copyDisabled: copyDisabled?.wrappedValue ?? false,
+                pasteAction: pasteAction,
+                pasteDisabled: pasteDisabled?.wrappedValue ?? false
+            )
     }
 
     func copy() {

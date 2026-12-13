@@ -20,41 +20,35 @@ struct RandomScatterChartView: View {
     @State var pointCount: Float = 15
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            Chart(dataPoints) { point in
-                PointMark(
-                    x: .value("Chart.X", point.xValue),
-                    y: .value("Chart.Y", point.yValue)
-                )
-                .symbolSize(50)
-            }
-            .foregroundStyle(.purple)
-            .frame(height: 250)
-            .padding()
-            Spacer()
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                VStack(alignment: .leading, spacing: 8.0) {
-                    Text("Chart.PointCount.\(String(Int(pointCount)))")
-                    Slider(value: $pointCount, in: 5...50, step: 1)
-                }
-                .padding()
-            }
+        Chart(dataPoints) { point in
+            PointMark(
+                x: .value("Chart.X", point.xValue),
+                y: .value("Chart.Y", point.yValue)
+            )
+            .symbolSize(50)
         }
+        .foregroundStyle(.purple)
+        .frame(height: 250)
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             regenerate()
         }
         .randomlyNavigation(title: "Chart.Scatter.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Generate",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant(dataPoints.map {
+            copyValue: dataPoints.map {
                 "(\(String(format: "%.1f", $0.xValue)), \(String(format: "%.1f", $0.yValue)))"
-            }.joined(separator: ", "))
-        )
+            }.joined(separator: ", ")
+        ) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Chart.PointCount.\(String(Int(pointCount)))")
+                    .font(.subheadline.weight(.medium))
+                Slider(value: $pointCount, in: 5...50, step: 1)
+            }
+        }
     }
 
     func regenerate() {

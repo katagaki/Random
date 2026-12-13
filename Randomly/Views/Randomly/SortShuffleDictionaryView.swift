@@ -18,51 +18,72 @@ struct SortShuffleDictionaryView: View {
 
     var body: some View {
         DictionaryView(items: $items) {
-            switch mode {
-            case .sort:
-                ActionBar(primaryActionText: "Shared.Sort.ByValue",
-                          primaryActionIconName: "arrow.up.and.down",
-                          copyDisabled: .constant(items.count == 0),
-                          primaryActionDisabled: .constant(items.count == 0)) {
-                    items.sort { lhs, rhs in
-                        lhs.value < rhs.value
-                    }
-                } copyAction: {
+            Divider().padding(.horizontal, 16)
+            HStack(spacing: 10) {
+                Button {
                     UIPasteboard.general.string = items.reduce(into: "", { result, item in
                         result += "\(item.value)\n"
                     })
+                } label: {
+                    Label(.sharedCopy, systemImage: "doc.on.doc")
+                        .font(.body.weight(.semibold))
+                        .lineLimit(1)
+                        .padding(.horizontal, 16)
+                        .frame(minHeight: 48)
+                        .background(.primary.opacity(0.08), in: Capsule())
+                        .foregroundStyle(.primary)
                 }
-                .secondaryAction {
-                    Button {
-                        items.sort { lhs, rhs in
-                            lhs.id < rhs.id
-                        }
-                    } label: {
-                        Label("Shared.Sort.ByKey", systemImage: "arrow.up.and.down")
-                            .bold()
-                            .padding(.horizontal, 4.0)
-                            .frame(minHeight: 42.0)
+                .buttonStyle(.plain)
+                .disabled(items.isEmpty)
+                .opacity(items.isEmpty ? 0.4 : 1)
 
-                            .frame(maxWidth: .infinity)
+                switch mode {
+                case .sort:
+                    Button {
+                        items.sort { $0.id < $1.id }
+                    } label: {
+                        Text("Shared.Sort.ByKey")
+                            .font(.body.weight(.semibold))
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(.primary.opacity(0.08), in: Capsule())
+                            .foregroundStyle(.primary)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .clipShape(RoundedRectangle(cornerRadius: 99))
-                    .disabled(items.count == 0)
+                    .buttonStyle(.plain)
+                    .disabled(items.isEmpty)
+                    .opacity(items.isEmpty ? 0.4 : 1)
+
+                    Button {
+                        items.sort { $0.value < $1.value }
+                    } label: {
+                        Text("Shared.Sort.ByValue")
+                            .font(.body.weight(.semibold))
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(Color.accentColor, in: Capsule())
+                            .foregroundStyle(.white)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(items.isEmpty)
+                    .opacity(items.isEmpty ? 0.45 : 1)
+
+                case .shuffle:
+                    Button {
+                        items.shuffle()
+                    } label: {
+                        Text("Shared.Shuffle")
+                            .font(.body.weight(.semibold))
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(Color.accentColor, in: Capsule())
+                            .foregroundStyle(.white)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(items.isEmpty)
+                    .opacity(items.isEmpty ? 0.45 : 1)
                 }
-                .frame(maxWidth: .infinity)
-            case .shuffle:
-                ActionBar(primaryActionText: "Shared.Shuffle",
-                          primaryActionIconName: "arrow.up.and.down.and.sparkles",
-                          copyDisabled: .constant(items.count == 0),
-                          primaryActionDisabled: .constant(items.count == 0)) {
-                    items.shuffle()
-                } copyAction: {
-                    UIPasteboard.general.string = items.reduce(into: "", { result, item in
-                        result += "\(item.value)\n"
-                    })
-                }
-                .frame(maxWidth: .infinity)
             }
+            .padding(12)
         }
         .navigationTitle(mode == .sort ? "Shared.Sort.Dictionary.ViewTitle" : "Shared.Shuffle.Dictionary.ViewTitle")
         .navigationBarTitleDisplayMode(.inline)

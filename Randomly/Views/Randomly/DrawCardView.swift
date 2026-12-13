@@ -20,13 +20,6 @@ struct DrawCardView: View {
     var body: some View {
         CardSceneView(controller: controller)
             .ignoresSafeArea()
-            .safeAreaInset(edge: .bottom) {
-                VStack(alignment: .leading, spacing: 8.0) {
-                    Text("Do.CardDraw.NumberToDraw.\(String(Int(numberOfCardsToDraw)))")
-                    Slider(value: $numberOfCardsToDraw, in: 1...6, step: 1)
-                }
-                .bottomBarBackground()
-            }
             .task {
                 drawCards()
             }
@@ -41,19 +34,16 @@ struct DrawCardView: View {
             }
             .toolbarColorScheme(colorScheme, for: .navigationBar)
             .randomlyNavigation(title: "Do.CardDraw.ViewTitle")
-            .toolbar {
-                ToolbarItem(placement: .bottomBar) {
-                    Button {
-                        copyCardNames()
-                    } label: {
-                        Label(.sharedCopy, systemImage: "doc.on.doc")
-                    }
-                }
-                ToolbarItem(placement: .bottomBar) {
-                    Button("Shared.Draw", systemImage: "sparkles") {
-                        drawCards()
-                    }
-                    .buttonStyle(.glassProminent)
+            .toolBottomSheet(
+                text: "Shared.Draw",
+                icon: "sparkles",
+                action: drawCards,
+                copyAction: copyCardNames
+            ) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Do.CardDraw.NumberToDraw.\(String(Int(numberOfCardsToDraw)))")
+                        .font(.subheadline.weight(.medium))
+                    Slider(value: $numberOfCardsToDraw, in: 1...6, step: 1)
                 }
             }
     }

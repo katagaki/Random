@@ -23,65 +23,23 @@ struct PickNumberLetterWordView: View {
     }
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            LargeDisplayTextView(result, fontSize: 200)
-            Spacer()
-            switch mode {
-            case .number:
-                VStack(alignment: .center, spacing: 0.0) {
-                    Divider()
-                    VStack(alignment: .leading, spacing: 8.0) {
-                        HStack(alignment: .center, spacing: 4.0) {
-                            Text("Shared.RangeFrom")
-                                .font(.body)
-                                .bold()
-                            TextField("", value: $rangeStart, format: .number)
-                                .limitInputLength(value: $rangeStart, length: 17)
-                                .keyboardType(.numberPad)
-                                .focused($isTextFieldActive)
-                            Text("Shared.RangeTo")
-                                .font(.body)
-                                .bold()
-                            TextField("", value: $rangeEnd, format: .number)
-                                .limitInputLength(value: $rangeEnd, length: 17)
-                                .keyboardType(.numberPad)
-                                .focused($isTextFieldActive)
-                        }
-                        .textFieldStyle(.roundedBorder)
-                        HStack {
-                            Spacer()
-                            if isTextFieldActive {
-                                Button {
-                                    isTextFieldActive = false
-                                } label: {
-                                    Label("Shared.Done", systemImage: "keyboard.chevron.compact.down")
-                                        .labelStyle(.iconOnly)
-                                }
-                                .buttonStyle(.bordered)
-                            }
-                        }
-                    }
-                    .padding()
-                }
-                .frame(maxWidth: .infinity)
-            default: EmptyView()
+        LargeDisplayTextView(result, fontSize: 200)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .task {
+                regenerate()
             }
-        }
-        .task {
-            regenerate()
-        }
-        .randomlyNavigation(title: LocalizedStringKey(mode.rawValue))
-        .actionBar(
-            text: "Shared.Pick",
-            icon: "sparkles",
-            action: regenerate,
-            disabled: .constant(rangeEnd <= rangeStart ||
-                                rangeStart < -99999999999999999 ||
-                                rangeEnd > 99999999999999999),
-            copyValue: .constant(result)
-        )
-
+            .randomlyNavigation(title: LocalizedStringKey(mode.rawValue))
+            .modifier(
+                PickNumberBottomSheetModifier(
+                    mode: mode,
+                    rangeStart: $rangeStart,
+                    rangeEnd: $rangeEnd,
+                    isTextFieldActive: $isTextFieldActive,
+                    isPickDisabled: isPickDisabled,
+                    result: result,
+                    action: regenerate
+                )
+            )
     }
 
     func regenerate() {
@@ -111,6 +69,74 @@ struct TextFieldLimitModifer: ViewModifier {
             .onReceive(Just(value)) {
                 value = Int(String($0).prefix(length))!
             }
+    }
+}
+
+private struct PickNumberBottomSheetModifier: ViewModifier {
+    let mode: GenerateType
+    @Binding var rangeStart: Int
+    @Binding var rangeEnd: Int
+    var isTextFieldActive: FocusState<Bool>.Binding
+    let isPickDisabled: Bool
+    let result: String
+    let action: () -> Void
+
+    func body(content: Content) -> some View {
+        switch mode {
+        case .number:
+            content.toolBottomSheet(
+                text: "Shared.Pick",
+                icon: "sparkles",
+                action: action,
+                disabled: isPickDisabled,
+                copyValue: result
+            ) {
+                HStack(spacing: 10) {
+                    Text("Shared.RangeFrom")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    TextField("", value: $rangeStart, format: .number)
+                        .limitInputLength(value: $rangeStart, length: 17)
+                        .keyboardType(.numberPad)
+                        .focused(isTextFieldActive)
+                        .font(.body.weight(.semibold).monospacedDigit())
+                        .multilineTextAlignment(.trailing)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                    Text("Shared.RangeTo")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    TextField("", value: $rangeEnd, format: .number)
+                        .limitInputLength(value: $rangeEnd, length: 17)
+                        .keyboardType(.numberPad)
+                        .focused(isTextFieldActive)
+                        .font(.body.weight(.semibold).monospacedDigit())
+                        .multilineTextAlignment(.trailing)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                    if isTextFieldActive.wrappedValue {
+                        Button {
+                            isTextFieldActive.wrappedValue = false
+                        } label: {
+                            Image(systemName: "keyboard.chevron.compact.down")
+                                .font(.body.weight(.semibold))
+                                .padding(8)
+                                .background(.primary.opacity(0.08), in: Circle())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        case .letter:
+            content.toolBottomSheet(
+                text: "Shared.Pick",
+                icon: "sparkles",
+                action: action,
+                copyValue: result
+            )
+        }
     }
 }
 

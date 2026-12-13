@@ -56,39 +56,49 @@ struct DictionaryView<Content: View>: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                VStack(alignment: .center, spacing: 16.0) {
+                VStack(spacing: 0) {
                     HStack(alignment: .center, spacing: 8.0) {
-                        TextField("Shared.List.NewItem.Key",
-                                  text: $newItemKey)
-                        .textFieldStyle(.roundedBorder)
-                        .submitLabel(.next)
-                        .focused($focusedField, equals: .keyField)
-                        .onSubmit {
-                            focusedField = .valueField
-                        }
-                        TextField("Shared.List.NewItem.Value",
-                                  text: $newItemValue)
-                        .textFieldStyle(.roundedBorder)
-                        .submitLabel(.done)
-                        .focused($focusedField, equals: .valueField)
-                        .onSubmit {
-                            addNewItem()
-                        }
+                        TextField("Shared.List.NewItem.Key", text: $newItemKey)
+                            .submitLabel(.next)
+                            .focused($focusedField, equals: .keyField)
+                            .onSubmit {
+                                focusedField = .valueField
+                            }
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 7)
+                            .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                        TextField("Shared.List.NewItem.Value", text: $newItemValue)
+                            .submitLabel(.done)
+                            .focused($focusedField, equals: .valueField)
+                            .onSubmit {
+                                addNewItem()
+                            }
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 7)
+                            .background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
                         Button {
                             addNewItem()
                             focusedField = .keyField
                         } label: {
                             Image(systemName: "plus")
-                            Text("Shared.Add")
-                                .bold()
+                                .font(.body.weight(.semibold))
+                                .frame(width: 34, height: 34)
+                                .background(Color.accentColor.opacity(0.16), in: Circle())
+                                .foregroundStyle(Color.accentColor)
                         }
-                        .pillButton()
-                        .disabled(newItemKey == "" || newItemValue == "")
+                        .buttonStyle(.plain)
+                        .disabled(newItemKey.isEmpty || newItemValue.isEmpty)
+                        .opacity(newItemKey.isEmpty || newItemValue.isEmpty ? 0.4 : 1)
                     }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 14)
+
                     bottomView()
-                        .frame(maxWidth: .infinity)
                 }
-                .bottomBarBackground()
+                .frame(maxWidth: 520)
+                .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 30, style: .continuous))
+                .padding(.horizontal, 16)
+                .padding(.bottom, 8)
             }
         }
         .onAppear {

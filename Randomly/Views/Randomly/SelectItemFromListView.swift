@@ -73,22 +73,17 @@ struct SelectItemFromListView: View {
                         }
                     }
                 }
-                .toolbar {
-                    ToolbarItemGroup(placement: .bottomBar) {
-                        Button(.sharedCopy, systemImage: "doc.on.doc") {
-                            UIPasteboard.general.string = selectedItem!.value
-                        }
-                        .disabled(selectedItem == nil)
-                    }
-                    ToolbarItemGroup(placement: .bottomBar) {
-                        Button(.sharedSelect, systemImage: "lasso.sparkles") {
-                            selectedItem = items.randomElement()!
-                            scrollView.scrollTo(selectedItem!, anchor: .center)
-                        }
-                        .buttonStyle(.glassProminent)
-                        .disabled(items.count == 0)
-                    }
-                }
+                .toolBottomSheet(
+                    text: "Shared.Select",
+                    icon: "lasso.sparkles",
+                    action: {
+                        selectedItem = items.randomElement()!
+                        scrollView.scrollTo(selectedItem!, anchor: .center)
+                    },
+                    disabled: items.isEmpty,
+                    copyValue: selectedItem?.value,
+                    copyDisabled: selectedItem == nil
+                )
             }
         }
         .navigationTitle("Select.ItemFromList.ViewTitle")

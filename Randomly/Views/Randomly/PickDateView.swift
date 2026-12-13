@@ -15,41 +15,33 @@ struct PickDateView: View {
     @FocusState var isTextFieldActive: Bool
 
     var body: some View {
-        VStack(alignment: .center, spacing: 8.0) {
-            Spacer()
-            LargeDisplayTextView(formattedDate())
-            Spacer()
-            VStack(alignment: .center, spacing: 0.0) {
-                Divider()
-                VStack(alignment: .leading, spacing: 8.0) {
-                    HStack(alignment: .center, spacing: 4.0) {
-                        Text("Shared.RangeFrom")
-                            .font(.body)
-                            .bold()
-                        DatePicker("", selection: $startDate, displayedComponents: [.date])
-                            .labelsHidden()
-                        Text("Shared.RangeTo")
-                            .font(.body)
-                            .bold()
-                        DatePicker("", selection: $endDate, displayedComponents: [.date])
-                            .labelsHidden()
-                        Spacer(minLength: 0.0)
-                    }
-                }
-                .padding()
+        LargeDisplayTextView(formattedDate())
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .task {
+                regenerate()
             }
-        }
-        .task {
-            regenerate()
-        }
-        .randomlyNavigation(title: "Generate.Date.ViewTitle")
-        .actionBar(
-            text: "Shared.Pick",
-            icon: "sparkles",
-            action: regenerate,
-            disabled: .constant(endDate <= startDate),
-            copyValue: .constant(formattedDate())
-        )
+            .randomlyNavigation(title: "Generate.Date.ViewTitle")
+            .toolBottomSheet(
+                text: "Shared.Pick",
+                icon: "sparkles",
+                action: regenerate,
+                disabled: endDate <= startDate,
+                copyValue: formattedDate()
+            ) {
+                HStack(spacing: 8) {
+                    Text("Shared.RangeFrom")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    DatePicker("", selection: $startDate, displayedComponents: [.date])
+                        .labelsHidden()
+                    Text("Shared.RangeTo")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    DatePicker("", selection: $endDate, displayedComponents: [.date])
+                        .labelsHidden()
+                    Spacer(minLength: 0)
+                }
+            }
     }
 
     func regenerate() {
