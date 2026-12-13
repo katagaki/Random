@@ -105,14 +105,21 @@ class Password: ObservableObject {
         }
     }
 
-    func attributed(groupSize: Int? = nil) -> AttributedString {
+    func attributed(maxLineLength: Int? = nil) -> AttributedString {
+        let count = generated.count
+        let lineLength: Int?
+        if let maxLineLength, maxLineLength > 0, count > maxLineLength {
+            let lineCount = Int(ceil(Double(count) / Double(maxLineLength)))
+            lineLength = Int(ceil(Double(count) / Double(lineCount)))
+        } else {
+            lineLength = nil
+        }
+
         var result = AttributedString()
         for (index, char) in generated.enumerated() {
-            if let groupSize, groupSize > 0, index > 0 {
-                if index.isMultiple(of: groupSize) {
-                    var separator = AttributedString(" ")
-                    separator.font = .system(size: 16, design: .monospaced)
-                    result.append(separator)
+            if index > 0 {
+                if let lineLength, index.isMultiple(of: lineLength) {
+                    result.append(AttributedString("\n"))
                 } else {
                     result.append(AttributedString("\u{2060}"))
                 }

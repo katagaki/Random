@@ -76,10 +76,14 @@ struct GeneratePasswordView: View {
 
     private var passwordFontSize: CGFloat {
         switch password.generated.count {
-        case ...20: return 36
-        case ...40: return 28
+        case ...24: return 36
+        case ...48: return 28
         default: return 22
         }
+    }
+
+    private var maxLineLength: Int {
+        password.generated.count <= 24 ? 12 : 16
     }
 
     private var strength: PasswordStrength {
@@ -89,8 +93,9 @@ struct GeneratePasswordView: View {
     var body: some View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: 16) {
-                Text(password.attributed(groupSize: 4))
+                Text(password.attributed(maxLineLength: maxLineLength))
                     .font(.system(size: passwordFontSize, weight: .heavy, design: .monospaced))
+                    .lineSpacing(4)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                     .contentTransition(.numericText())
