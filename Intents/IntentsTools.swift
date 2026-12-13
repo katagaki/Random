@@ -127,3 +127,15 @@ extension GenerateCoordinates: ToolIntent {}
 
 @available(iOS 27.3, *)
 extension SelectCountry: ToolIntent {}
+
+@available(iOS 27.3, *)
+extension GenerateHash: ToolIntent {}
+
+@available(iOS 27.3, *)
+extension GenerateRandomToken: ToolIntent {}
+
+@available(iOS 27.3, *)
+extension ConvertUnixTimestamp: ToolIntent {}
+
+@available(iOS 27.3, *)
+extension CalculateCIDR: ToolIntent {}

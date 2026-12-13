@@ -17,6 +17,7 @@ enum ToolCatalog {
         simulatorCategory,
         counterCategory,
         developerCategory,
+        networkingCategory,
         othersCategory
     ]
 
@@ -270,6 +271,29 @@ private extension ToolCatalog {
                 keywords: ["uuid", "uuidv4", "uuidv7", "guid", "id", "identifier", "timestamp", "v4", "v7"]
             ),
             ToolItem(
+                .generateToken, titleKey: "Developer.Token", icon: "cpu", color: .indigo,
+                keywords: [
+                    "bytes", "hex", "base64", "nanoid", "ulid", "token", "random", "id",
+                    "バイト", "ランダム", "トークン"
+                ]
+            ),
+            ToolItem(
+                .unixTimestamp, titleKey: "Developer.UnixTimestamp",
+                icon: "clock.arrow.2.circlepath", color: .orange,
+                keywords: [
+                    "unix", "timestamp", "epoch", "iso8601", "date", "time", "utc",
+                    "タイムスタンプ", "エポック", "日時", "時刻"
+                ]
+            ),
+            ToolItem(
+                .hashGenerator, titleKey: "Developer.HashGenerator", icon: "checkmark.shield", color: .purple,
+                keywords: ["hash", "sha256", "sha512", "md5", "digest", "checksum", "ハッシュ", "ダイジェスト"]
+            ),
+            ToolItem(
+                .jwtDecoder, titleKey: "Developer.JWTDecoder", icon: "key.viewfinder", color: .pink,
+                keywords: ["jwt", "json web token", "token", "decode", "claims", "bearer", "デコード", "トークン"]
+            ),
+            ToolItem(
                 .base64Encode, titleKey: "Developer.Base64", icon: "lock", color: .blue,
                 keywords: [
                     "base64", "encode", "decode", "encoding", "decoding",
@@ -286,6 +310,27 @@ private extension ToolCatalog {
             ToolItem(
                 .formatJSON, titleKey: "Developer.FormatJSON", icon: "curlybraces", color: .yellow,
                 keywords: ["json", "format", "pretty", "beautify", "minify", "整形", "フォーマット"]
+            )
+        ]
+    )
+
+    static let networkingCategory = ToolCategory(
+        titleKey: "Shared.Networking",
+        keywords: ["network", "networking", "ip", "ipv4", "subnet", "cidr", "ネットワーク", "サブネット"],
+        tools: [
+            ToolItem(
+                .cidrCalculator, titleKey: "Networking.CIDRCalculator", icon: "network", color: .cyan,
+                keywords: [
+                    "cidr", "subnet", "mask", "wildcard", "broadcast", "ipv4", "network", "hosts",
+                    "サブネット", "マスク", "ネットワーク", "計算"
+                ]
+            ),
+            ToolItem(
+                .ipLister, titleKey: "Networking.IPLister", icon: "list.bullet.rectangle", color: .cyan,
+                keywords: [
+                    "ip", "ipv4", "cidr", "range", "list", "enumerate", "export", "hosts",
+                    "IPリスト", "IPアドレス", "範囲", "列挙"
+                ]
             )
         ]
     )
