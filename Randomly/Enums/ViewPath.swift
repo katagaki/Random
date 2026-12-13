@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum ViewPath {
+enum ViewPath: String, Codable, Hashable {
     case pickNumber
     case pickLetter
     case word
