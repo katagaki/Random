@@ -276,6 +276,49 @@ struct RandomlyShortcuts: AppShortcutsProvider {
             shortTitle: "Intent.Shortcut.SelectCountry",
             systemImageName: "globe"
         )
+        AppShortcut(
+            intent: FlipCoin(),
+            phrases: [
+                "Flip a coin with \(.applicationName)",
+                "Toss a coin with \(.applicationName)"
+            ],
+            shortTitle: "Intent.Shortcut.FlipCoin",
+            systemImageName: "circle.lefthalf.filled"
+        )
+        AppShortcut(
+            intent: RollDice(),
+            phrases: [
+                "Roll dice with \(.applicationName)",
+                "Roll a die with \(.applicationName)"
+            ],
+            shortTitle: "Intent.Shortcut.RollDice",
+            systemImageName: "dice"
+        )
+        AppShortcut(
+            intent: DrawCard(),
+            phrases: [
+                "Draw a card with \(.applicationName)",
+                "Draw a playing card with \(.applicationName)"
+            ],
+            shortTitle: "Intent.Shortcut.DrawCard",
+            systemImageName: "suit.spade"
+        )
+        AppShortcut(
+            intent: GenerateUUIDv4(),
+            phrases: [
+                "Generate a UUID with \(.applicationName)"
+            ],
+            shortTitle: "Intent.Shortcut.GenerateUUID",
+            systemImageName: "number.square"
+        )
+        AppShortcut(
+            intent: GeneratePassphrase(),
+            phrases: [
+                "Generate a passphrase with \(.applicationName)"
+            ],
+            shortTitle: "Intent.Shortcut.GeneratePassphrase",
+            systemImageName: "key.horizontal"
+        )
     }
 }
 
@@ -283,17 +326,32 @@ struct RandomlyShortcuts: AppShortcutsProvider {
 
 enum IntentError: Error, CustomLocalizedStringResourceConvertible {
     case invalidRange
+    case invalidCount
     case noCharacterSets
     case wordlistUnavailable
+    case emptyInput
+    case insufficientItems
+    case invalidBase64
+    case invalidJSON
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .invalidRange:
             "Intent.Error.InvalidRange"
+        case .invalidCount:
+            "Intent.Error.InvalidCount"
         case .noCharacterSets:
             "Intent.Error.NoCharacterSets"
         case .wordlistUnavailable:
             "Intent.Error.WordlistUnavailable"
+        case .emptyInput:
+            "Intent.Error.EmptyInput"
+        case .insufficientItems:
+            "Intent.Error.InsufficientItems"
+        case .invalidBase64:
+            "Intent.Error.InvalidBase64"
+        case .invalidJSON:
+            "Intent.Error.InvalidJSON"
         }
     }
 }
