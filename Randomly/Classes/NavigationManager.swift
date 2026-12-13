@@ -42,4 +42,9 @@ class NavigationManager: ObservableObject {
             }
         }
     }
+
+    func open(_ url: URL) {
+        guard let destination = ViewPath(url: url) else { return }
+        randomlyTabPath = [destination]
+    }
 }

@@ -16,6 +16,9 @@ struct RandomlyApp: App {
         WindowGroup {
             RandomlyView()
                 .environmentObject(navigationManager)
+                .onOpenURL { url in
+                    navigationManager.open(url)
+                }
         }
     }
 }
