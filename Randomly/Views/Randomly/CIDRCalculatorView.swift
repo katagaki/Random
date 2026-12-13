@@ -20,14 +20,6 @@ struct CIDRCalculatorView: View {
                     .keyboardType(.asciiCapable)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
-
-                Stepper(
-                    value: $prefixLength,
-                    in: 0...32
-                ) {
-                    Text("Networking.CIDR.Prefix.\(String(prefixLength))")
-                        .font(.system(.body, design: .monospaced))
-                }
             }
 
             if let errorMessage {
@@ -98,17 +90,23 @@ struct CIDRCalculatorView: View {
             updateInputPrefix()
         }
         .randomlyNavigation(title: "Networking.CIDRCalculator.ViewTitle")
-        .actionBar(
+        .toolBottomSheet(
             text: "Networking.CIDR.Calculate",
             icon: "network",
             action: calculate,
-            disabled: .constant(cidrInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty),
-            copyValue: .constant(calculated?.summaryText() ?? ""),
-            copyDisabled: .constant(calculated == nil),
+            disabled: cidrInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            copyValue: calculated?.summaryText() ?? "",
+            copyDisabled: calculated == nil,
             pasteAction: {
                 if let string = UIPasteboard.general.string {
                     cidrInput = string.trimmingCharacters(in: .whitespacesAndNewlines)
                     calculate()
+                }
+            },
+            config: {
+                Stepper(value: $prefixLength, in: 0...32) {
+                    Text("Networking.CIDR.Prefix.\(String(prefixLength))")
+                        .font(.system(.subheadline, design: .monospaced).weight(.medium))
                 }
             }
         )

@@ -5,8 +5,16 @@ import UIKit
 
 final class CoinSceneController: NSObject, ObservableObject {
 
+    enum CoinSide: Equatable {
+        case heads
+        case tails
+    }
+
     let scene = SCNScene()
     let cameraNode = SCNNode()
+
+    @Published private(set) var landedSide: CoinSide?
+    @Published private(set) var isFlipping: Bool = false
 
     private let coinContainer = SCNNode()
     private let keyLightNode = SCNNode()
@@ -29,6 +37,8 @@ final class CoinSceneController: NSObject, ObservableObject {
     private let hapticLock = NSLock()
     private var lastHapticTime: TimeInterval = 0
     private var lastFlipTime: TimeInterval = 0
+    private var hasReportedResult: Bool = true
+    private var flipGeneration: Int = 0
 
     override init() {
         super.init()
@@ -83,6 +93,10 @@ final class CoinSceneController: NSObject, ObservableObject {
 
     func flip(flickVelocity: CGVector? = nil) {
         lastFlipTime = CACurrentMediaTime()
+        flipGeneration += 1
+        hasReportedResult = false
+        isFlipping = true
+        landedSide = nil
         clearCoin()
 
         DispatchQueue.main.async { [weak self] in
@@ -141,11 +155,20 @@ extension CoinSceneController: SCNSceneRendererDelegate, SCNPhysicsContactDelega
         let elapsed = CACurrentMediaTime() - lastFlipTime
         guard elapsed > 0.55 else { return }
         guard let coin = coinContainer.childNodes.first,
-              let body = coin.physicsBody,
-              !body.isResting else { return }
+              let body = coin.physicsBody else { return }
 
         let pres = coin.presentation
-        let uprightness = abs(pres.worldTransform.m22)
+        let localUp = pres.convertVector(SCNVector3(0, 1, 0), from: nil)
+        let uprightness = abs(localUp.y)
+        let onFloor = pres.position.y > 0.04 && pres.position.y < 0.55
+
+        if body.isResting {
+            if !hasReportedResult && onFloor && uprightness > 0.92 {
+                reportSettledSide(isHeads: localUp.y >= 0)
+            }
+            return
+        }
+
         let vel = body.velocity
         let linSpeed = sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z)
         let angSpeed = abs(body.angularVelocity.w)
@@ -158,16 +181,30 @@ extension CoinSceneController: SCNSceneRendererDelegate, SCNPhysicsContactDelega
         }
 
         // Damp Euler's-disk rim wobble promptly once the coin is down on the table
-        if pres.position.y < 0.55 && abs(vel.y) < 1.8 {
+        if onFloor && abs(vel.y) < 1.8 {
             if uprightness > 0.96 && linSpeed < 0.2 && angSpeed < 0.8 {
                 body.velocity = SCNVector3Zero
                 body.angularVelocity = SCNVector4Zero
                 body.damping = 0.98
                 body.angularDamping = 0.98
+                if !hasReportedResult {
+                    reportSettledSide(isHeads: localUp.y >= 0)
+                }
             } else {
                 body.damping = max(body.damping, 0.55)
                 body.angularDamping = max(body.angularDamping, 0.72)
             }
+        }
+    }
+
+    private func reportSettledSide(isHeads: Bool) {
+        hasReportedResult = true
+        let side: CoinSide = isHeads ? .heads : .tails
+        let generation = flipGeneration
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.flipGeneration == generation else { return }
+            self.landedSide = side
+            self.isFlipping = false
         }
     }
 

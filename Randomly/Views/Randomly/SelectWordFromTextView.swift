@@ -57,7 +57,7 @@ struct SelectWordFromTextView: View {
         .onAppear {
             isTextFieldActive = true
         }
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Select",
             icon: "lasso.sparkles",
             action: {
@@ -66,12 +66,9 @@ struct SelectWordFromTextView: View {
                 selectedWord = picked
                 history.record(picked)
             },
-            disabled: .constant(words().count == 0),
-            copyValue: .init(
-                get: { selectedWord ?? "" },
-                set: { _ in }
-            ),
-            copyDisabled: .constant(selectedWord == nil)
+            disabled: words().isEmpty,
+            copyValue: selectedWord ?? "",
+            copyDisabled: selectedWord == nil
         )
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

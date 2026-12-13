@@ -8,27 +8,25 @@ final class DiceSceneController: NSObject, ObservableObject {
     let scene = SCNScene()
     let cameraNode = SCNNode()
 
+    @Published private(set) var rolledValues: [Int] = []
+    @Published private(set) var isRolling: Bool = false
+
+    var total: Int { rolledValues.reduce(0, +) }
+
     private let diceContainer = SCNNode()
-    private let keyLightNode = SCNNode()
-    private let fillLightNode = SCNNode()
-    private let ambientLightNode = SCNNode()
+    private let keyLightNode = SCNNode(), fillLightNode = SCNNode(), ambientLightNode = SCNNode()
     private let floorVisualNode = SCNNode()
-    private let wallLeft = SCNNode()
-    private let wallRight = SCNNode()
-    private let wallTop = SCNNode()
-    private let wallBottom = SCNNode()
+    private let wallLeft = SCNNode(), wallRight = SCNNode(), wallTop = SCNNode(), wallBottom = SCNNode()
     private let ceiling = SCNNode()
 
-    private var playHalfX: Float = 2.6
-    private var playMinZ: Float = -4.2
-    private var playMaxZ: Float = 3.6
+    private var playHalfX: Float = 2.6, playMinZ: Float = -4.2, playMaxZ: Float = 3.6
     private var lastViewportSize: CGSize = .zero
 
     private let rigidHaptic = UIImpactFeedbackGenerator(style: .rigid)
     private let lightHaptic = UIImpactFeedbackGenerator(style: .light)
     private let hapticLock = NSLock()
-    private var lastHapticTime: TimeInterval = 0
-    private var lastRollTime: TimeInterval = 0
+    private var lastHapticTime: TimeInterval = 0, lastRollTime: TimeInterval = 0
+    private var hasReportedResult = true, rollGeneration = 0
 
     override init() {
         super.init()
@@ -54,41 +52,30 @@ final class DiceSceneController: NSObject, ObservableObject {
     func updateBounds(for viewportSize: CGSize) {
         guard viewportSize.width > 10, viewportSize.height > 10 else { return }
         if abs(viewportSize.width - lastViewportSize.width) < 1,
-           abs(viewportSize.height - lastViewportSize.height) < 1 {
-            return
-        }
+           abs(viewportSize.height - lastViewportSize.height) < 1 { return }
         lastViewportSize = viewportSize
-
-        let aspect = Float(viewportSize.width / viewportSize.height)
-        let halfFov = Float(17.0 * .pi / 180.0)
-        let camY = cameraNode.position.y
-        let camZ = cameraNode.position.z
-        let elevation = atan2f(camY, camZ)
-
-        let topAngle = max(0.28, elevation - halfFov * 0.68)
-        let bottomAngle = min(1.42, elevation + halfFov * 0.58)
-        let farZ = camZ - camY / tanf(topAngle)
-        let nearZ = camZ - camY / tanf(bottomAngle)
-
-        let nearDistance = hypotf(camY, camZ - nearZ)
-        let halfVisibleX = nearDistance * tanf(halfFov) * aspect
-
+        let aspect = Float(viewportSize.width / viewportSize.height), halfFov = Float(17.0 * .pi / 180.0)
+        let camY = cameraNode.position.y, camZ = cameraNode.position.z, elevation = atan2f(camY, camZ)
+        let topAngle = max(0.28, elevation - halfFov * 0.68), bottomAngle = min(1.42, elevation + halfFov * 0.58)
+        let farZ = camZ - camY / tanf(topAngle), nearZ = camZ - camY / tanf(bottomAngle)
+        let halfVisibleX = hypotf(camY, camZ - nearZ) * tanf(halfFov) * aspect
         playHalfX = max(2.1, min(halfVisibleX * 0.88, 6.2))
         playMinZ = max(-6.2, min(-2.8, farZ))
         playMaxZ = max(2.2, min(4.8, nearZ))
-
         layoutWalls()
     }
 
     func clearDice() {
-        for node in diceContainer.childNodes {
-            node.removeFromParentNode()
-        }
+        diceContainer.childNodes.forEach { $0.removeFromParentNode() }
     }
 
     func roll(count: Int, flickVelocity: CGVector? = nil) {
         let clampedCount = max(1, min(count, 5))
         lastRollTime = CACurrentMediaTime()
+        rollGeneration += 1
+        hasReportedResult = false
+        isRolling = true
+        rolledValues = []
         clearDice()
 
         DispatchQueue.main.async { [weak self] in
@@ -103,27 +90,22 @@ final class DiceSceneController: NSObject, ObservableObject {
         for index in 0..<clampedCount {
             let die = DiceGeometry.makeDieNode()
             let offset = offsets[index]
-
             let spawnX = clamp(launch.originX + offset.offsetX, min: -playHalfX + 0.9, max: playHalfX - 0.9)
             let spawnZ = clamp(launch.originZ + offset.offsetZ, min: playMinZ + 0.9, max: playMaxZ - 0.9)
             let spawnY: Float = 2.6 + Float(index) * 0.35 + Float.random(in: -0.12...0.12)
-
             die.position = SCNVector3(spawnX, spawnY, spawnZ)
             die.orientation = randomUniformQuaternion()
-
             diceContainer.addChildNode(die)
-
             if let body = die.physicsBody {
-                let velX = launch.baseVelX + Float.random(in: -2.2...2.2)
-                let velY = Float.random(in: 1.6...3.8)
-                let velZ = launch.baseVelZ + Float.random(in: -2.2...2.2)
-                body.velocity = SCNVector3(velX, velY, velZ)
+                body.velocity = SCNVector3(
+                    launch.baseVelX + Float.random(in: -2.2...2.2),
+                    Float.random(in: 1.6...3.8),
+                    launch.baseVelZ + Float.random(in: -2.2...2.2)
+                )
                 body.angularVelocity = randomAngularVelocity()
             }
         }
     }
-
-    // MARK: - Scene Setup
 }
 
 private extension DiceSceneController {
@@ -294,8 +276,7 @@ private extension DiceSceneController {
         case 1: return [SpawnOffset(offsetX: 0, offsetZ: 0)]
         case 2: return [SpawnOffset(offsetX: -step * 0.52, offsetZ: 0), SpawnOffset(offsetX: step * 0.52, offsetZ: 0.2)]
         case 3:
-            return [SpawnOffset(offsetX: -step * 0.6, offsetZ: 0.25),
-                    SpawnOffset(offsetX: step * 0.6, offsetZ: 0.25),
+            return [SpawnOffset(offsetX: -step * 0.6, offsetZ: 0.25), SpawnOffset(offsetX: step * 0.6, offsetZ: 0.25),
                     SpawnOffset(offsetX: 0, offsetZ: -step * 0.55)]
         case 4:
             return [SpawnOffset(offsetX: -step * 0.52, offsetZ: -step * 0.5),
@@ -313,18 +294,14 @@ private extension DiceSceneController {
 
     func randomUniformQuaternion() -> SCNQuaternion {
         let sample1 = Float.random(in: 0..<1)
-        let angle1 = Float.random(in: 0..<(2 * .pi))
-        let angle2 = Float.random(in: 0..<(2 * .pi))
-        let root1 = sqrtf(1 - sample1)
-        let root2 = sqrtf(sample1)
+        let angle1 = Float.random(in: 0..<(2 * .pi)), angle2 = Float.random(in: 0..<(2 * .pi))
+        let root1 = sqrtf(1 - sample1), root2 = sqrtf(sample1)
         return SCNQuaternion(root1 * sinf(angle1), root1 * cosf(angle1), root2 * sinf(angle2), root2 * cosf(angle2))
     }
 
     func randomAngularVelocity() -> SCNVector4 {
-        let axisZ = Float.random(in: -1...1)
-        let theta = Float.random(in: 0..<(2 * .pi))
-        let radial = sqrtf(max(0, 1 - axisZ * axisZ))
-        let speed = Float.random(in: 14.0...25.0)
+        let axisZ = Float.random(in: -1...1), theta = Float.random(in: 0..<(2 * .pi))
+        let radial = sqrtf(max(0, 1 - axisZ * axisZ)), speed = Float.random(in: 14.0...25.0)
         return SCNVector4(radial * cosf(theta), axisZ, radial * sinf(theta), speed)
     }
 
@@ -337,36 +314,60 @@ extension DiceSceneController: SCNSceneRendererDelegate, SCNPhysicsContactDelega
 
     func renderer(_ renderer: SCNSceneRenderer, didSimulatePhysicsAtTime time: TimeInterval) {
         guard CACurrentMediaTime() - lastRollTime > 0.35 else { return }
+        let dice = diceContainer.childNodes
+        guard !dice.isEmpty else { return }
 
-        for die in diceContainer.childNodes {
-            guard let body = die.physicsBody, !body.isResting else { continue }
-            let pres = die.presentation
-            let transform = pres.worldTransform
-            let uprightness = max(abs(transform.m12), max(abs(transform.m22), abs(transform.m32)))
-            let vel = body.velocity
-            let linSpeed = sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z)
-            let angSpeed = abs(body.angularVelocity.w)
-
-            if linSpeed < 0.25 && angSpeed < 0.4 && (uprightness < 0.95 || pres.position.y > 0.72) {
-                let dirX: Float = pres.position.x > 0 ? -1.4 : 1.4
-                let dirZ: Float = pres.position.z > 0 ? -1.4 : 1.4
-                body.applyForce(SCNVector3(dirX, 0.8, dirZ), asImpulse: true)
-                body.applyTorque(SCNVector4(1, 0, 1, 0.6), asImpulse: true)
-                continue
-            }
-
-            guard pres.position.y < 0.72, uprightness > 0.96 else { continue }
-
-            if linSpeed < 0.14 && angSpeed < 0.25 {
-                body.velocity = SCNVector3Zero
-                body.angularVelocity = SCNVector4Zero
-                body.damping = 0.96
-                body.angularDamping = 0.98
-            } else if linSpeed < 0.45 && angSpeed < 0.9 {
-                body.damping = 0.82
-                body.angularDamping = 0.88
-            }
+        var allSettled = true
+        for die in dice where !updateDiePhysics(die) {
+            allSettled = false
         }
+        guard allSettled, !hasReportedResult else { return }
+
+        hasReportedResult = true
+        let values = dice.map { DiceGeometry.topFaceValue(for: $0.presentation) }
+        let generation = rollGeneration
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.rollGeneration == generation else { return }
+            self.rolledValues = values
+            self.isRolling = false
+        }
+    }
+
+    private func updateDiePhysics(_ die: SCNNode) -> Bool {
+        guard let body = die.physicsBody else { return false }
+        let pres = die.presentation
+        let transform = pres.worldTransform
+        let uprightness = max(abs(transform.m12), max(abs(transform.m22), abs(transform.m32)))
+        let onFloor = pres.position.y > 0.3 && pres.position.y < 0.75
+        if body.isResting {
+            return onFloor && uprightness > 0.92
+        }
+        let vel = body.velocity
+        let linSpeed = sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z)
+        let angSpeed = abs(body.angularVelocity.w)
+
+        if linSpeed < 0.25 && angSpeed < 0.4 && (uprightness < 0.95 || pres.position.y > 0.72) {
+            let dirX: Float = pres.position.x > 0 ? -1.4 : 1.4
+            let dirZ: Float = pres.position.z > 0 ? -1.4 : 1.4
+            body.applyForce(SCNVector3(dirX, 0.8, dirZ), asImpulse: true)
+            body.applyTorque(SCNVector4(1, 0, 1, 0.6), asImpulse: true)
+            return false
+        }
+
+        guard onFloor, uprightness > 0.96 else { return false }
+
+        if linSpeed < 0.14 && angSpeed < 0.25 {
+            body.velocity = SCNVector3Zero
+            body.angularVelocity = SCNVector4Zero
+            body.damping = 0.96
+            body.angularDamping = 0.98
+            return true
+        }
+        if linSpeed < 0.45 && angSpeed < 0.9 {
+            body.damping = 0.82
+            body.angularDamping = 0.88
+        }
+        return false
     }
 
     func physicsWorld(_ world: SCNPhysicsWorld, didBegin contact: SCNPhysicsContact) {

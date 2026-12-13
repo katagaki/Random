@@ -17,6 +17,16 @@ enum DiceGeometry {
     // Opposite faces sum to 7; looking at (+Y, +Z, +X) gives 1 -> 2 -> 3 counterclockwise.
     private static let faceValues = [2, 3, 5, 4, 1, 6]
 
+    static func topFaceValue(for presentationNode: SCNNode) -> Int {
+        let localUp = presentationNode.convertVector(SCNVector3(0, 1, 0), from: nil)
+        let candidates: [(Int, Float)] = [
+            (3, localUp.x), (4, -localUp.x),
+            (1, localUp.y), (6, -localUp.y),
+            (2, localUp.z), (5, -localUp.z)
+        ]
+        return candidates.max(by: { $0.1 < $1.1 })?.0 ?? 1
+    }
+
     private static let cachedMaterials: [SCNMaterial] = faceValues.map { makeFaceMaterial(value: $0) }
 
     private static let cachedPhysicsShape: SCNPhysicsShape = {

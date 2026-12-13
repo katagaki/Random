@@ -30,12 +30,11 @@ struct PickDayOfWeekView: View {
                 }
             }
         }
-        .actionBar(
+        .toolBottomSheet(
             text: "Shared.Pick",
             icon: "sparkles",
             action: regenerate,
-            disabled: .constant(false),
-            copyValue: .constant(formattedDay())
+            copyValue: formattedDay()
         )
     }
 

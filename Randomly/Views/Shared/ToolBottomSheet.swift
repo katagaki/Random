@@ -47,18 +47,14 @@ struct ToolBottomSheet<Config: View>: View {
             HStack(spacing: 10) {
                 if !copyHidden, copyValue != nil || copyAction != nil {
                     Button(action: performCopy) {
-                        Label(
-                            didCopy ? .sharedCopied : .sharedCopy,
-                            systemImage: didCopy ? "checkmark" : "doc.on.doc"
-                        )
-                        .contentTransition(.symbolEffect(.replace))
-                        .font(.body.weight(.semibold))
-                        .lineLimit(1)
-                        .padding(.horizontal, 18)
-                        .frame(minHeight: 48)
-                        .background(.primary.opacity(0.08), in: Capsule())
-                        .foregroundStyle(didCopy ? Color.accentColor : Color.primary)
+                        Image(systemName: didCopy ? "checkmark" : "doc.on.doc")
+                            .contentTransition(.symbolEffect(.replace))
+                            .font(.body.weight(.semibold))
+                            .frame(width: 48, height: 48)
+                            .background(.primary.opacity(0.08), in: Circle())
+                            .foregroundStyle(didCopy ? Color.accentColor : Color.primary)
                     }
+                    .accessibilityLabel(Text(didCopy ? .sharedCopied : .sharedCopy))
                     .buttonStyle(.plain)
                     .disabled(copyDisabled)
                     .opacity(copyDisabled ? 0.4 : 1)
@@ -67,14 +63,13 @@ struct ToolBottomSheet<Config: View>: View {
 
                 if let pasteAction {
                     Button(action: pasteAction) {
-                        Label(.sharedPaste, systemImage: "doc.on.clipboard")
+                        Image(systemName: "doc.on.clipboard")
                             .font(.body.weight(.semibold))
-                            .lineLimit(1)
-                            .padding(.horizontal, 16)
-                            .frame(minHeight: 48)
-                            .background(.primary.opacity(0.08), in: Capsule())
+                            .frame(width: 48, height: 48)
+                            .background(.primary.opacity(0.08), in: Circle())
                             .foregroundStyle(.primary)
                     }
+                    .accessibilityLabel(Text(.sharedPaste))
                     .buttonStyle(.plain)
                     .disabled(pasteDisabled)
                     .opacity(pasteDisabled ? 0.4 : 1)

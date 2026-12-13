@@ -5756,6 +5756,40 @@
         }
       }
     },
+    "Do.CoinFlip.Heads" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heads"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表"
+          }
+        }
+      }
+    },
+    "Do.CoinFlip.Tails" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tails"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裏"
+          }
+        }
+      }
+    },
     "Do.CoinFlip.ViewTitle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5786,6 +5820,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サイコロを振る"
+          }
+        }
+      }
+    },
+    "Do.DiceRoll.Total.%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計：%@"
           }
         }
       }

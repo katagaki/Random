@@ -24,11 +24,20 @@ struct TossCoinView: View {
             }
         )
         .ignoresSafeArea()
-        .actionBar(
+        .safeAreaInset(edge: .top, spacing: 0) {
+            ZStack {
+                if let side = controller.landedSide {
+                    resultPill(for: side)
+                }
+            }
+            .padding(.top, 8)
+            .animation(.spring(response: 0.35, dampingFraction: 0.82), value: controller.landedSide)
+            .allowsHitTesting(false)
+        }
+        .toolBottomSheet(
             text: "Shared.Do.FlipCoin",
             icon: "hands.sparkles.fill",
             action: { controller.flip() },
-            disabled: .constant(false),
             copyHidden: true,
             hapticOnAction: false
         )
@@ -40,6 +49,15 @@ struct TossCoinView: View {
         }
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .randomlyNavigation(title: "Do.CoinFlip.ViewTitle")
+    }
+
+    private func resultPill(for side: CoinSceneController.CoinSide) -> some View {
+        Text(side == .heads ? "Do.CoinFlip.Heads" : "Do.CoinFlip.Tails")
+            .font(.headline.weight(.bold))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .glassEffect(.regular, in: .capsule)
+            .transition(.scale(scale: 0.9).combined(with: .opacity))
     }
 
 }
