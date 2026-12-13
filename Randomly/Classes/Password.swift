@@ -108,10 +108,14 @@ class Password: ObservableObject {
     func attributed(groupSize: Int? = nil) -> AttributedString {
         var result = AttributedString()
         for (index, char) in generated.enumerated() {
-            if let groupSize, groupSize > 0, index > 0, index.isMultiple(of: groupSize) {
-                var separator = AttributedString(" ")
-                separator.font = .system(size: 16, design: .monospaced)
-                result.append(separator)
+            if let groupSize, groupSize > 0, index > 0 {
+                if index.isMultiple(of: groupSize) {
+                    var separator = AttributedString(" ")
+                    separator.font = .system(size: 16, design: .monospaced)
+                    result.append(separator)
+                } else {
+                    result.append(AttributedString("\u{2060}"))
+                }
             }
             var piece = AttributedString(String(char))
             switch true {
